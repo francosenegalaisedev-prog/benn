@@ -144,7 +144,7 @@ function post(k,subj,msg){
 function showOut(k,msg,subj,num){
   $('#'+k+'-msg').textContent=msg;
   const a=$('#'+k+'-wa');a.href=wa(msg,num);
-  const m=$('#'+k+'-email');if(m){m.href=mailto(subj,msg);m.onclick=async e=>{e.preventDefault();if(m.dataset.busy)return;m.dataset.busy='1';const t=m.textContent;m.textContent='Envoi en cours…';try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:'[benn] '+subj,message:msg})});const j=await r.json();if(r.ok&&j.ok){m.textContent='E-mail envoyé ✓';setTimeout(()=>{$('#'+k+'-out').hidden=true;m.closest('form')?.reset();delete m.dataset.busy;m.textContent=t},1500);return}}catch(_){}delete m.dataset.busy;m.textContent=t;location.href=m.href}}
+  const m=$('#'+k+'-email');if(m){m.href=mailto(subj,msg);m.onclick=async e=>{e.preventDefault();if(m.dataset.busy)return;m.dataset.busy='1';const t=m.textContent;m.textContent='Envoi en cours…';const replyTo=m.closest('form')?.elements?.mail?.value?.trim()||'';try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:'[benn] '+subj,message:msg,replyTo})});const j=await r.json();if(r.ok&&j.ok){m.textContent='E-mail envoyé ✓';setTimeout(()=>{$('#'+k+'-out').hidden=true;m.closest('form')?.reset();delete m.dataset.busy;m.textContent=t},1500);return}}catch(_){}delete m.dataset.busy;m.textContent=t;location.href=m.href}}
   post(k,subj,msg);
   const o=$('#'+k+'-out');o.hidden=false;o.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});a.focus({preventScroll:true})}
 const val=(f,n)=>(f.elements[n]&&f.elements[n].value||'').trim();
