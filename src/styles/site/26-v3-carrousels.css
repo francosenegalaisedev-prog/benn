@@ -60,7 +60,7 @@
   @apply flex flex-row h-auto gap-[clamp(14px,2vw,24px)] pt-2 px-[max(var(--marge),calc((100%_-_1320px)/2))] pb-3 scroll-px-[max(var(--marge),calc((100%_-_1320px)/2))] will-change-auto cursor-grab;
 }
 .vpc .vp {
-  @apply relative top-auto flex-[0_0_min(86vw,900px)] w-auto h-auto max-h-none min-h-[clamp(420px,54vh,560px)] self-stretch snap-start grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)];
+  @apply relative top-auto flex-[0_0_min(82vw,620px)] w-auto h-auto max-h-none min-h-[clamp(320px,40vh,400px)] self-stretch snap-start grid-cols-[minmax(0,.6fr)_minmax(0,1.4fr)];
 }
 .vpc .vps-rail.car-rail { @apply flex justify-center items-end gap-3 h-auto pt-4.5 px-0 pb-0; }
 .car-rail i {
