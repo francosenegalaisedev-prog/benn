@@ -16,9 +16,6 @@ export const EMAIL = 'contact@lafrancosenegalaise.com';
 /** Facultatif : adresse d'un script qui reÃ§oit aussi les formulaires en POST (exemple : serveur/contact.php du kit). Vide : rien n'est envoyÃ©. */
 export const FORM_ENDPOINT = '';
 
-/** Clé Web3Forms pour l'envoi direct par e-mail (https://web3forms.com). */
-export const WEB3FORMS_KEY = '';
-
 export const SLOGAN = 'PremiÃ¨re agence phygitale au SÃ©nÃ©gal';
 export const ADRESSE = 'Saly Niakh Niakhal, Mbour';
 

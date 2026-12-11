@@ -1,7 +1,7 @@
 ---
 // Scripts du site, servis tels quels depuis public/js/ (scripts classiques : ils partagent window.BD et window.BX).
 // window.BD : réglages et textes lus par site.js (src/data/bd.json + config) ; window.BX : index de la recherche.
-import { EMAIL, FORM_ENDPOINT, WA_NUM, WEB3FORMS_KEY, fill } from '../../config';
+import { EMAIL, FORM_ENDPOINT, WA_NUM, fill } from '../../config';
 import bd from '../../data/bd.json';
 import bx from '../../data/bx.json';
 
@@ -9,7 +9,7 @@ interface Props {
   qr?: boolean;   // qr.js : QR code calculé dans le navigateur (configurateur de l'accueil et du pôle 4)
 }
 const { qr = false } = Astro.props;
-const BD = { ...bd, wa: WA_NUM, waGC: WA_NUM, email: EMAIL, form: FORM_ENDPOINT, web3formsKey: WEB3FORMS_KEY };
+const BD = { ...bd, wa: WA_NUM, waGC: WA_NUM, email: EMAIL, form: FORM_ENDPOINT };
 const data = `window.BD=${JSON.stringify(BD)};window.BX=${fill(JSON.stringify(bx))};`.replace(/</g, '\\u003c');
 ---
 <script is:inline set:html={data} />
