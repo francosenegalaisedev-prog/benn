@@ -16,7 +16,7 @@ export const EMAIL = 'contact@lafrancosenegalaise.com';
 /** Facultatif : adresse d'un script qui reçoit aussi les formulaires en POST (exemple : serveur/contact.php du kit). Vide : rien n'est envoyé. */
 export const FORM_ENDPOINT = '';
 
-export const SLOGAN = 'Premi�re agence phygitale au S�n�gal';
+export const SLOGAN = 'Première agence phygitale au Sénégal';
 export const ADRESSE = 'Saly Niakh Niakhal, Mbour';
 
 /** Fiche LogCard de benn : cible des QR codes (src/pages/fiche/index.html.ts). */
@@ -25,11 +25,11 @@ export const LOGCARD_URL = 'https://logcard.io';
 
 /** Société éditrice (pied de page, page L'agence, données structurées). */
 export const SOCIETE = {
-  nom: 'La Franco S�negalaise',
+  nom: 'La Franco Sénégalaise',
   forme: 'SAS',
   rccm: 'SN.MBR.2026.B.4000',
   ninea: '013488045',
-  siege: 'Niakh Niakhal, Saly, S�n�gal',
+  siege: 'Niakh Niakhal, Saly, Sénégal',
 };
 
 /** Messages WhatsApp préremplis. */
