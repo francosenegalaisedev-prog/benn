@@ -1,46 +1,46 @@
-// Réglages du site benn : changez une valeur ici, puis relancez `npm run build`.
-// Tout le site suit : liens d'appel et WhatsApp, pied de page, données structurées, sitemap, llms.txt, fiche LogCard.
+// RÃ©glages du site benn : changez une valeur ici, puis relancez `npm run build`.
+// Tout le site suit : liens d'appel et WhatsApp, pied de page, donnÃ©es structurÃ©es, sitemap, llms.txt, fiche LogCard.
 
-/** Adresse du site, sans barre finale. Même valeur que `site` dans astro.config.mjs. */
+/** Adresse du site, sans barre finale. MÃªme valeur que `site` dans astro.config.mjs. */
 export const DOMAINE = 'https://benn.sn';
 
-/** Numéro unique de La Franco-Sénégalaise, pour l'appel et WhatsApp ; les demandes sont ensuite redistribuées vers les marques. */
+/** NumÃ©ro unique de La Franco-SÃ©nÃ©galaise, pour l'appel et WhatsApp ; les demandes sont ensuite redistribuÃ©es vers les marques. */
 export const TEL = '+221 71 187 43 43';
-export const TEL_E164 = TEL.replace(/\s+/g, '');        // +221711874343 (données structurées)
+export const TEL_E164 = TEL.replace(/\s+/g, '');        // +221711874343 (donnÃ©es structurÃ©es)
 export const TEL_URI = `tel:${TEL_E164}`;               // liens d'appel
 export const WA_NUM = TEL_E164.replace('+', '');        // 221711874343 (liens wa.me)
 
-/** Adresse qui reçoit les demandes par e-mail. Vide : le bouton « Envoyer par e-mail » des formulaires est masqué. */
+/** Adresse qui reÃ§oit les demandes par e-mail. Vide : le bouton Â« Envoyer par e-mail Â» des formulaires est masquÃ©. */
 export const EMAIL = 'contact@lafrancosenegalaise.com';
 
-/** Facultatif : adresse d'un script qui reçoit aussi les formulaires en POST (exemple : serveur/contact.php du kit). Vide : rien n'est envoyé. */
+/** Facultatif : adresse d'un script qui reÃ§oit aussi les formulaires en POST (exemple : serveur/contact.php du kit). Vide : rien n'est envoyÃ©. */
 export const FORM_ENDPOINT = '';
 
-/** Cl� Web3Forms pour l'envoi direct par e-mail (https://web3forms.com). */
+/** Clé Web3Forms pour l'envoi direct par e-mail (https://web3forms.com). */
 export const WEB3FORMS_KEY = '';
 
-export const SLOGAN = 'Première agence phygitale au Sénégal';
+export const SLOGAN = 'PremiÃ¨re agence phygitale au SÃ©nÃ©gal';
 export const ADRESSE = 'Saly Niakh Niakhal, Mbour';
 
 /** Fiche LogCard de benn : cible des QR codes (src/pages/fiche/index.html.ts). */
 export const FICHE_URL = `${DOMAINE}/fiche/`;
 export const LOGCARD_URL = 'https://logcard.io';
 
-/** Société éditrice (pied de page, page L'agence, données structurées). */
+/** SociÃ©tÃ© Ã©ditrice (pied de page, page L'agence, donnÃ©es structurÃ©es). */
 export const SOCIETE = {
-  nom: 'La Franco Sénégalaise',
+  nom: 'La Franco SÃ©nÃ©galaise',
   forme: 'SAS',
   rccm: 'SN.MBR.2026.B.4000',
   ninea: '013488045',
-  siege: 'Niakh Niakhal, Saly, Sénégal',
+  siege: 'Niakh Niakhal, Saly, SÃ©nÃ©gal',
 };
 
-/** Messages WhatsApp préremplis. */
-export const WA_DEFAUT = 'Bonjour benn, je vous écris depuis votre site.';
+/** Messages WhatsApp prÃ©remplis. */
+export const WA_DEFAUT = 'Bonjour benn, je vous Ã©cris depuis votre site.';
 export const WA_GC = 'Bonjour, je vous contacte au sujet du programme grands comptes.';
 export const WA_TARIFS = 'Bonjour benn, je souhaite recevoir votre liste de prestations 2027.';
 
-/** Lien WhatsApp avec un message prérempli (même encodage que la v5 testée). */
+/** Lien WhatsApp avec un message prÃ©rempli (mÃªme encodage que la v5 testÃ©e). */
 export function wa(message = WA_DEFAUT): string {
   const text = encodeURIComponent(message)
     .replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())
@@ -48,7 +48,7 @@ export function wa(message = WA_DEFAUT): string {
   return `https://wa.me/${WA_NUM}?text=${text}`;
 }
 
-/** Remplit les repères des données (bx.json, llms, fiche, textes de référencement) avec les réglages ci-dessus. */
+/** Remplit les repÃ¨res des donnÃ©es (bx.json, llms, fiche, textes de rÃ©fÃ©rencement) avec les rÃ©glages ci-dessus. */
 export function fill(s: string): string {
   return s
     .replaceAll('__DOMAINE__', DOMAINE)
