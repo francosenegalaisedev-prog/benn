@@ -1,0 +1,28 @@
+---
+// Réalisations : l'équipe sur le terrain (filtres par catégorie, site.js), puis les démonstrations.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import MediaTile from '../components/media/MediaTile.astro';
+import DemoCard from '../components/media/DemoCard.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import { REALISATIONS } from '../data/realisations';
+import { DEMOS } from '../data/demos';
+
+const categories = new Map<string, number>();
+for (const r of REALISATIONS) categories.set(r.category, (categories.get(r.category) ?? 0) + 1);
+---
+<BaseLayout page="realisations" file="realisations.html" seo="realisations">
+<PageHero kicker="Nos réalisations" title="Nos idées prennent forme" lead="Nos équipes sur le terrain, puis des démonstrations : des projets fictifs conçus pour montrer la méthode." />
+<section class="band band-doux"><div class="wrap">
+ <SectionHead title="Sur le terrain" lead="Prises de vue par drone, visites virtuelles, tournages. Touchez une image pour l’agrandir." />
+ <div class="rchips" role="group" aria-label="Trier les réalisations"><button class="chip" type="button" data-rf="all" aria-pressed="true">Toutes <b>{REALISATIONS.length}</b></button>{[...categories].map(([c, n]) => <button class="chip" type="button" data-rf={c} aria-pressed="false">{c} <b>{n}</b></button>)}</div>
+ <div class="rgrid" id="rgrid" data-media-liste="toutes" data-media-tuile="rt">{REALISATIONS.map((r) => <MediaTile r={r} variant="rt" />)}</div>
+ <p class="mt-5 max-w-[70ch] text-encre-douce">Notre agence commencera sa production début 2027. Des contrats importants et des partenariats sont déjà en cours avec des entreprises de toutes tailles, des grands comptes et des institutions.</p>
+</div></section>
+<section class="band"><div class="wrap">
+ <SectionHead title="En démonstration" lead="Projets et marques fictifs, conçus par notre équipe. Visuels non contractuels." />
+ <div class="demos">{DEMOS.map((d) => <DemoCard d={d} page="realisations" />)}</div>
+</div></section>
+<CtaBand title="Un projet dans cet esprit ?" lead="Écrivez-nous : votre demande est prête en cinq champs." />
+</BaseLayout>

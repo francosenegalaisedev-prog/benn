@@ -1,0 +1,50 @@
+/* 03 · Boutons et pastilles.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- boutons, pastilles ---------- */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 min-h-12 py-1.5 px-6 rounded-full border-[1.5px] border-benn-orange bg-benn-orange text-(--sur-orange) font-medium text-[16px] leading-5 font-sans text-center no-underline cursor-pointer;
+  transition: background-color .15s,color .15s,border-color .15s;
+}
+.btn:hover {
+  @apply border-encre text-fond;
+  background: var(--encre);
+}
+.btn-2 {
+  @apply border-encre text-encre;
+  background: transparent;
+}
+.btn-2:hover {
+  @apply text-fond;
+  background: var(--encre);
+}
+.band-ink .btn:hover, .fp .btn:hover {
+  @apply border-(--creme-fixe) text-(--encre-fixe);
+  background: var(--creme-fixe);
+}
+.band-ink .btn-2 { @apply border-(--creme-fixe) text-(--creme-fixe); }
+.band-ink .btn-2:hover {
+  @apply text-(--encre-fixe);
+  background: var(--creme-fixe);
+}
+.btn-s { @apply min-h-10 py-1 px-4.5 text-[14px]; }
+.btn-block { @apply flex w-full; }
+.row { @apply flex flex-wrap gap-3 mt-6; }
+.chip {
+  @apply inline-flex items-center gap-2.5 min-h-10 py-1.5 px-4 rounded-full border border-filet bg-surface text-encre font-normal text-[14px] leading-5 font-sans no-underline text-left cursor-pointer;
+  transition: background-color .15s,color .15s,border-color .15s;
+}
+.chip:hover { @apply border-encre; }
+.chip.is-on, .chip[aria-pressed=true] {
+  @apply border-encre text-fond;
+  background: var(--encre);
+}
+.chip b { @apply font-medium opacity-70; }
+.fut {
+  @apply flex-none w-1.5 h-4.5;
+  background: var(--pc,var(--orange));
+}
+.band-ink .fut { background: var(--pcs,var(--orange)); }
+.badge {
+  @apply inline-flex items-center min-h-6 py-0.5 px-2.5 rounded-full bg-(--creme-fixe) text-(--encre-fixe) font-medium text-[11px] leading-4 font-sans tracking-[.02em];
+}

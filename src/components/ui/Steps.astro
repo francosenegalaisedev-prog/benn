@@ -1,0 +1,8 @@
+---
+// Étapes numérotées (« Comment ça se passe ») des pages Contact et Grands comptes.
+interface Props {
+  items: { title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+<ol class="steps">{items.map((s) => <li><b>{s.title}</b><span>{s.text}</span></li>)}</ol>

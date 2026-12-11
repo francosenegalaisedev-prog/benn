@@ -1,0 +1,19 @@
+---
+// « Référencement » (pôle 5), écrit en utilitaires Tailwind : le modèle pour les nouvelles sections.
+// Jetons benn (src/styles/global.css) : bg-surface, border-filet, text-encre-douce suivent le thème clair ou sombre ;
+// text-pole prend la couleur du pôle de la section (data-p="5").
+import SectionHead from '../ui/SectionHead.astro';
+
+const CARTES = [
+  { k: 'SEO', title: 'Le référencement naturel', text: 'Nous travaillons votre site pour qu’il remonte dans Google quand un client cherche votre métier près de chez lui.' },
+  { k: 'GEO', title: 'Le référencement dans les IA', text: 'Nous préparons vos contenus pour que ChatGPT, Gemini ou Perplexity citent votre entreprise quand on leur demande conseil.' },
+];
+---
+<section class="band v3b" id="referencement" data-p="5"><div class="wrap">
+ <SectionHead kicker="Référencement" title="Être trouvé sur Google, être cité par les IA" />
+ <div class="grid gap-4 md:grid-cols-2">
+  {CARTES.map((c) => <article class="rounded-2xl border border-filet bg-surface px-7 pt-7 pb-7.5"><p class="text-[clamp(40px,5vw,56px)] leading-none font-medium tracking-[-.02em] text-pole">{c.k}</p><h3 class="h3 mt-4 mb-2">{c.title}</h3><p class="text-encre-douce">{c.text}</p></article>)}
+ </div>
+ <p class="mt-7 mb-[22px] max-w-[46em] text-lg/7 text-pretty"><b>L’intérêt :</b> des clients qui vous trouvent au moment où ils cherchent, sans payer chaque visite.</p>
+ <div class="row"><a class="btn mag" href="contact.html#svc-referencement-seo-et-geo">Demander un devis référencement</a></div>
+</div></section>

@@ -1,0 +1,11 @@
+---
+// En-tête des pages intérieures (Réalisations, L'agence, Contact, 404) : surtitre, titre, chapeau, puis le contenu passé.
+interface Props {
+  kicker: string;
+  title: string;
+  lead: string;
+}
+const { kicker, title, lead } = Astro.props;
+---
+<section class="ph"><div class="wrap ph-in"><p class="etq">{kicker}</p><h1 class="display">{title}</h1>
+ <p class="chapeau">{lead}</p><slot /></div></section>

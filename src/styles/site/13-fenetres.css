@@ -1,0 +1,57 @@
+/* 13 · Fenêtre des photos et fiche LogCard.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- fenêtre (photo, vidéo, démonstration) ---------- */
+.dlg {
+  @apply w-[min(960px,100%_-_24px)] max-h-[calc(100dvh_-_24px)] p-0 rounded-2xl bg-surface text-encre overflow-auto;
+  border: 0;
+}
+.dlg::backdrop { @apply bg-[rgba(20,20,20,.72)]; }
+.dlg-h { @apply flex items-center justify-between gap-4 py-4 px-5; }
+.dlg-h h2 { @apply font-medium text-[17px] leading-6; }
+.x { @apply flex-none min-h-9 py-0.5 px-3.5 rounded-full border border-encre bg-transparent text-[13px]; }
+.x:hover {
+  @apply text-fond;
+  background: var(--encre);
+}
+.dlg-m img, .dlg-m video { @apply w-full max-h-[68dvh] object-contain; }
+.dlg-b { @apply pt-4 px-5 pb-5; }
+.dlg-b p { @apply text-encre-douce; }
+.dlg-b .row { @apply mt-3.5; }
+/* ---------- la fiche LogCard de benn, dans un téléphone ---------- */
+.fp { @apply fixed inset-0 z-80; }
+.fp-bg {
+  @apply absolute inset-0 bg-[rgba(20,20,20,.6)] opacity-0;
+  transition: opacity .24s;
+}
+.fp-in {
+  @apply absolute right-0 top-0 bottom-0 w-[min(440px,100%)] flex flex-col gap-3.5 py-4.5 px-5 bg-(--encre-fixe) text-(--creme-fixe);
+  transform: translateX(100%);
+  transition: transform .24s;
+}
+.fp.in .fp-bg { @apply opacity-100; }
+.fp.in .fp-in { transform: none; }
+.fp-on { @apply overflow-hidden; }
+.fp-h { @apply flex items-start justify-between gap-3; }
+.fp-h h2 { @apply mt-1 font-medium text-[17px] leading-6; }
+.fp .x { @apply border-(--creme-fixe) text-(--creme-fixe); }
+.fp .x:hover {
+  @apply text-(--encre-fixe);
+  background: var(--creme-fixe);
+}
+.fp-phone { @apply flex-1 min-h-0 flex justify-center; }
+.fp-phone iframe {
+  @apply w-[min(100%,340px)] h-full rounded-[28px] bg-[#0c0c0d];
+  border: 0;
+  box-shadow: 0 0 0 6px #2a2724;
+}
+.fp-b { @apply flex gap-3.5 items-center; }
+.fp-qr { @apply flex-none p-1.5 rounded-xl bg-white; }
+.fp-qrc { @apply w-23 h-23; }
+.fp-b p { @apply text-[13px] leading-[19px] text-(--douce-s); }
+.fp-acts { @apply flex flex-wrap gap-2 mt-2.5; }
+.fp .btn-2 { @apply border-(--creme-fixe) text-(--creme-fixe); }
+.fp .btn-2:hover {
+  @apply text-(--encre-fixe);
+  background: var(--creme-fixe);
+}

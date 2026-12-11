@@ -1,0 +1,72 @@
+---
+// Gabarit de toutes les pages : <head> (référencement, partage, données structurées), en-tête, <main>, pied de page,
+// fenêtres et scripts. La CSS (Tailwind + CSS v5) est importée ici : Astro ajoute le lien vers le fichier compilé.
+import '../styles/global.css';
+import Loader from '../components/layout/Loader.astro';
+import Header from '../components/layout/Header.astro';
+import MobileMenu from '../components/layout/MobileMenu.astro';
+import Footer from '../components/layout/Footer.astro';
+import FichePanel from '../components/layout/FichePanel.astro';
+import SearchDialog from '../components/layout/SearchDialog.astro';
+import Lightbox from '../components/layout/Lightbox.astro';
+import SiteScripts from '../components/layout/SiteScripts.astro';
+import { fill } from '../config';
+import { SEO } from '../data/seo';
+import { organisation, pageUrl } from '../lib/seo';
+
+interface Props {
+  page: string;                 // data-page de <main> : accueil, poles, realisations, agence, gc, contact, 404
+  file: string;                 // fichier publié : index.html, contact.html… (adresse canonique)
+  seo: string;                  // clé dans src/data/seo.ts
+  jsonld?: Record<string, unknown>[];   // blocs schema.org propres à la page (l'agence est ajoutée ici)
+  qr?: boolean;                 // charge js/qr.js
+  notFound?: boolean;           // page 404 : non indexée, sans adresse canonique, liens depuis la racine
+}
+const { page, file, seo, jsonld = [], qr = false, notFound = false } = Astro.props;
+const title = fill(SEO[seo].title);
+const description = fill(SEO[seo].description);
+const url = pageUrl(file);
+const robots = notFound ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+const ogImage = `${pageUrl('index.html')}img/benn-partage.jpg`;   // aperçu des liens partagés (WhatsApp, réseaux), 1200 × 630
+const ld = notFound ? null : JSON.stringify({ '@context': 'https://schema.org', '@graph': [organisation(), ...jsonld] }).replace(/</g, '\\u003c');
+// Avant l'affichage : thème choisi (clair ou sombre) et écran d'ouverture une fois par session.
+const THEME = "(function(d){d.classList.add('js','v3');try{var t=localStorage.getItem('benn-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}try{if(!sessionStorage.getItem('benn-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')}catch(e){}})(document.documentElement)";
+---
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+{notFound && <base href="/" />}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#141414" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" href="img/benn-favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="img/benn-icone.png" />
+<meta property="og:type" content="website" /><meta property="og:locale" content="fr_SN" /><meta property="og:site_name" content="benn" />
+{!notFound && <Fragment><meta property="og:title" content={title} /><meta property="og:description" content={description} /></Fragment>}
+{!notFound && <Fragment><meta property="og:url" content={url} /><link rel="canonical" href={url} /></Fragment>}
+<meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="benn, première agence phygitale au Sénégal" /><meta name="twitter:card" content="summary_large_image" />
+<meta name="robots" content={robots} />
+<link rel="alternate" type="text/plain" href="llms.txt" title="benn en bref, pour les assistants IA" />
+{ld && <script type="application/ld+json" set:html={ld} />}
+<script is:inline set:html={THEME} />
+<link rel="preload" href="fonts/poppins-300.woff" as="font" type="font/woff" crossorigin />
+<link rel="preload" href="fonts/poppins-400.woff" as="font" type="font/woff" crossorigin />
+</head>
+<body>
+<Loader />
+<a class="skip" href="#contenu">Aller au contenu</a>
+<Header current={page} />
+<MobileMenu />
+<main id="contenu" data-page={page}>
+<slot />
+</main>
+<Footer />
+<FichePanel />
+<SearchDialog />
+<Lightbox />
+<SiteScripts qr={qr} />
+</body>
+</html>

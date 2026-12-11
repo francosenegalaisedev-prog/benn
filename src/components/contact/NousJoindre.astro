@@ -1,0 +1,13 @@
+---
+// Carte « Nous joindre » (page Contact) : atelier et itinéraire, téléphone, langues, WhatsApp.
+import { ADRESSE, TEL, TEL_URI, WA_TARIFS, wa } from '../../config';
+
+const lieu = `${ADRESSE}, Sénégal`;
+const itineraire = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lieu)}`;
+---
+<div class="card"><h2 class="h3">Nous joindre</h2>
+   <ul class="info"><li><b>Atelier</b><span>{lieu}</span><br /><a class="lien" href={itineraire} target="_blank" rel="noopener">Itinéraire</a></li>
+    <li><b>Téléphone et WhatsApp</b><a class="lien" href={TEL_URI}>{TEL}</a></li>
+    <li><b>Langues</b><span>Français, wolof, anglais</span></li></ul>
+   <a class="btn btn-block" href={wa()} data-wa target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+   <a class="btn btn-2 btn-block" href={wa(WA_TARIFS)} data-tarifs target="_blank" rel="noopener">Recevoir notre liste de prestations</a></div>

@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>benn · Fiche LogCard</title>
+<meta name="description" content="La fiche LogCard de benn, première agence phygitale au Sénégal : prestations, réalisations, vidéo, devis et contact.">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="media/benn-photo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>/* ───── Socle : reproduit ce que la référence obtient de <body> (police, reset), limité à .fiche ─────
+   Spécificité volontairement basse et placé en premier : les règles de la fiche (ci-dessous) gagnent toujours. */
+.fiche { font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; text-align: start; }
+.fiche *, .fiche *::before, .fiche *::after { box-sizing: border-box; }
+.fiche :where(button, input, select, textarea) { font: inherit; color: inherit; padding: revert; border: revert; background: revert; appearance: revert; }
+.fiche :where(a) { color: inherit; text-decoration: none; }
+.fiche :where(img, svg, video, canvas) { display: inline; vertical-align: baseline; max-width: none; }
+.fiche :where(small) { font-size: smaller; }
+.fiche :where(h1, p, ul, ol, li, b, strong, em, i) { margin: revert; padding: revert; font-weight: revert; font-style: revert; }
+
+/* Styles de la fiche — extraits à l'identique de la référence (styles.css V2/V3/V6). */
+.fiche {
+  --pull: 0;
+  --p01: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--tx);
+  position: relative;
+}
+.th-or {
+  --bg: #0f0f10;
+  --sur: #18181a;
+  --line: #2a2a2e;
+  --tx: #f2ede6;
+  --mut: #a8a29a;
+  --acc: #d6b06a;
+  --hero: linear-gradient(180deg, #3a3024 0%, #1a1612 55%, #0f0f10 100%);
+  --btn: linear-gradient(135deg, #f3dfaa, #c9a25b);
+  --btn-tx: #1c150b;
+}
+.th-clair {
+  --bg: #f7f4ee;
+  --sur: #fff;
+  --line: #e8e1d5;
+  --tx: #1f1b16;
+  --mut: #6d665d;
+  --acc: #b8875a;
+  --hero: linear-gradient(180deg, #5b4331 0%, #2c2119 100%);
+  --btn: linear-gradient(135deg, #eab98a, #c98b58);
+  --btn-tx: #2a190c;
+}
+.th-bleu {
+  --bg: #f5f7fb;
+  --sur: #fff;
+  --line: #e1e7f0;
+  --tx: #16233a;
+  --mut: #5d6a7e;
+  --acc: #2f5b9a;
+  --hero: linear-gradient(180deg, #223b62 0%, #101b2e 100%);
+  --btn: #fff;
+  --btn-tx: #16233a;
+}
+.th-nuit {
+  --bg: #0c0c0d;
+  --sur: #161618;
+  --line: #27272b;
+  --tx: #f5f2ee;
+  --mut: #9d9892;
+  --acc: #ef1733;
+  --hero: linear-gradient(180deg, #34101a 0%, #0c0c0d 100%);
+  --btn: #ef1733;
+  --btn-tx: #fff;
+}
+.f-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: var(--hero);
+  padding: 14px 16px calc(18px + var(--pull) * 1px);
+}
+.f-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background: repeating-radial-gradient(
+    circle at 120% -20%,
+    transparent 0 22px,
+    rgba(255, 255, 255, 0.25) 23px 24px
+  );
+}
+.f-hero[style] {
+  --cover-h: 150px;
+  background: var(--hero);
+  padding: calc(var(--cover-h) - var(--av) * 0.5) 16px
+    calc(18px + var(--pull) * 1px);
+}
+.sz-s .f-hero[style] {
+  --cover-h: 125px;
+}
+.sz-l .f-hero[style] {
+  --cover-h: 180px;
+}
+.ly-logo .f-hero[style],
+.ly-banniere .f-hero[style] {
+  --cover-h: 175px;
+  min-height: 0;
+}
+.sz-l.ly-logo .f-hero[style],
+.sz-l.ly-banniere .f-hero[style] {
+  --cover-h: 205px;
+}
+.f-hero[style]::before {
+  display: block;
+  inset: 0 0 auto 0;
+  height: var(--cover-h);
+  opacity: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 9, 10, 0.28) 0%,
+      rgba(8, 9, 10, 0.03) 55%,
+      rgba(8, 9, 10, 0.18) 100%
+    ),
+    var(--cover) center/cover no-repeat;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+.f-hero[style] .f-chips {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+}
+.f-hero[style] .f-chips span,
+.f-hero[style] .f-chips button {
+  background: rgba(8, 9, 10, 0.54);
+  border-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.f-hero[style] .f-chips button[aria-pressed="true"] {
+  background: #fff;
+  color: #111;
+}
+.ly-portrait .f-hero[style] .f-id,
+.ly-duo .f-hero[style] .f-id,
+.ly-logo .f-hero[style] .f-id,
+.ly-banniere .f-hero[style] .f-id {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.f-hero[style] .f-ban,
+.ly-logo .f-hero[style] .f-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin: 0;
+}
+.f-hero[style] .f-av {
+  border: 3px solid var(--acc);
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 10px 24px rgba(0, 0, 0, 0.38);
+}
+.f-hero[style] .f-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rel .f-hero {
+  transition: padding 0.5s cubic-bezier(0.2, 1.25, 0.4, 1);
+}
+.f-chips {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.f-chips span, .f-chips button {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font:
+    700 9.5px Inter,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.18);
+  color: #fff;
+}
+.f-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.f-chips button[aria-pressed="true"] {
+  background: #fff;
+  color: #111;
+}
+.f-qrp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  transform: translate(-50%, -58%) scale(calc(0.55 + var(--p01) * 0.45));
+  opacity: var(--p01);
+  background: #fff;
+  color: #111;
+  border-radius: 20px;
+  padding: 12px 12px 8px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.f-qrp p {
+  margin: 6px 0 0;
+  font:
+    600 11px Inter,
+    sans-serif;
+  color: #444;
+  max-width: 176px;
+}
+.rel .f-qrp {
+  transition:
+    transform 0.5s cubic-bezier(0.2, 1.25, 0.4, 1),
+    opacity 0.35s;
+}
+.qr {
+  display: block;
+  border-radius: 6px;
+}
+.qr-fallback {
+  display: grid;
+  place-items: center;
+  background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0/16px 16px;
+  color: #ef1733;
+  font-weight: 800;
+}
+.f-id {
+  position: relative;
+  z-index: 2;
+  transform: translateY(calc(var(--pull) * -0.55px))
+    scale(calc(1 - var(--p01) * 0.28));
+  opacity: calc(1 - var(--p01) * 0.95);
+  transform-origin: 50% 0;
+}
+.rel .f-id {
+  transition:
+    transform 0.5s cubic-bezier(0.2, 1.25, 0.4, 1),
+    opacity 0.4s;
+}
+.f-hint {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 4px 0 10px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.55);
+  opacity: calc(1 - var(--p01));
+}
+.fiche {
+  --av: 92px;
+  --lg: 128px;
+}
+.sz-s {
+  --av: 72px;
+  --lg: 96px;
+}
+.sz-l {
+  --av: 112px;
+  --lg: 164px;
+}
+.f-av {
+  flex: none;
+  width: var(--av);
+  height: var(--av);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--sur);
+  color: var(--tx);
+  font:
+    700 calc(var(--av) * 0.32) Inter,
+    sans-serif;
+  border: 3px solid var(--acc);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.08),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.f-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ly-portrait .f-id, .ly-duo .f-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0 6px;
+}
+.f-names {
+  min-width: 0;
+}
+.f-names h1, .f-center h1, .f-ban h1 {
+  margin: 0;
+  font:
+    800 clamp(20px, 6vw, 24px)/1.1 Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.f-names p, .f-center p, .f-ban p {
+  margin: 4px 0 6px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12.5px;
+}
+.f-org {
+  display: inline-block;
+  border: 1px solid var(--acc);
+  color: var(--acc);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font:
+    700 10px Inter,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.th-bleu .f-org, .th-clair .f-org {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.f-duo {
+  position: relative;
+  flex: none;
+}
+.f-logo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.f-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.f-logo.badge {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  width: calc(var(--av) * 0.42);
+  height: calc(var(--av) * 0.42);
+  border-radius: 50%;
+  background: var(--sur);
+  border: 2px solid var(--acc);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  padding: 4px;
+}
+.ly-logo .f-hero, .ly-banniere .f-hero {
+  min-height: 300px;
+}
+.f-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 22px 0 4px;
+}
+.f-logo.big {
+  width: var(--lg);
+  height: var(--lg);
+  margin-bottom: 10px;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
+}
+.f-center .f-av {
+  margin-bottom: 10px;
+}
+.ly-banniere .f-hero {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+}
+.ly-banniere .f-id {
+  margin-top: auto;
+}
+.f-ban {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0 0 4px;
+}
+.f-logo.badge-lg {
+  width: calc(var(--lg) * 0.5);
+  height: calc(var(--lg) * 0.5);
+  border-radius: 14px;
+  background: #fff;
+  padding: 6px;
+  flex: none;
+}
+.f-acts {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 6px;
+}
+.f-acts a {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  padding: 6px 4px;
+  font:
+    700 10.5px/1.15 Inter,
+    sans-serif;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s, background 0.15s;
+}
+.f-acts a:active {
+  transform: scale(0.97);
+}
+.f-acts a.primary {
+  background: var(--btn);
+  color: var(--btn-tx);
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.f-acts a.whatsapp,
+.f-acts a.whatsapp.primary {
+  background: #25d366;
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.32);
+}
+.f-acts a.whatsapp:hover {
+  background: #1ebe5d;
+}
+.f-rappel-cta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  font:
+    700 12.5px Inter,
+    sans-serif;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s, background 0.15s;
+}
+.f-rappel-cta:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.f-rappel-cta:active {
+  transform: scale(0.98);
+}
+.f-rappel-sheet {
+  padding-top: 22px;
+}
+.f-rappel-sheet h3,
+.f-share-sheet h3 {
+  margin: 0 36px 12px 0;
+  font:
+    700 18px/1.25 Inter,
+    sans-serif;
+  color: var(--tx);
+}
+.f-share-sheet {
+  padding-top: 22px;
+  display: grid;
+  gap: 12px;
+}
+.f-share-qr-box {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sur);
+}
+.f-share-qr-box .qr {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.f-share-qr-box p {
+  margin: 0;
+  font:
+    600 13px/1.3 Inter,
+    sans-serif;
+  color: var(--tx);
+}
+.f-share-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+.f-share-actions .f-btn {
+  margin-top: 0;
+  width: 100%;
+}
+.f-share-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sur);
+  color: var(--tx);
+  font:
+    650 12.5px Inter,
+    sans-serif;
+  cursor: pointer;
+}
+.f-share-sec:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.f-share-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mut);
+  font:
+    600 11px Inter,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.f-share-divider::before,
+.f-share-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.f-share-url {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sur);
+  color: var(--mut);
+  font:
+    500 12px/1.35 Inter,
+    sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-share-feedback {
+  margin: 0;
+  text-align: center;
+  color: #15803d;
+  font:
+    650 12.5px Inter,
+    sans-serif;
+}
+.f-body {
+  padding: 4px 16px 20px;
+}
+.f-sec {
+  border-bottom: 1px solid var(--line);
+}
+.f-sec-h {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  padding: 15px 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--tx);
+}
+.f-ic {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--acc) 60%, transparent);
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+}
+.f-sec-h b {
+  font:
+    800 12px Inter,
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.f-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--acc) 70%, transparent),
+    transparent
+  );
+  min-width: 10px;
+}
+.f-sec-h small {
+  color: var(--mut);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.f-chev {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--acc) 14%, transparent);
+  color: var(--acc);
+  transition: transform 0.3s;
+}
+.f-sec.open .f-chev {
+  transform: rotate(180deg);
+}
+.f-sec-b {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.f-sec.open .f-sec-b {
+  grid-template-rows: 1fr;
+}
+.f-sec-b > div {
+  overflow: hidden;
+}
+.f-sec.open .f-sec-b > div {
+  padding-bottom: 16px;
+}
+.f-txt {
+  margin: 0 0 10px;
+  color: var(--tx);
+  opacity: 0.88;
+  line-height: 1.65;
+  font-size: 13.5px;
+}
+.muted {
+  opacity: 0.6;
+}
+.f-soc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+.f-soc a, .f-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--sur);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  font:
+    700 12px Inter,
+    sans-serif;
+}
+.f-soc a span {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--acc) 14%, transparent);
+  color: var(--acc);
+}
+.f-soc a svg:last-child, .f-links a svg {
+  margin-left: auto;
+  color: var(--mut);
+}
+.f-links {
+  display: grid;
+  gap: 8px;
+}
+.f-hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sur);
+}
+.f-hours li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  border-top: 1px solid var(--line);
+}
+.f-hours li:first-child {
+  border-top: 0;
+}
+.f-hours li span {
+  color: var(--mut);
+}
+.f-hours li.now {
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+}
+.f-hours li.now span {
+  color: var(--tx);
+  font-weight: 700;
+}
+.f-hours em {
+  margin-left: 8px;
+  font-style: normal;
+  background: var(--acc);
+  color: #fff;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font:
+    800 9px Inter,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.f-cat-s + .f-cat-s {
+  margin-top: 12px;
+}
+.f-cat-t {
+  margin: 0 0 6px;
+  font:
+    800 11px Inter,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.f-art {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--sur);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+.f-art b {
+  display: block;
+  font-size: 13.5px;
+}
+.f-art b em {
+  margin-left: 6px;
+  font:
+    800 9px Inter,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: var(--acc);
+  color: #111;
+  font-style: normal;
+}
+.f-art span {
+  display: block;
+  color: var(--mut);
+  font-size: 12px;
+}
+.f-art-r {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex: none;
+}
+.f-art-r strong {
+  font-size: 12.5px;
+  color: var(--acc);
+}
+.f-art-r a {
+  font:
+    700 11px Inter,
+    sans-serif;
+  border: 1px solid var(--acc);
+  color: var(--acc);
+  border-radius: 16px;
+  padding: 3px 10px;
+}
+.f-car-v {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 4/3;
+}
+.f-car-v img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.f-car-b {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.f-car-b.l {
+  left: 10px;
+}
+.f-car-b.r {
+  right: 10px;
+}
+.f-car-n {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+.f-car-n small {
+  color: var(--mut);
+  font-size: 11px;
+}
+.f-car-n span {
+  display: flex;
+  gap: 4px;
+}
+.f-car-n i {
+  width: 6px;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.f-car-n i.on {
+  width: 16px;
+  background: var(--acc);
+}
+.f-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font:
+    800 12px Inter,
+    sans-serif;
+  cursor: pointer;
+  background: var(--btn);
+  color: var(--btn-tx);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+.f-btn.sm {
+  padding: 8px 11px;
+  font-size: 11px;
+}
+.f-form {
+  display: grid;
+  gap: 8px;
+}
+.f-form input {
+  border: 1px solid var(--line);
+  background: var(--sur);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--tx);
+}
+.f-ok {
+  margin: 0;
+  color: var(--acc);
+  font-weight: 700;
+}
+.f-review {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--sur);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.f-review b {
+  display: block;
+  font-size: 14px;
+}
+.f-review span {
+  color: var(--mut);
+  font-size: 12px;
+}
+.f-foot {
+  padding: 18px 0 70px;
+  color: var(--mut);
+  font-size: 11px;
+}
+.f-foot div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.f-foot a {
+  color: var(--acc);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.f-foot p {
+  margin: 10px 0 0;
+  line-height: 1.55;
+}
+.f-badge {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 8px;
+}
+.f-save {
+  position: sticky;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -58px auto 14px;
+  border: 1px solid color-mix(in srgb, var(--acc) 70%, transparent);
+  border-radius: 30px;
+  padding: 11px 18px;
+  font:
+    800 12px Inter,
+    sans-serif;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--tx);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+.f-chipsbar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: none;
+}
+.f-chipsbar::-webkit-scrollbar {
+  display: none;
+}
+.f-chipsbar button {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--sur);
+  color: var(--tx);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font:
+    700 11.5px Inter,
+    sans-serif;
+  cursor: pointer;
+}
+.f-chipsbar button.on {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #111;
+}
+.f-chipsbar small {
+  opacity: 0.6;
+  margin-left: 3px;
+}
+.f-dishes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.f-dish {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--tx);
+  cursor: pointer;
+}
+.f-dish-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 4/5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--sur);
+}
+.f-dish-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.f-dish:hover .f-dish-img img {
+  transform: scale(1.05);
+}
+.f-dish-img::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+}
+.f-play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.f-dish-img em {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 1;
+  font:
+    800 9px Inter,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--acc);
+  color: #111;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-style: normal;
+}
+.f-dish b {
+  font-size: 13px;
+  line-height: 1.25;
+  margin-top: 4px;
+}
+.f-dish span:not(.f-dish-img):not(.f-play) {
+  font-size: 12px;
+  color: var(--acc);
+  font-weight: 700;
+}
+.f-sheet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-end;
+  animation: fIn 0.25s both;
+}
+.f-sheet {
+  position: relative;
+  width: 100%;
+  max-height: 92%;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--tx);
+  border-radius: 22px 22px 0 0;
+  animation: fUp 0.38s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  overscroll-behavior: contain;
+}
+@keyframes fIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fUp {
+  from {
+    transform: translateY(40%);
+    opacity: 0.4;
+  }
+}
+.f-sheet-x {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.f-short {
+  position: relative;
+  aspect-ratio: 9/16;
+  max-height: 62vh;
+  margin: 0 auto;
+  background: #000;
+  overflow: hidden;
+  border-radius: 22px 22px 0 0;
+}
+.f-short video, .f-short img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.f-short img.kb {
+  animation: kb 6s ease-in-out infinite alternate;
+}
+@keyframes kb {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.14) translateY(-2%);
+  }
+}
+.f-short-bar {
+  position: absolute;
+  left: 12px;
+  right: 56px;
+  top: 14px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+.f-short-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #fff;
+  transform-origin: left;
+  animation: bar 4s linear infinite;
+}
+@keyframes bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+.f-sheet-b {
+  padding: 16px 16px 22px;
+  display: grid;
+  gap: 10px;
+}
+.f-sheet-b p {
+  margin: 0;
+  opacity: 0.85;
+  line-height: 1.6;
+  font-size: 13.5px;
+}
+.f-sheet-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.f-sheet-h b {
+  font:
+    800 18px/1.25 Inter,
+    sans-serif;
+}
+.f-sheet-h strong, .f-price {
+  color: var(--acc);
+  font:
+    800 15px Inter,
+    sans-serif;
+}
+.f-sheet-b .f-btn {
+  justify-content: center;
+}
+.f-bien {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sur);
+  margin-bottom: 12px;
+}
+.f-bien-media {
+  position: relative;
+}
+.f-ph {
+  position: relative;
+}
+.f-ph-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  aspect-ratio: 16/10;
+  background: #111;
+}
+.f-ph-track::-webkit-scrollbar {
+  display: none;
+}
+.f-ph-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+.f-ph-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.f-ph-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 0.3s;
+}
+.f-ph-dots i.on {
+  width: 16px;
+  background: #fff;
+}
+.f-ph-n {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font:
+    700 10.5px Inter,
+    sans-serif;
+}
+.f-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  font:
+    800 10px Inter,
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-style: normal;
+  background: #1f7a4d;
+  color: #fff;
+}
+.f-tag.t-location {
+  background: #2f5b9a;
+}
+.f-tag.in {
+  position: static;
+  justify-self: start;
+}
+.f-bien-b {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: var(--tx);
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.f-bien-b strong {
+  color: var(--acc);
+  font:
+    800 15px Inter,
+    sans-serif;
+}
+.f-bien-b b {
+  font-size: 14px;
+}
+.f-bien-v {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mut);
+  font-size: 12px;
+}
+.f-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--tx);
+}
+.f-specs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.f-specs svg {
+  color: var(--acc);
+}
+.f-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font:
+    700 12px Inter,
+    sans-serif;
+  color: var(--acc);
+}
+.f-sheet-media .f-ph-track {
+  aspect-ratio: 4/3;
+}
+.f-grid-specs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.f-grid-specs li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: center;
+  background: var(--sur);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.f-grid-specs svg {
+  grid-row: span 2;
+  color: var(--acc);
+}
+.f-grid-specs span {
+  font-size: 10.5px;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.f-grid-specs b {
+  font-size: 13px;
+}
+.f-atouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.f-atouts span {
+  border: 1px solid color-mix(in srgb, var(--acc) 60%, transparent);
+  color: var(--tx);
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.f-art {
+  align-items: center;
+}
+.f-art-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: none;
+}
+.f-art-m {
+  flex: 1;
+  min-width: 0;
+}
+/* Vidéos */
+.f-vids{display:grid;gap:12px}
+.f-vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.f-vid.v{aspect-ratio:9/16;max-height:560px;margin-inline:auto}
+.f-vid iframe,.f-vid video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.f-vid-link{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid currentColor;text-decoration:none;color:inherit;font-weight:600}
+/* Page « section » ouverte par un sticker : en-tête compact + une seule section de la fiche.
+   Les variables de thème (--bg, --sur, --tx, --acc, --btn…) viennent de .th-* (Fiche.css). */
+.ss {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.ss-head {
+  padding: max(20px, env(safe-area-inset-top)) 20px 18px;
+  background: var(--hero);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.ss-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sur);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--acc);
+}
+.ss-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ss-name {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.ss-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-tx);
+  font-weight: 600;
+  font-size: 14px;
+}
+.ss-main {
+  flex: 1;
+  padding: 18px 16px 28px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.ss-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ss-title .f-ic {
+  color: var(--acc);
+  display: inline-flex;
+}
+.ss-foot {
+  padding: 16px 20px max(20px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 12px;
+  color: var(--mut);
+}
+.ss-foot a {
+  color: var(--acc);
+}
+
+/* Aperçu dans un mini téléphone (éditeur, administration) : la page occupe la hauteur de l'écran du téléphone */
+.fiche-preview-device-in .ss { min-height: 100%; }
+
+/* Page qui accueille la fiche : un téléphone au centre sur grand écran, la fiche en plein écran sur téléphone
+   (et dans un cadre : site benn, site LogCard). */
+:root{--lg-v:#228B22;--lg-g:#9B9B9B}
+html,body{margin:0;padding:0}
+body{background:#eef1ec;color:#14201a;font:15px/1.55 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.pg{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px;box-sizing:border-box}
+.pg-phone{position:relative;flex:none;width:390px;height:min(820px,calc(100vh - 48px));padding:12px;border-radius:46px;background:#111;box-shadow:0 30px 70px rgba(13,52,38,.25);box-sizing:border-box}
+.pg-scr{height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:36px;background:#0c0c0d;scrollbar-width:none}
+.pg-scr::-webkit-scrollbar{display:none}
+.pg-scr>.fiche{min-height:100%}
+.pg-phone>.dv-layer{position:absolute;inset:12px;border-radius:36px;overflow:hidden;pointer-events:none;background:transparent;min-height:0;z-index:60}
+.dv-layer>*{pointer-events:auto}
+.pg-phone>.dv-layer .f-sheet-bg{position:absolute}
+.f-x-toast{position:absolute;left:12px;right:12px;bottom:76px;z-index:8;padding:10px 12px;border-radius:12px;background:rgba(17,17,17,.94);color:#fff;font:500 12.5px/1.4 Inter,sans-serif;text-align:center}
+.f-hint{cursor:pointer}
+.pg-side{max-width:340px}
+.pg-side .lc{display:inline-block;height:40px}
+.pg-side .lc svg{display:block;height:100%;width:auto}
+.pg-k{margin:22px 0 6px;font:700 12px/1.3 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#228B22}
+.pg-side h1{margin:0 0 12px;font:800 30px/1.12 Inter,sans-serif;letter-spacing:-.015em}
+.pg-side p{margin:0 0 14px;color:#3d4a42}
+.pg-qr{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 18px;padding:14px 14px 10px;border-radius:18px;background:#fff;border:1px solid #dfe5dc}
+.pg-qr small{font-size:12.5px;color:#56645b}
+.pg-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#228B22;color:#fff;font-weight:600;text-decoration:none}
+.pg-btn:hover{background:#1c731c}
+.pg-side .pg-note{margin-top:18px;font-size:12.5px;color:#6b776f}
+
+/* téléphone, ou fiche affichée dans un cadre */
+@media (max-width:760px){
+  body{background:#0c0c0d}
+  .pg{display:block;min-height:0;padding:0}
+  .pg-phone{width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none}
+  .pg-scr{height:auto;overflow:visible;border-radius:0}
+  .pg-scr>.fiche{min-height:100vh}
+  .pg-phone>.dv-layer{position:fixed;inset:0;border-radius:0}
+  .pg-phone>.dv-layer .f-sheet-bg{position:fixed}
+  .f-x-toast{position:fixed}
+  .pg-side{display:none}
+}
+.embed body{background:#0c0c0d}
+.embed .pg{display:block;min-height:0;padding:0}
+.embed .pg-phone{width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none}
+.embed .pg-scr{height:auto;overflow:visible;border-radius:0}
+.embed .pg-scr>.fiche{min-height:100vh}
+.embed .pg-phone>.dv-layer{position:fixed;inset:0;border-radius:0}
+.embed .pg-phone>.dv-layer .f-sheet-bg{position:fixed}
+.embed .f-x-toast{position:fixed}
+.embed .pg-side{display:none}
+</style>
+</head>
+<body>
+<script>if(new URLSearchParams(location.search).has('embed')||window.self!==window.top)document.documentElement.classList.add('embed')</script>
+<path id="lg-i" fill-rule="evenodd" d="M1144 1040 1136 1040 1130 1036 1126 1031 1122 1021 1120 1019 1120 1015 1118 1013 1116 1008 1108 991 1106 981 1104 979 1104 976 1098 961 1096 959 1096 956 1090 946 1090 941 1088 939 1088 936 1086 934 1082 921 1080 919 1074 902 1072 900 1072 896 1070 895 1070 892 1064 882 1062 872 1058 865 1056 860 1056 856 1054 854 1050 842 1046 835 1046 832 1044 831 1044 828 1040 821 1040 816 1038 815 1028 788 1024 781 1024 777 1022 775 1020 768 1018 766 1018 763 1014 756 1014 753 1012 751 1010 743 1008 741 1008 736 1006 735 1000 721 1000 718 996 711 994 704 992 702 992 698 990 696 988 688 986 687 986 684 978 664 976 662 976 658 970 647 970 644 962 627 962 624 960 623 960 618 958 617 956 609 954 607 948 592 944 583 944 579 940 575 932 550 928 543 928 539 924 533 920 520 916 513 914 506 912 504 912 500 910 498 904 481 902 479 902 476 896 463 896 460 894 458 888 442 888 437 890 431 892 425 894 423 894 420 896 418 896 413 898 411 898 408 904 395 904 392 910 378 910 375 912 373 912 369 914 367 914 364 920 351 920 348 924 338 928 332 928 329 932 322 932 320 934 319 936 316 942 308 944 307 944 305 956 292 966 284 975 280 976 278 982 276 987 272 991 272 992 270 997 268 1005 266 1008 264 1014 264 1017 262 1031 260 1032 260 1055 260 1062 262 1069 262 1072 264 1077 264 1080 266 1087 266 1095 270 1097 272 1102 272 1109 276 1117 278 1120 280 1123 280 1131 284 1134 284 1141 288 1151 290 1152 292 1167 296 1168 298 1172 298 1180 302 1183 302 1184 304 1189 304 1191 306 1205 310 1224 318 1227 318 1229 320 1233 320 1246 326 1249 326 1257 330 1263 330 1268 334 1271 334 1273 336 1277 336 1290 342 1298 344 1312 350 1315 350 1317 352 1327 354 1328 356 1331 356 1337 358 1343 360 1350 364 1354 364 1356 366 1359 366 1360 368 1365 368 1367 370 1397 380 1404 384 1414 386 1445 398 1446 400 1449 400 1471 414 1490 432 1504 452 1504 455 1506 457 1508 463 1510 464 1510 467 1512 470 1512 473 1514 476 1516 487 1518 491 1518 497 1520 504 1520 527 1518 533 1516 548 1512 558 1512 561 1506 574 1506 577 1504 579 1504 583 1488 624 1488 627 1484 635 1484 638 1482 640 1478 655 1476 656 1474 665 1472 667 1472 671 1470 672 1470 676 1458 706 1458 709 1456 711 1456 715 1450 728 1450 731 1442 750 1442 753 1440 755 1440 759 1426 794 1426 798 1424 800 1424 803 1420 808 1420 814 1418 816 1418 819 1414 827 1414 831 1412 832 1410 841 1408 843 1408 847 1406 849 1404 857 1402 860 1402 863 1400 865 1398 874 1394 882 1394 885 1392 887 1392 891 1388 896 1382 918 1376 931 1376 935 1374 937 1372 942 1370 945 1367 948 1359 952 1344 958 1343 960 1339 960 1332 964 1328 964 1327 966 1312 970 1303 976 1299 976 1297 978 1270 988 1268 990 1265 990 1263 992 1259 992 1253 996 1245 998 1203 1016 1200 1016 1199 1018 1196 1018 1183 1024 1180 1024 1178 1026 1161 1032 1159 1034 1149 1038 1146 1038ZM1151 1338 1125 1338 1100 1332 1089 1328 1085 1328 1077 1324 1069 1322 1066 1320 1063 1320 1058 1316 1052 1316 1045 1312 1040 1312 1039 1310 1024 1306 1023 1304 1008 1300 1007 1298 997 1296 995 1294 992 1294 984 1290 981 1290 978 1288 970 1286 957 1280 953 1280 943 1274 940 1274 918 1266 915 1266 913 1264 909 1264 885 1254 882 1254 879 1252 871 1250 869 1248 864 1248 863 1246 860 1246 835 1236 832 1236 825 1232 821 1232 814 1228 811 1228 803 1224 800 1224 784 1218 782 1216 777 1216 775 1214 772 1214 767 1210 764 1210 740 1202 739 1200 735 1200 721 1192 710 1184 692 1167 690 1162 688 1161 688 1159 686 1158 672 1134 672 1130 670 1128 666 1116 662 1095 662 1067 664 1062 664 1056 668 1044 668 1040 670 1039 670 1035 672 1033 672 1029 674 1027 676 1018 678 1016 682 1002 684 999 684 996 688 990 688 985 690 983 690 980 696 966 696 960 700 955 702 947 704 945 704 941 708 933 710 925 712 923 716 908 720 901 720 896 722 895 726 880 728 879 732 864 734 863 736 853 738 851 738 848 742 840 742 837 744 834 746 826 752 813 752 809 754 807 754 804 758 796 758 793 768 769 768 765 770 763 770 760 782 730 782 727 784 725 784 721 786 719 786 716 790 708 790 705 792 703 796 688 798 687 800 677 802 675 802 672 808 659 808 656 814 640 816 639 816 633 818 631 818 628 820 623 824 612 826 606 833 600 846 600 854 605 858 612 858 617 864 626 864 630 866 632 872 649 874 651 874 655 876 656 876 659 880 666 880 671 882 672 894 703 896 705 896 710 900 716 900 719 902 720 902 723 910 743 912 745 912 749 920 768 924 778 926 780 926 783 928 784 928 789 930 790 932 795 932 799 934 800 934 803 938 810 942 822 944 824 944 828 946 832 952 850 958 860 958 863 960 864 960 868 962 870 968 887 970 889 976 904 976 907 978 909 980 919 984 924 984 927 986 928 986 931 992 944 992 947 996 956 996 959 1000 966 1002 968 1006 981 1008 983 1008 986 1010 988 1010 991 1014 998 1014 1001 1016 1003 1020 1018 1024 1022 1024 1026 1026 1028 1028 1035 1030 1040 1036 1055 1038 1057 1038 1060 1040 1062 1040 1066 1042 1067 1044 1075 1052 1085 1052 1087 1056 1090 1056 1092 1072 1108 1090 1120 1093 1120 1104 1126 1108 1126 1111 1128 1119 1130 1126 1130 1133 1132 1144 1132 1145 1130 1161 1130 1164 1128 1169 1128 1178 1124 1181 1124 1188 1120 1191 1120 1193 1118 1201 1116 1213 1110 1225 1106 1227 1104 1231 1104 1233 1102 1236 1102 1238 1100 1265 1090 1267 1088 1271 1088 1273 1086 1285 1082 1292 1078 1296 1076 1306 1078 1312 1081 1312 1083 1314 1084 1316 1088 1314 1103 1312 1106 1312 1111 1310 1113 1302 1138 1296 1151 1296 1155 1294 1157 1292 1165 1290 1168 1290 1171 1284 1184 1282 1193 1280 1195 1280 1199 1278 1200 1278 1204 1274 1212 1274 1215 1272 1216 1272 1220 1268 1228 1268 1231 1264 1238 1264 1243 1262 1245 1256 1263 1254 1264 1254 1266 1250 1274 1248 1275 1246 1279 1236 1292 1232 1296 1231 1298 1216 1312 1214 1312 1213 1314 1204 1318 1201 1322 1195 1324 1189 1328 1184 1328 1183 1330 1171 1334Z"/><path id="lg-l" fill-rule="evenodd" d="M457 2200 232 2200 222 2194 216 2183 216 1559 221 1554 322 1554 328 1560 328 2090 330 2097 336 2108 344 2116 352 2122 360 2124 366 2124 367 2126 457 2126 460 2128 462 2133 462 2193ZM708 2200 550 2200 549 2198 544 2198 525 2190 516 2184 508 2174 500 2160 496 2143 496 1824 500 1809 508 1793 520 1782 536 1772 554 1768 704 1768 705 1770 712 1770 727 1774 738 1782 750 1793 758 1808 762 1824 762 2145 758 2160 754 2170 748 2178 740 2186 733 2190 723 2196ZM1005 2344 824 2344 820 2342 818 2337 818 2280 822 2276 824 2274 954 2274 961 2272 966 2266 970 2259 970 2215 964 2206 960 2202 952 2200 848 2200 843 2198 824 2190 816 2184 802 2168 796 2154 794 2144 794 1824 798 1809 808 1793 823 1778 835 1772 845 1770 852 1770 853 1768 1055 1768 1062 1774 1062 2288 1060 2298 1054 2312 1041 2328 1024 2338 1012 2342 1006 2342ZM658 2130 663 2128 666 2125 670 2118 670 1850 668 1846 662 1840 657 1838 602 1838 596 1840 590 1846 588 1851 588 2117 590 2124 594 2128 600 2130ZM958 2130 962 2128 966 2124 970 2118 970 1851 967 1846 961 1840 956 1838 901 1838 895 1840 888 1846 886 1851 886 2118 890 2125 899 2130Z"/><path id="lg-c" fill-rule="evenodd" d="M1311 2200 1179 2200 1174 2198 1168 2198 1167 2196 1163 2196 1156 2192 1152 2192 1151 2190 1149 2190 1142 2186 1129 2176 1120 2166 1120 2164 1114 2159 1104 2139 1104 2134 1102 2132 1102 2128 1100 2125 1100 2118 1098 2111 1098 1645 1098 1644 1098 1636 1102 1621 1104 1619 1104 1614 1106 1612 1112 1598 1118 1590 1120 1589 1120 1587 1131 1576 1140 1570 1141 1568 1144 1568 1145 1566 1151 1564 1152 1562 1155 1562 1163 1558 1166 1558 1168 1556 1173 1556 1179 1554 1311 1554 1327 1558 1334 1562 1337 1562 1346 1568 1348 1568 1368 1584 1374 1593 1376 1594 1376 1597 1380 1601 1380 1603 1382 1605 1382 1607 1386 1616 1388 1623 1390 1627 1392 1637 1392 1763 1385 1768 1286 1768 1283 1768 1280 1764 1280 1655 1278 1653 1278 1648 1276 1647 1274 1642 1263 1632 1259 1632 1257 1630 1254 1630 1250 1628 1240 1628 1236 1630 1232 1630 1230 1632 1227 1632 1223 1634 1216 1642 1210 1655 1210 2097 1216 2111 1222 2118 1232 2124 1236 2124 1240 2126 1249 2126 1257 2124 1263 2120 1276 2108 1278 2100 1280 2098 1280 1989 1283 1986 1285 1986 1287 1984 1383 1984 1387 1986 1392 1990 1392 2116 1390 2120 1390 2127 1388 2130 1386 2139 1378 2155 1376 2156 1376 2159 1374 2160 1361 2176 1337 2192 1334 2192 1327 2196 1323 2196ZM2200 2200 1992 2200 1977 2196 1975 2194 1969 2192 1961 2186 1952 2176 1952 2174 1950 2173 1946 2167 1944 2163 1944 2160 1942 2159 1942 2155 1940 2151 1938 2128 1938 2127 1938 1836 1938 1835 1938 1824 1942 1814 1942 1810 1948 1797 1952 1794 1952 1792 1959 1784 1967 1780 1968 1778 1970 1778 1971 1776 1974 1776 1976 1774 1981 1772 1984 1770 1995 1770 1996 1768 2095 1768 2103 1766 2112 1759 2112 1755 2114 1752 2114 1560 2118 1554 2200 1554 2206 1559 2206 2194ZM1685 2200 1473 2200 1471 2198 1468 2198 1465 2196 1457 2194 1448 2188 1434 2174 1428 2162 1426 2153 1424 2150 1424 1952 1426 1951 1426 1948 1428 1942 1432 1939 1432 1936 1441 1928 1456 1922 1575 1922 1576 1920 1587 1920 1594 1914 1598 1907 1598 1852 1594 1846 1588 1840 1584 1840 1583 1838 1440 1838 1438 1836 1434 1831 1434 1824 1434 1823 1434 1792 1434 1791 1434 1774 1440 1768 1631 1768 1632 1770 1640 1770 1652 1774 1654 1776 1657 1776 1658 1778 1667 1782 1676 1792 1684 1803 1690 1820 1690 2195ZM1807 2200 1725 2200 1722 2196 1720 2191 1720 1832 1720 1831 1722 1817 1724 1813 1724 1810 1728 1804 1728 1801 1734 1792 1744 1782 1747 1780 1753 1776 1756 1776 1760 1772 1763 1772 1770 1770 1775 1770 1776 1768 1903 1768 1910 1774 1910 1823 1910 1825 1910 1826 1910 1832 1906 1836 1904 1838 1829 1838 1826 1840 1822 1840 1814 1848 1812 1853 1812 2193ZM2100 2130 2107 2128 2112 2123 2112 2120 2114 2117 2114 1852 2112 1849 2112 1846 2105 1840 2102 1840 2099 1838 2045 1838 2042 1840 2038 1840 2032 1847 2032 1852 2030 1853 2030 2116 2032 2121 2034 2125 2037 2128 2039 2128 2040 2130 2044 2130ZM1536 2131 1584 2130 1592 2128 1598 2119 1598 2113 1598 2112 1598 2111 1598 2000 1591 1994 1586 1990 1528 1990 1521 1994 1518 1999 1516 2000 1516 2006 1514 2007 1514 2013 1516 2014 1514 2016 1514 2114 1516 2119 1520 2128 1523 2128 1525 2130 1531 2132Z"/>
+<div class="pg">
+ <div class="pg-phone"><div class="pg-scr" id="scr"></div><div class="dv-layer" id="layer"></div></div>
+ <aside class="pg-side" aria-label="À propos de cette fiche">
+  <a class="lc" href="https://www.logcard.io" target="_blank" rel="noreferrer" aria-label="LogCard"><svg class="lg" viewBox="-609 1449 2855 935" role="img" aria-label="LogCard"><use href="#lg-i" transform="translate(-1045.1 1302.3) scale(0.7191)" class="lg-v"/><use href="#lg-l" class="lg-g"/><use href="#lg-c" class="lg-v"/></svg></a>
+  <p class="pg-k">Exemple réel · formule Signature</p>
+  <h1>La fiche LogCard de benn</h1>
+  <p>Prestations, réalisations, vidéo, devis et contact : tout benn dans une fiche qui s’ouvre d’un simple scan.</p>
+  <div class="pg-qr"><div id="pg-qr"></div><small>Scannez pour l’ouvrir sur votre téléphone</small></div>
+  <div><a class="pg-btn" href="https://www.logcard.io/register" target="_blank" rel="noreferrer">Créer ma fiche LogCard</a></div>
+  <p class="pg-note">Photos et vidéo : réalisations benn. Vignettes des prestations : visuels non contractuels.</p>
+ </aside>
+</div>
+<noscript><p style="padding:24px;color:#fff">benn · Première agence phygitale au Sénégal · __TEL__ · Saly Niakh Niakhal, Mbour, Sénégal</p></noscript>
+<script>window.FICHE={"id": 0, "slug": "benn", "formule": "signature", "statut": "active", "enLigneSeule": false, "stickerSections": ["catalogue", "galerie", "rappel"], "prenom": "", "nom": "benn", "fonction": "Première agence phygitale au Sénégal", "entreprise": "", "photo": "media/benn-photo.png", "logo": "media/benn-logo.png", "telephone": "__TEL__", "whatsapp": "__TEL__", "email": "__EMAIL__", "site": "__DOMAINE__/", "adresse": "Saly Niakh Niakhal, Mbour, Sénégal", "googlePlaceId": "", "dateEcheance": null, "scansTotal": 0, "data": {"secteur": "commerce", "premierBouton": "WHATSAPP", "messageWhatsapp": "Bonjour benn, je vous écris depuis votre fiche LogCard.", "presentation": "benn est une agence de communication phygitale installée à Saly Niakh Niakhal, sur la Petite Côte. Nous relions ce que vos clients voient sur place à ce qu’ils trouvent sur leur téléphone : une bâche, un menu, une enseigne deviennent des portes d’entrée vers vos contenus, d’un simple scan. Une seule équipe, cinq pôles qui se coordonnent : marketing phygital, audiovisuel, communication et community management, dispositifs phygitaux, développement informatique. De la stratégie à la pose, vous expliquez votre projet une seule fois. Notre atelier conçoit, imprime, encode et pose vos supports ; nos équipes créent vos contenus et développent vos outils numériques.", "reseauxSociaux": [], "liens": [{"label": "Recevoir notre liste de prestations 2027", "url": "https://wa.me/__WA__?text=Bonjour%20benn%2C%20je%20souhaite%20recevoir%20votre%20liste%20de%20prestations%202027."}, {"label": "Programme grands comptes", "url": "https://wa.me/__WA__?text=Bonjour%2C%20je%20vous%20contacte%20au%20sujet%20du%20programme%20grands%20comptes."}, {"label": "Rejoindre l’équipe benn", "url": "https://wa.me/__WA__?text=Bonjour%20benn%2C%20je%20souhaite%20rejoindre%20l%E2%80%99%C3%A9quipe."}, {"label": "LogCard : votre fiche, comme celle-ci", "url": "https://www.logcard.io"}], "horaires": [], "galerie": [{"type": "image", "url": "media/tournage-equipe.webp", "alt": "L’équipe en tournage"}, {"type": "image", "url": "media/drone-plage.webp", "alt": "La plage et l’ancienne jetée"}, {"type": "image", "url": "media/drone-villas.webp", "alt": "Un quartier de villas, vue zénithale"}, {"type": "image", "url": "media/tournage-camera.webp", "alt": "Tournage d’une visite virtuelle"}, {"type": "image", "url": "media/drone-piscine.webp", "alt": "Piscine et jardin, vue zénithale"}, {"type": "image", "url": "media/tournage-residence.webp", "alt": "Tournage dans une résidence"}, {"type": "image", "url": "media/pirogues.webp", "alt": "Pirogues sur la plage"}, {"type": "image", "url": "media/drone-littoral.webp", "alt": "Le littoral vu du ciel"}, {"type": "video", "url": "media/saly-vu-du-ciel.mp4", "alt": "Saly Niakh Niakhal, vu du ciel", "poster": "media/saly-vu-du-ciel.webp"}], "sections": [{"titre": "Marketing phygital", "articles": [{"nom": "Marketing stratégique", "description": "Étude du besoin et plan d’actions · Campagnes sponsorisées · WhatsApp · Activation terrain"}, {"nom": "Marketing opérationnel", "description": "Choix des supports phygitaux et mise en place"}]}, {"titre": "Audiovisuel", "articles": [{"nom": "Shooting produit / e-commerce", "description": "En studio ou sur place · Éclairage inclus · 10 à 20 photos retouchées · Haute définition", "badge": "Essentiel"}, {"nom": "Shooting corporate / marque", "description": "Demi-journée sur place · Locaux, équipe, ambiance · 20 à 50 photos retouchées", "badge": "Pro", "photo": "media/vignettes/tournage-residence.webp"}, {"nom": "Spot publicitaire / vidéo corporate", "description": "Script, tournage multi-plans · Habillage, sous-titres · Montage final", "badge": "Premium", "photo": "media/vignettes/tournage-equipe.webp"}, {"nom": "Spots radio et télévisés", "description": "Écriture, voix off et réalisation · Diffusion"}, {"nom": "Présentateur, présentatrice", "description": "Pour vos spots, vidéos et événements"}]}, {"titre": "Communication et community management", "articles": [{"nom": "Logo Essentiel", "description": "Votre logo professionnel", "badge": "Essentiel"}, {"nom": "Identité Pro", "description": "Logo et typographie · Brief · Variante du logo · Palette de couleurs", "badge": "Pro", "photo": "media/vignettes/creation-logo.webp"}, {"nom": "Charte complète", "description": "Identité de marque · Supports print · Supports digitaux", "badge": "Premium"}, {"nom": "Visuel petit format", "description": "Flyer, A4, affiche…"}, {"nom": "Visuel grand format", "description": "Bâche, panneau, kakémono, vitrine…", "photo": "media/vignettes/grande-bache.webp"}, {"nom": "CM Contenu client", "description": "Ouverture des comptes Facebook, Instagram, TikTok · 2 semaines de publications et contenus", "badge": "Essentiel"}, {"nom": "CM Visibilité", "description": "Tous vos réseaux gérés · Calendrier éditorial · Suivi régulier, photo et vidéo", "badge": "Pro", "photo": "media/vignettes/suivez-nous.webp"}, {"nom": "CM Grands comptes et institutions", "description": "Stratégie complète · Tournage chaque semaine · Gestion des publicités · Reporting détaillé", "badge": "Premium"}, {"nom": "Page Google Business", "description": "Création et optimisation · Google Maps et recherche Google"}, {"nom": "Mug personnalisé", "description": "Votre logo sur un mug"}, {"nom": "Mug réactif", "description": "Impression par sublimation"}, {"nom": "T-shirt", "description": "Marquage en sérigraphie ou en transfert"}, {"nom": "Polo", "description": "Marquage en sérigraphie ou en transfert"}, {"nom": "Casquette", "description": "Marquage en sérigraphie ou en transfert"}]}, {"titre": "Dispositifs phygitaux", "articles": [{"nom": "Avis Google", "description": "En sticker ou en carte NFC · Vos clients laissent un avis depuis leur téléphone"}, {"nom": "Wifi", "description": "En sticker ou en carte NFC · Vos clients se connectent depuis leur téléphone", "photo": "media/vignettes/qr-chevalet-wifi.webp"}, {"nom": "Bâche connectée", "description": "Façade ou chantier, avec son QR code", "photo": "media/vignettes/bache-chantier.webp"}, {"nom": "Kakémono connecté", "description": "Avec son QR code"}, {"nom": "Enseigne connectée", "description": "Support vinyle"}, {"nom": "Panneau connecté", "description": "Panneau d’accueil ou « À vendre »", "photo": "media/vignettes/panneau-a-vendre.webp"}, {"nom": "Chevalets de table", "description": "Menu, avis Google, Wi-Fi, WhatsApp", "photo": "media/vignettes/chevalet-menu.webp"}, {"nom": "Stickers de table et de porte", "description": "Sur les tables, au comptoir : le client scanne, la page s’ouvre", "photo": "media/vignettes/stickers-tailles.webp"}, {"nom": "Vitrophanie", "description": "Votre vitrine, connectée"}, {"nom": "Supports d’accueil et de service", "description": "Wi-Fi, room service, conciergerie · En français et en anglais", "photo": "media/vignettes/conciergerie.webp"}, {"nom": "Encodage et pose", "description": "Un QR code vers l’URL ou le site de votre choix · Chaque QR code testé avant la pose", "photo": "media/vignettes/atelier-supports.webp"}]}, {"titre": "Objets connectés", "articles": [{"nom": "Mug personnalisé connecté", "description": "Votre logo et un QR code vers la page de votre choix"}, {"nom": "Mug réactif connecté", "description": "Impression par sublimation"}, {"nom": "T-shirt connecté", "description": "Avec QR code · Marquage en sérigraphie ou en transfert"}, {"nom": "Polo connecté", "description": "Avec QR code · Marquage en sérigraphie ou en transfert", "photo": "media/vignettes/polo-qr.webp"}, {"nom": "Casquette connectée", "description": "Avec QR code · Marquage en sérigraphie ou en transfert"}]}, {"titre": "Développement informatique", "articles": [{"nom": "Landing Express", "description": "Modèle métier, 5 sections · Vos textes et photos · WhatsApp, appel, formulaire", "badge": "Essentiel", "photo": "media/vignettes/telephone-projet-soir.webp"}, {"nom": "Landing Premium", "description": "Sur mesure, création complète · Maquette dédiée · Test de 2 versions", "badge": "Premium"}, {"nom": "Vitrine Essentiel", "description": "5 pages sur modèle · Vos contenus · E-mails pro, Google Maps", "badge": "Essentiel"}, {"nom": "Vitrine Premium", "description": "Sur mesure, création complète · 12 pages sur mesure · Bilingue FR / EN", "badge": "Premium"}, {"nom": "Boutique Express", "description": "30 produits saisis · Commande WhatsApp, lien Wave · Suivi des commandes", "badge": "Essentiel", "photo": "media/vignettes/vitrine-produits.webp"}, {"nom": "Boutique Sur mesure", "description": "Sur mesure, création complète · Comptes clients, prix pros · Click and collect, stock · Back-office métier", "badge": "Premium"}, {"nom": "Application web", "description": "Votre outil métier sur ordinateur et sur téléphone · Back-office"}, {"nom": "Application mobile", "description": "Android et iPhone", "photo": "media/vignettes/chantier-application.webp"}]}], "rendezVous": {"label": "Demander un devis", "url": "https://wa.me/__WA__?text=Bonjour%20benn%2C%20je%20souhaite%20un%20devis."}, "onglets": [{"id": "presentation", "type": "presentation", "titre": "L’agence", "visible": true}, {"id": "catalogue", "type": "catalogue", "titre": "Nos prestations", "visible": true}, {"id": "methode", "type": "texte", "titre": "Notre méthode", "contenu": "Stratégie : nous définissons avec vous la cible, le besoin et le plan d’actions. Conception : l’univers de marque, les supports et les écrans. Développement : site, boutique, application. Déploiement : vos supports produits, encodés, testés et posés sur place. Activation : réseaux, vidéo, radio et télévision. Selon le besoin, votre projet passe par une étape ou par les cinq.", "visible": true}, {"id": "galerie", "type": "galerie", "titre": "Nos réalisations", "visible": true}, {"id": "videos", "type": "videos", "titre": "En vidéo", "visible": true}, {"id": "rendezvous", "type": "rendezvous", "titre": "Demander un devis", "visible": true}, {"id": "rappel", "type": "rappel", "titre": "Échangez contact", "visible": true}, {"id": "liens", "type": "liens", "titre": "Liens utiles", "visible": true}, {"id": "savoir", "type": "texte", "titre": "Bon à savoir", "contenu": "Chaque projet fait l’objet d’un devis écrit, avec ses délais. Sites : nom de domaine, hébergement et suivi mensuel en option. Community management : engagement 3 mois, budget publicitaire à votre charge. Marketing : budget publicitaire à votre charge. Textile : marquage en sérigraphie ou en transfert. Nous posons sur la Petite Côte ; au-delà, le déplacement est chiffré au devis. Photos et vidéo de cette fiche : réalisations benn. Vignettes des prestations : visuels non contractuels.", "visible": true}, {"id": "localisation", "type": "localisation", "titre": "Notre atelier", "visible": true}], "entete": {"disposition": "banniere", "taille": "l", "theme": "or", "couverture": "media/couverture-petite-cote.webp"}}};window.FICHE_URL="";</script>
+<script>/* Générateur de QR code : Kazuhiko Arase, licence MIT (http://www.d-project.com/), version modulaire de qrcode-terminal, regroupée pour le navigateur.
+   « QR Code » est une marque déposée de DENSO WAVE INCORPORATED. */
+(function(){var D={},C={};function R(n){n=n.replace(/^\.\//,'').replace(/\.js$/,'');if(C[n])return C[n].exports;var m={exports:{}};C[n]=m;D[n](m,m.exports,R);return m.exports}
+D['QRMode']=function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+D['QRErrorCorrectLevel']=function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+D['QRMaskPattern']=function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+D['QRMath']=function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+D['QRPolynomial']=function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+D['QRUtil']=function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+D['QRRSBlock']=function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+D['QRBitBuffer']=function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+D['QR8bitByte']=function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+D['index']=function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+window.YQR=function(t,lv){var Q=R('index'),L=R('QRErrorCorrectLevel'),q=new Q(-1,L[lv||'M']);q.addData(t);q.make();var n=q.getModuleCount(),o=[];for(var r=0;r<n;r++){var w=[];for(var c=0;c<n;c++)w.push(q.isDark(r,c));o.push(w)}return o};
+window.YQRsvg=function(t,dark){var m=window.YQR(t),n=m.length,p='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(m[r][c])p+='M'+c+' '+r+'h1v1h-1z';return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges" role="img"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+p+'" fill="'+(dark||'#0B0B0C')+'"/></svg>'};
+})();</script>
+<script>/* =====================================================================
+   Fiche LogCard publique, avec de vraies actions (exemple réel : benn).
+   - Données : window.FICHE, au format FicheRecord du front (types/fiche.ts), en formule Signature.
+   - Balisage : celui de Fiche.tsx, Section.tsx et des vues (fiche/views/*.tsx) ; styles : Fiche.css du produit.
+   - Ici, pas d'API : « Échangez contact » prépare le message sur WhatsApp au lieu de l'envoyer au back-office.
+   ===================================================================== */
+'use strict';
+// 30 nov., 17 h 51 (Julien) : sections fermées à l'ouverture (le produit des développeurs ouvre la première : Fiche.tsx).
+var FIRST_OPEN = false;
+(function () {
+  const F = window.FICHE, D = F.data || {}, E = D.entete || {};
+  const PUBLIC = window.FICHE_URL || '';
+  const APP = 'https://www.logcard.io';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PATHS = {
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6', globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', menu: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5', image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01', play: 'M5 4h14v16H5zM10 9l5 3-5 3z',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1', chat: 'M4 5h16v11H9l-5 4z', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  pin: 'M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z', text: 'M5 6h14M5 12h14M5 18h9',
+  wa: 'M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zM9.2 8.7c-.2-.4-.4-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.2 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.7-.8c-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z',
+  phone: 'M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+  mail: 'M3 6h18v12H3zM3.5 6.5l8.5 6.5 8.5-6.5', home: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6', close: 'M6 6l12 12M18 6L6 18', bed: 'M3 19v-9h18v9M3 15h18M7 10V7h5v3',
+  bath: 'M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0', area: 'M4 4h16v16H4zM9 4v5H4M20 15h-5v5', down: 'M12 4v11M7 10l5 5 5-5M5 20h14', chev: 'M6 9l6 6 6-6',
+  arrow: 'M7 17L17 7M9 7h8v8', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2',
+  share: 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13',
+  instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM16 11.4a4 4 0 1 1-7.9 1.2 4 4 0 0 1 7.9-1.2zM17.5 6.5h.01',
+  facebook: 'M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z', tiktok: 'M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5',
+  linkedin: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 4a2 2 0 1 0 0 .01'
+};
+
+  const I = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PATHS[n] || ''}"/></svg>`;
+
+  // droits de la formule Signature (lib/plans.ts)
+  const PLAN = { maxPresentation: 2000, maxSocial: 10, maxLinks: 10, maxPhotos: 8, maxVideos: 3, maxCatalogSections: 6, maxCatalogArticles: 12, catalogPrices: true, hasForm: true };
+  const TAB = {
+    presentation: ['Présentation', 'user'], menu: ['Menu interactif', 'play'], biens: ['Biens immobiliers', 'home'], catalogue: ['Produits & prestations', 'menu'],
+    galerie: ['Galerie', 'image'], videos: ['Vidéos', 'play'], liens: ['Liens', 'link'], rendezvous: ['Rendez-vous', 'cal'], rappel: ['Échangez contact', 'chat'],
+    horaires: ['Horaires', 'clock'], avis: ['Avis Google', 'star'], reseaux: ['Réseaux sociaux', 'globe'], localisation: ['Localisation', 'pin'], texte: ['Texte libre', 'text']
+  };
+  const DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const today = () => DAYS[new Date().getDay()];
+  const wa = (num, msg) => `https://wa.me/${(num || '').replace(/\D/g, '')}${msg ? '?text=' + encodeURIComponent(msg) : ''}`;
+  const fcfa = p => p ? `${new Intl.NumberFormat('fr-FR').format(Number(p))} FCFA` : '';
+  const ext = 'target="_blank" rel="noreferrer"';
+
+  const name = `${F.prenom || ''} ${F.nom || ''}`.trim();
+  // Enregistrer un fichier : page ouverte seule → lien de téléchargement ; dans la visionneuse d'artefacts → capacité
+  // « downloads » (PNG oui, .vcf non) ; dans un cadre (site benn, site LogCard) → pas de téléchargement.
+  const inFrame = window.self !== window.top;
+  const hasRuntime = !!(window.claude && typeof window.claude.use === 'function');
+  const canBlob = !inFrame && !hasRuntime;
+  let DL = null;
+  if (!inFrame && hasRuntime) window.claude.use('downloads').then(ns => { DL = ns; }, () => { });
+  const tabs = (D.onglets || []).filter(t => t.visible !== false);
+  const rappelTab = tabs.find(t => t.type === 'rappel');
+  const cbLabel = rappelTab && rappelTab.titre && rappelTab.titre !== 'Être rappelé' ? rappelTab.titre : 'Échangez contact';
+  const sections = tabs.filter(t => t.type !== 'rappel');
+  const shareUrl = PUBLIC || location.href.split('#')[0];
+  const qrUrl = shareUrl + (shareUrl.includes('?') ? '&' : '?') + 'source=qr';
+
+  /* ---------- QR code (gabarit de fiche/QR.tsx : marge 4, logo au centre, niveau H) ---------- */
+  function qrSVG(text, size = 176, logo = '') {
+    let m; try { m = window.YQR(text, 'H'); } catch (e) { m = null; }
+    if (!m) return '';
+    const n = m.length, q = 4, N = n + q * 2; let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c]) d += `M${c + q} ${r + q}h1v1h-1z`;
+    let hole = '';
+    if (logo) { const h = Math.round(n * 0.26), st = q + Math.floor((n - h) / 2); hole = `<rect x="${st - .5}" y="${st - .5}" width="${h + 1}" height="${h + 1}" rx="1.2" fill="#fff"/><image href="${logo}" x="${st}" y="${st}" width="${h}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`; }
+    return `<svg class="qr" viewBox="0 0 ${N} ${N}" width="${size}" height="${size}" role="img" aria-label="QR code de la fiche" shape-rendering="crispEdges"><rect width="${N}" height="${N}" fill="#fff"/><path d="${d}" fill="#0c0c0c"/>${hole}</svg>`;
+  }
+  window.ficheQR = qrSVG;
+
+  /* ---------- corps des onglets : fiche/views/*.tsx ---------- */
+  function videoItem(url, poster) {
+    if (/\.(mp4|webm|mov|m4v)$/i.test(url.split('?')[0])) return `<div class="f-vid"><video src="${esc(url)}" controls playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ''}></video></div>`;
+    return `<a class="f-vid-link" href="${esc(url)}" ${ext}>Voir la vidéo${I('arrow', 14)}</a>`;
+  }
+  function carousel(items) {
+    if (!items.length) return '';
+    return `<div class="f-car" data-i="0"><div class="f-car-v"><img src="${esc(items[0].url)}" alt="${esc(items[0].alt || '')}" draggable="false">${items.length > 1 ? `<button class="f-car-b l" data-x="car" data-v="-1" aria-label="Précédent">${I('left', 16)}</button><button class="f-car-b r" data-x="car" data-v="1" aria-label="Suivant">${I('right', 16)}</button>` : ''}</div><div class="f-car-n"><small>Photo 1 / ${items.length}</small><span>${items.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span></div></div>`;
+  }
+  const photos = () => (D.galerie || []).filter(g => g.type !== 'video' && g.url).slice(0, PLAN.maxPhotos);
+  function body(t) {
+    switch (t.type) {
+      case 'presentation': return `<p class="f-txt">${esc((D.presentation || '').slice(0, PLAN.maxPresentation))}</p>`;
+      case 'texte': return `<p class="f-txt">${esc(t.contenu)}</p>`;
+      case 'reseaux': return `<div class="f-soc">${(D.reseauxSociaux || []).slice(0, PLAN.maxSocial).map(s => `<a href="${esc(s.url)}" ${ext}><span>${I('globe', 15)}</span>${esc(s.label)}${I('arrow', 13)}</a>`).join('')}</div>`;
+      case 'liens': return `<div class="f-links">${(D.liens || []).slice(0, PLAN.maxLinks).map(l => `<a href="${esc(l.url)}" ${ext}>${esc(l.label)}${I('arrow', 14)}</a>`).join('')}</div>`;
+      case 'localisation': return `<div><p class="f-txt">${esc(F.adresse)}</p><a class="f-btn gold" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(F.adresse || '')}${F.googlePlaceId ? `&amp;query_place_id=${encodeURIComponent(F.googlePlaceId)}` : ''}" ${ext}>Ouvrir Google Maps ${I('arrow', 14)}</a></div>`;
+      case 'rendezvous': return `<a class="f-btn gold" href="${esc((D.rendezVous && D.rendezVous.url) || wa(F.whatsapp, D.messageWhatsapp))}" ${ext}>${I('cal', 16)}${esc((D.rendezVous && D.rendezVous.label) || 'Prendre rendez-vous')}</a>`;
+      case 'horaires': return `<ul class="f-hours">${(D.horaires || []).map(h => `<li class="${h.jour === today() ? 'now' : ''}"><span>${esc(h.jour)}${h.jour === today() ? '<em>Aujourd’hui</em>' : ''}</span><b>${esc(h.horaire)}</b></li>`).join('')}</ul>`;
+      case 'avis': return F.googlePlaceId ? `<div class="f-review"><div><b>Votre expérience compte</b><span>Partagez votre avis sur Google en un clic.</span></div><a class="f-btn gold sm" href="https://search.google.com/local/writereview?placeid=${encodeURIComponent(F.googlePlaceId)}" ${ext}>${I('star', 14)}Laisser un avis</a></div>` : '';
+      case 'galerie': return carousel(photos());
+      case 'videos': { const v = (D.galerie || []).filter(g => g.type === 'video' && g.url.trim()).slice(0, PLAN.maxVideos); return `<div class="f-vids">${v.map(g => videoItem(g.url, g.poster)).join('')}</div>`; }
+      case 'catalogue': return `<div class="f-cat">${(D.sections || []).filter(s => s.articles.some(a => a.nom)).slice(0, PLAN.maxCatalogSections).map(s => `<div class="f-cat-s"><p class="f-cat-t">${esc(s.titre)}</p>${s.articles.filter(a => a.nom).slice(0, PLAN.maxCatalogArticles).map(a => `<div class="f-art">${a.photo ? `<img class="f-art-img" src="${esc(a.photo)}" alt="" loading="lazy">` : ''}<div class="f-art-m"><b>${esc(a.nom)}${a.badge ? `<em class="bd-${esc(a.badge)}">${esc(a.badge)}</em>` : ''}</b>${a.description ? `<span>${esc(a.description)}</span>` : ''}</div>${PLAN.catalogPrices ? `<div class="f-art-r">${a.prix ? `<strong>${fcfa(a.prix)}</strong>` : ''}<a href="${esc(wa(F.whatsapp, `Bonjour, je souhaite commander : ${a.nom}`))}" ${ext}>Commander</a></div>` : ''}</div>`).join('')}</div>`).join('')}</div>`;
+      default: return '';
+    }
+  }
+  function summary(t) {
+    if (t.type === 'horaires') { const h = (D.horaires || []).find(x => x.jour === today()); return h ? `Aujourd’hui : ${h.horaire}` : ''; }
+    if (t.type === 'catalogue') return `${(D.sections || []).reduce((a, s) => a + s.articles.filter(x => x.nom).length, 0)} articles`;
+    return '';
+  }
+
+  /* ---------- la fiche : Fiche.tsx ---------- */
+  const siteHref = F.site && F.site.trim() ? (/^https?:\/\//i.test(F.site.trim()) ? F.site.trim() : `https://${F.site.trim()}`) : '';
+  const acts = [
+    F.whatsapp && { k: 'whatsapp', n: 'wa', l: 'WhatsApp', href: wa(F.whatsapp, D.messageWhatsapp) },
+    F.telephone && { k: 'appel', n: 'phone', l: 'Appeler', href: `tel:${F.telephone.replace(/\s/g, '')}` },
+    F.email && { k: 'email', n: 'mail', l: 'E-mail', href: `mailto:${F.email}` },
+    siteHref && { k: 'site', n: 'globe', l: 'Mon site', href: siteHref }
+  ].filter(Boolean);
+  const pb = (D.premierBouton || '').toLowerCase();   // WHATSAPP | APPEL | EMAIL : ce bouton passe en premier
+  acts.sort((a, b) => Number(b.k === pb) - Number(a.k === pb));
+  const avatar = (cls = '') => `<span class="f-av ${cls}">${F.photo ? `<img src="${esc(F.photo)}" alt="${esc(name)}">` : esc(((F.prenom || '')[0] || '') + ((F.nom || '')[0] || ''))}</span>`;
+  const logo = (cls = '') => F.logo ? `<span class="f-logo ${cls}"><img src="${esc(F.logo)}" alt="${esc(F.entreprise || name)}"></span>` : '';
+  function idHTML() {
+    const names = `<div class="f-names"><h1>${esc(name)}</h1><p>${esc(F.fonction)}</p>${F.entreprise ? `<span class="f-org">${esc(F.entreprise)}</span>` : ''}</div>`;
+    switch (E.disposition) {
+      case 'duo': return `<span class="f-duo">${avatar()}${logo('badge')}</span>${names}`;
+      case 'logo': return `<div class="f-center">${logo('big') || avatar()}<h1>${esc(name)}</h1><p>${esc(F.fonction)}</p></div>`;
+      case 'banniere': return `<div class="f-ban">${avatar()}<div class="f-names"><h1>${esc(name)}</h1><p>${esc(F.fonction)}${F.entreprise ? ' · ' + esc(F.entreprise) : ''}</p></div></div>`;
+      default: return avatar() + names;
+    }
+  }
+  function ficheHTML() {
+    return `<div class="fiche th-${E.theme || 'or'} ly-${E.disposition || 'portrait'} sz-${E.taille || 'm'} f-${F.formule} rel" id="fiche">
+<header class="f-hero"${E.couverture ? ` style="--cover:url(&quot;${esc(E.couverture)}&quot;)"` : ''}>
+<div class="f-chips"><button type="button" class="f-share-btn" data-x="share" aria-label="Partager la fiche">${I('share', 12)}Partager</button><button type="button" data-x="qr" aria-pressed="false">${I('qr', 12)}Afficher QR code</button></div>
+<div class="f-qrp" aria-hidden="true">${qrSVG(qrUrl, 176, F.logo)}<p>Scannez pour ouvrir la fiche de ${esc(F.prenom || name)}</p></div>
+<div class="f-id">${idHTML()}</div>
+<p class="f-hint" data-x="qr">${I('down', 12)}Tirez vers le bas pour afficher le QR code</p>
+<nav class="f-acts">${acts.map((a, i) => `<a href="${esc(a.href)}" class="${[i === 0 ? 'primary' : '', a.k === 'whatsapp' ? 'whatsapp' : ''].filter(Boolean).join(' ')}"${a.k === 'whatsapp' || a.k === 'site' ? ' ' + ext : ''}>${I(a.n, 14)}${a.l}</a>`).join('')}</nav>
+${PLAN.hasForm ? `<button type="button" class="f-rappel-cta" data-x="rappel">${I('chat', 15)}${esc(cbLabel)}</button>` : ''}
+</header>
+<main class="f-body">${sections.map((t, i) => `<section class="f-sec${FIRST_OPEN && i === 0 ? ' open' : ''}" id="s-${esc(t.id)}" data-type="${t.type}"><button class="f-sec-h" data-x="sec" aria-expanded="${FIRST_OPEN && i === 0}"><span class="f-ic">${I(TAB[t.type][1], 15)}</span><b>${esc(t.titre || TAB[t.type][0])}</b><i class="f-line"></i>${summary(t) ? `<small>${esc(summary(t))}</small>` : ''}<span class="f-chev">${I('chev', 14)}</span></button><div class="f-sec-b"><div>${body(t)}</div></div></section>`).join('')}
+<footer class="f-foot"><div><span>Mentions légales · Confidentialité</span><a href="${APP}" ${ext}>LogCard ${I('arrow', 11)}</a></div><p>Les informations envoyées via cette fiche servent uniquement à répondre à votre demande. Vous pouvez demander leur suppression en contactant l’établissement.</p>${F.enLigneSeule ? `<a class="f-badge" href="${APP}" ${ext}>Créée avec <b>LogCard</b></a>` : ''}</footer>
+</main>
+<button class="f-save" data-x="save">${I('down', 15)}Enregistrer le contact</button>
+</div>`;
+  }
+
+  /* ---------- montage ---------- */
+  const scr = $('#scr'), layer = $('#layer');
+  scr.innerHTML = ficheHTML();
+  const fiche = $('#fiche', scr);
+  layer.className = `dv-layer fiche th-${E.theme || 'or'}`;
+  fiche.style.setProperty('--pull', '0'); fiche.style.setProperty('--p01', '0');
+
+  const toast = msg => { $$('.f-x-toast', layer).forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'f-x-toast'; t.setAttribute('role', 'status'); t.textContent = msg; layer.appendChild(t); setTimeout(() => t.remove(), 2800); };
+  const sheet = (label, html) => { layer.innerHTML = `<div class="f-sheet-bg" data-x="close" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="f-sheet"><button class="f-sheet-x" data-x="close" aria-label="Fermer">${I('close', 18)}</button>${html}</div></div>`; };
+  const copy = async txt => { try { await navigator.clipboard.writeText(txt); return true; } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (er) { } ta.remove(); return ok; } };
+  const coords = () => [name, F.fonction, F.telephone && `Tél. ${F.telephone}`, F.whatsapp && `WhatsApp ${F.whatsapp}`, F.email, F.adresse, shareUrl].filter(Boolean).join(' · ');
+  function contactSheet() {
+    sheet('Enregistrer le contact', `<div class="f-sheet-b f-share-sheet"><h3>Enregistrer le contact</h3><div class="f-share-url" style="white-space:normal">${esc(coords())}</div><div class="f-share-actions">${canBlob ? `<button type="button" class="f-btn gold" data-x="vcf">${I('down', 15)}Ajouter au répertoire</button>` : ''}<button type="button" class="${canBlob ? 'f-share-sec' : 'f-btn gold'}" data-x="copy-c">${I('link', 14)}Copier les coordonnées</button></div><p class="f-share-feedback" role="status"></p></div>`);
+  }
+  function vcard() {
+    const e = (s = '') => String(s).replace(/([,;\\])/g, '\\$1');
+    const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${e(F.nom)};${e(F.prenom)};;;`, `FN:${e(name)}`, F.entreprise && `ORG:${e(F.entreprise)}`, F.fonction && `TITLE:${e(F.fonction)}`,
+      F.telephone && `TEL;TYPE=CELL:${F.telephone}`, F.email && `EMAIL:${F.email}`, F.site && `URL:${F.site}`, qrUrl && `URL:${qrUrl}`, F.adresse && `ADR:;;${e(F.adresse)};;;;`, 'END:VCARD'].filter(Boolean);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' }));
+    a.download = `${F.prenom || ''}-${F.nom || ''}.vcf`.replace(/\s+/g, '-').replace(/^-+/, ''); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('Contact enregistré : ouvrez le fichier pour l’ajouter au répertoire');
+  }
+  function qrPNG() {
+    let m; try { m = window.YQR(qrUrl, 'H'); } catch (e) { return; }
+    const n = m.length, q = 4, s = 12, cv = document.createElement('canvas'); cv.width = cv.height = (n + q * 2) * s;
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#0c0c0c';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c]) g.fillRect((c + q) * s, (r + q) * s, s, s);
+    const fn = `QR-${(name || 'fiche').replace(/\s+/g, '-')}.png`;
+    if (DL) return new Promise(res => cv.toBlob(b => DL.save({ filename: fn, data: b }).then(() => res('QR code enregistré'), e => res(e && e.code === 'declined' ? '' : 'Enregistrement impossible ici'))));
+    const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = fn; document.body.appendChild(a); a.click(); a.remove();
+    return Promise.resolve('QR code téléchargé');
+  }
+  function setQR(on) {
+    const b = $('.f-chips [data-x="qr"]', fiche); b.setAttribute('aria-pressed', on);
+    fiche.style.setProperty('--pull', on ? '210' : '0'); fiche.style.setProperty('--p01', on ? '1' : '0'); fiche.classList.toggle('pulling', on);
+    $('.f-qrp', fiche).setAttribute('aria-hidden', !on);
+  }
+  function openSection(key, scroll = true) {
+    const s = $$('.f-sec', fiche).find(x => x.id === 's-' + key || x.dataset.type === key);
+    if (!s) return false;
+    s.classList.add('open'); $('.f-sec-h', s).setAttribute('aria-expanded', 'true');
+    if (scroll) setTimeout(() => s.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+    return true;
+  }
+
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-x]'); if (!t) return;
+    const x = t.dataset.x;
+    switch (x) {
+      case 'close': if (ev.target === t || t.classList.contains('f-sheet-x') || t.closest('.f-sheet-x')) layer.innerHTML = ''; break;
+      case 'sec': { const s = t.closest('.f-sec'); const o = s.classList.toggle('open'); t.setAttribute('aria-expanded', o); break; }
+      case 'qr': setQR($('.f-chips [data-x="qr"]', fiche).getAttribute('aria-pressed') !== 'true'); break;
+      case 'share': sheet('Partager la fiche', `<div class="f-sheet-b f-share-sheet"><h3>Partager la fiche</h3><div class="f-share-qr-box">${qrSVG(qrUrl, 184, F.logo)}<p>${esc(name || F.entreprise || 'LogCard')}</p></div><div class="f-share-actions"><button type="button" class="f-btn gold" data-x="share-link">${I('share', 15)}Partager le lien</button>${DL || canBlob ? `<button type="button" class="f-share-sec" data-x="qr-dl">${I('down', 14)}Télécharger le QR</button>` : ''}</div><div class="f-share-divider"><span>ou via le lien</span></div><div class="f-share-url" title="${esc(shareUrl)}">${esc(shareUrl)}</div><div class="f-share-actions"><button type="button" class="f-share-sec" data-x="copy">${I('link', 14)}Copier le lien</button></div><p class="f-share-feedback" role="status"></p></div>`); break;
+      case 'share-link': if (navigator.share) navigator.share({ title: name, text: F.fonction, url: shareUrl }).catch(() => { }); else copy(shareUrl).then(ok => { const f = $('.f-share-feedback', layer); if (f) f.textContent = ok ? 'Lien copié' : shareUrl; }); break;
+      case 'copy': copy(shareUrl).then(ok => { const f = $('.f-share-feedback', layer); if (f) f.textContent = ok ? 'Lien copié' : 'Sélectionnez le lien pour le copier'; }); break;
+      case 'qr-dl': (qrPNG() || Promise.resolve('')).then(m => { const f = $('.f-share-feedback', layer); if (f && m) f.textContent = m; }); break;
+      case 'rappel': sheet(cbLabel, `<div class="f-sheet-b f-rappel-sheet"><h3>${esc(cbLabel)}</h3><form class="f-form" novalidate><p class="f-txt">Partagez vos coordonnées pour être recontacté rapidement.</p><input name="nom" required minlength="2" autocomplete="name" placeholder="Votre nom"><input name="telephone" required type="tel" autocomplete="tel" placeholder="Votre téléphone"><input name="email" type="email" autocomplete="email" placeholder="Votre e-mail (optionnel)"><input name="societe" type="text" autocomplete="organization" placeholder="Votre société (optionnel)"><button class="f-btn gold" type="submit">Envoyer mes coordonnées ${I('arrow', 14)}</button></form></div>`); setTimeout(() => { try { $('input', layer).focus({ preventScroll: true }); } catch (e) { } }, 80); break;
+      case 'car': { const box = t.closest('.f-car'), items = photos(); const i = (+box.dataset.i + +t.dataset.v + items.length) % items.length; box.dataset.i = i; const im = $('.f-car-v img', box); im.src = items[i].url; im.alt = items[i].alt || ''; $('.f-car-n small', box).textContent = `Photo ${i + 1} / ${items.length}`; $$('.f-car-n i', box).forEach((n, j) => n.classList.toggle('on', j === i)); break; }
+      case 'save': if (canBlob) vcard(); else contactSheet(); break;
+      case 'vcf': vcard(); break;
+      case 'copy-c': copy(coords()).then(ok => { const f = $('.f-share-feedback', layer); if (f) f.textContent = ok ? 'Coordonnées copiées : collez-les dans un nouveau contact' : 'Sélectionnez le texte pour le copier'; }); break;
+    }
+  });
+  document.addEventListener('submit', ev => {
+    const fo = ev.target.closest('.f-form'); if (!fo) return;
+    ev.preventDefault();
+    const v = k => (fo[k] && fo[k].value || '').trim();
+    if (v('nom').length < 2 || v('telephone').replace(/\D/g, '').length < 7) { toast('Indiquez votre nom et votre téléphone'); return; }
+    const msg = [`Bonjour ${name}, je souhaite échanger nos contacts.`, `Nom : ${v('nom')}`, `Téléphone : ${v('telephone')}`, v('email') && `E-mail : ${v('email')}`, v('societe') && `Société : ${v('societe')}`].filter(Boolean).join('\n');
+    window.open(wa(F.whatsapp, msg), '_blank', 'noopener');
+    fo.outerHTML = '<p class="f-ok" role="status">Merci ! WhatsApp s’ouvre avec vos coordonnées : il ne reste qu’à envoyer le message.</p>';
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && layer.innerHTML) layer.innerHTML = ''; });
+
+  // lien direct vers un onglet : …#catalogue (ou ?section=catalogue), comme les stickers par section /s/:slug/:section
+  const fromUrl = () => { const h = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('section') || ''; if (h) openSection(h); };
+  fromUrl(); addEventListener('hashchange', fromUrl);
+  window.ficheOpen = openSection;
+})();
+</script>
+<script>(function(){var u=(window.FICHE_URL||location.href.split('#')[0]);var b=document.getElementById('pg-qr');if(b&&window.ficheQR)b.innerHTML=window.ficheQR(u+(u.indexOf('?')<0?'?':'&')+'source=qr',150,window.FICHE.logo)})();</script>
+</body>
+</html>

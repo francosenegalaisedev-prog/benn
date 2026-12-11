@@ -1,0 +1,27 @@
+/* 02 · Typographie.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- typographie ---------- */
+.display, .h1, .h2, .h3, .h4 { @apply font-medium text-balance; }
+.display { @apply text-[clamp(38px,11.4vw,48px)] leading-[1.06] tracking-[-.02em]; }
+.h1 { @apply text-[34px] leading-[1.15] tracking-[-.01em]; }
+.h2 { @apply text-[26px] leading-[1.2] tracking-[-.01em]; }
+.h3 { @apply text-[20px] leading-[1.3]; }
+.h4 { @apply text-[17px] leading-[1.35]; }
+.chapeau { @apply font-light text-[18px] leading-7; }
+.petit { @apply text-[14px] leading-[22px]; }
+.soft { @apply text-encre-douce; }
+.etq { @apply font-medium text-[12px] leading-4 tracking-[.25em] uppercase text-encre-douce; }
+.etq .bn { @apply normal-case tracking-[.12em]; }
+.band-ink .etq, .band-ink .soft { @apply text-(--douce-s); }
+.lien, .txt a, .faq a, .note a {
+  @apply text-benn-terracotta underline-offset-3;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.lien:hover, .txt a:hover, .faq a:hover, .note a:hover { @apply decoration-2; }
+.band-ink .lien, .ft .lien { @apply text-benn-orange; }
+.sh { @apply max-w-[820px] mb-8; }
+.sh .etq { @apply mb-3; }
+.sh .chapeau { @apply mt-4; }
+.sh.center { @apply mx-auto text-center; }

@@ -1,0 +1,15 @@
+---
+// Ouverture de l'accueil : grand logotype animé, promesse, chiffre sourcé, appels à l'action.
+import Logotype from '../art/Logotype.astro';
+import { SLOGAN } from '../../config';
+---
+<section class="vh" id="top">
+ <div class="vh-art" aria-hidden="true"><Logotype class="vh-glow" prefix="g" fit /><Logotype class="vh-logo" prefix="v" fit gradients /></div>
+ <div class="wrap vh-in">
+  <h1 class="vh-h vh-long" data-split>Boostez votre visibilité, vos résultats et votre expérience client.</h1><p class="vh-stat" data-rise><b>90&#8239;%</b><span>des acheteurs passés en magasin avaient d’abord fait une recherche en ligne.</span><small>Source : étude mondiale Google/Ipsos, Global Retail Study, février 2019.</small></p>
+  <p class="vh-s" data-rise><i class="vh-f" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>{SLOGAN}</p>
+  <div class="vh-act" data-rise><a class="btn mag" href="contact.html#devis">Demander un devis</a><a class="btn btn-2 mag" href="#poles">Découvrir nos cinq pôles</a></div>
+  <p class="vh-gc mt-[clamp(14px,2.2svh,22px)] font-normal text-[clamp(14px,1.05vw,16px)] leading-[1.45] font-sans text-encre-douce" data-rise>Entreprises et institutions : <a class="lien" href="#grands-comptes">découvrez le programme grands comptes</a></p>
+ </div>
+ <a class="vh-down" href="#phygital-concret"><span>Défiler</span><i></i></a>
+</section>

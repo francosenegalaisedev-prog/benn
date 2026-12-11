@@ -1,0 +1,99 @@
+/* 24 · v3 : pied de page, recherche, curseur, thème.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- pied de page : « Parlons-en », le logotype qui touche le sol ---------- */
+.v3 .ft { @apply relative overflow-hidden pt-[clamp(84px,10vw,150px)]; }
+.ft-big .i {
+  @apply w-[.55em] h-[.55em] stroke-[1.1] text-benn-orange;
+  transition: translate .45s var(--ease);
+}
+.ft-big:hover .i { translate: .14em 0; }
+.v3 .ft-g { @apply gap-7; }
+.v3 .ft-g a .fut {
+  @apply inline-block mr-2.5 w-[5px] h-3.5;
+  vertical-align: -2px;
+  background: var(--pcs,var(--orange));
+}
+.ftl .tl {
+  @apply fill-(--creme-fixe) stroke-(--creme-fixe) stroke-3;
+  fill-opacity: .1;
+  stroke-opacity: .18;
+}
+.ftl .tf {
+  @apply fill-(--c);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.v3 .ft-b { @apply pb-0; }
+/* ---------- recherche (⌘K) ---------- */
+.cmdk {
+  @apply fixed inset-0 z-110 grid pt-[12vh] px-3.5 pb-3.5;
+  place-items: start center;
+}
+.cmdk-bg {
+  @apply absolute inset-0 bg-[rgb(8_7_6_/_.58)];
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.cmdk-in {
+  @apply relative w-[min(660px,100%)] max-h-[min(72vh,620px)] grid grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-3xl bg-surface border border-(--line);
+  box-shadow: 0 40px 100px -20px rgb(0 0 0 / .6);
+}
+.cmdk:not([hidden]) .cmdk-in { animation: cmdk-in .3s var(--ease); }
+@keyframes cmdk-in {from{opacity:0;transform:translateY(-12px) scale(.98)}}
+.cmdk-f { @apply flex items-center gap-3 pt-4 pr-4 pb-4 pl-5 border-b border-b-(--line); }
+.cmdk-f input {
+  @apply flex-1 min-h-0 py-1 px-0 rounded-none font-normal text-[18px] leading-[1.4] font-sans text-encre;
+  border: 0;
+  background: transparent;
+}
+.cmdk-f input:focus { outline: 0; }
+.cmdk-g { @apply pt-3 px-3 pb-1.5 font-medium text-[12px] leading-4 font-sans text-encre-douce; }
+.cmdk-o { @apply flex items-center gap-3 min-h-11.5 py-2 px-3 rounded-[14px] cursor-pointer; }
+.cmdk-o .fut { @apply w-[5px] h-4.5; }
+.cmdk-o span { @apply flex-1; }
+.cmdk-o small { @apply text-encre-douce text-[12px] leading-4 text-right max-w-[46%]; }
+.cmdk-o[aria-selected="true"] { background: color-mix(in srgb,var(--pc,var(--orange)) 16%,transparent); }
+.cmdk-0 { @apply py-6 px-3.5 text-encre-douce; }
+html.lock { @apply overflow-hidden; }
+/* ---------- curseur (souris seulement) ---------- */
+.cur { @apply hidden; }
+@media (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .cur-on .cur { @apply block; }
+  .cur-on body, .cur-on a, .cur-on button, .cur-on label, .cur-on summary, .cur-on [data-cursor] {
+    @apply cursor-none;
+  }
+  .cur { @apply fixed inset-0 z-120 pointer-events-none mix-blend-difference; }
+  .cur-d, .cur-r { @apply fixed left-0 top-0 rounded-[50%]; }
+  .cur-d {
+    @apply w-1.5 h-1.5 -mt-[3px] mr-0 mb-0 -ml-[3px];
+    background: #fff;
+  }
+  .cur-r {
+    @apply w-9.5 h-9.5 -mt-[19px] mr-0 mb-0 -ml-[19px] border border-white grid place-items-center;
+    transition: width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .3s,opacity .3s;
+  }
+  .cur.hov .cur-r { @apply w-14.5 h-14.5 -mt-[29px] mr-0 mb-0 -ml-[29px]; }
+  .cur.lab .cur-r {
+    @apply w-21.5 h-21.5 -mt-[43px] mr-0 mb-0 -ml-[43px];
+    background: #fff;
+  }
+  .cur-t {
+    @apply font-medium text-[12px] leading-none font-sans text-black opacity-0;
+    transition: opacity .2s;
+  }
+  .cur.lab .cur-t { @apply opacity-100; }
+  .cur.off .cur-r, .cur.off .cur-d { @apply opacity-0; }
+}
+/* ---------- mode sombre ou clair : un cercle qui s'ouvre depuis le bouton ---------- */
+html.vt-theme * { view-transition-name: none !important; }
+html.vt-theme::view-transition-old(root), html.vt-theme::view-transition-new(root) {
+  @apply mix-blend-normal;
+  animation: none;
+}
+html.vt-theme::view-transition-new(root) { animation: vt-circle .75s var(--ease-io); }
+@keyframes vt-circle {from{clip-path:circle(0 at var(--tx,90%) var(--ty,40px))}to{clip-path:circle(150vmax at var(--tx,90%) var(--ty,40px))}}
+::view-transition-group(*) {
+  animation-duration: .6s;
+  animation-timing-function: var(--ease);
+}

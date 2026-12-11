@@ -1,0 +1,9 @@
+---
+// « Le phygital, concrètement » : le manifeste, révélé mot à mot (data-words), et ce que benn relie.
+import { CONCRET } from '../../data/home';
+---
+<section class="conc" id="phygital-concret" aria-label="Le phygital, concrètement"><div class="wrap">
+ <p class="v3-k">Le phygital, concrètement</p>
+ <p class="man conc-man" data-words>Dans le commerce d’aujourd’hui, le monde digital est une extension du monde physique. Il permet à vos clients de prolonger leur expérience : tester, comprendre et rester à jour sur l’ensemble de vos offres. Et vous restez compétitif. benn relie ces deux mondes, de ce que vos clients voient sur place à ce qu’ils retrouvent sur leur téléphone :</p>
+ <ul class="conc-l mt-[clamp(26px,3.6vw,44px)] flex flex-wrap gap-2.5">{CONCRET.map((c) => <li style={`--pc:var(--p${c.pole})`}><i class="fut"></i>{c.label}</li>)}</ul>
+</div></section>

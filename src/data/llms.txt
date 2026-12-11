@@ -1,0 +1,33 @@
+# benn
+
+> benn est une agence de communication phygitale basée à Saly (Mbour), au Sénégal : elle relie le point de vente et le digital, en cinq pôles qui se coordonnent.
+
+Signature : Première agence phygitale au Sénégal.
+
+- Téléphone et WhatsApp : __TEL__
+- Atelier : Niakh Niakhal, Saly, Mbour, Sénégal
+- Langues : français, wolof, anglais
+@@EMAIL@@
+- Entreprise : La Franco Sénégalaise SAS, RCCM SN.MBR.2026.B.4000, NINEA 013488045
+- Marque sœur : [LogCard](https://logcard.io), cartes de visite digitales
+
+## Les cinq pôles
+
+- [Marketing phygital](__DOMAINE__/marketing-phygital.html) : Attirer, convertir et fidéliser, sur tous les canaux. Prestations : Marketing stratégique, Marketing opérationnel.
+- [Audiovisuel](__DOMAINE__/audiovisuel.html) : Faire connaître, valoriser et diffuser vos messages. Prestations : Photo et vidéo, Radio et télévision.
+- [Communication et community management](__DOMAINE__/communication.html) : Créer une marque cohérente et reconnaissable. Prestations : Logo et charte graphique, Création digitale, Community management, Page Google Business, Objets et textile.
+- [Dispositifs phygitaux](__DOMAINE__/dispositifs-phygitaux.html) : Connecter vos espaces physiques à vos services digitaux. Prestations : Supports connectés, Impression grand format, Objets connectés, Chevalets et stickers QR, Supports d’accueil et de service, Impression et encodage à l’atelier.
+- [Développement informatique](__DOMAINE__/developpement-informatique.html) : Construire, intégrer et sécuriser vos outils numériques. Prestations : Landing page, Site vitrine, Site marchand, Application, Développement IA et chatbot, Référencement SEO et GEO.
+
+## Pages
+
+- [Accueil](__DOMAINE__/)
+- [Référencement SEO et GEO](__DOMAINE__/developpement-informatique.html#referencement) : être trouvé sur Google et cité par les IA
+- [Grands comptes et institutions](__DOMAINE__/grands-comptes.html) : programme pour les entreprises, les institutions et les réseaux à plusieurs sites
+- [Réalisations](__DOMAINE__/realisations.html) : photos et vidéos de benn, et démonstrations signalées comme projets fictifs
+- [L’agence](__DOMAINE__/agence.html)
+- [Contact et devis](__DOMAINE__/contact.html)
+
+## Pour aller plus loin
+
+- [Tout le texte du site en un seul fichier](__DOMAINE__/llms-full.txt)

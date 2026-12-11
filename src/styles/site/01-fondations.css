@@ -1,0 +1,108 @@
+/* 01 · Fondations : polices, couleurs et variables, remise à zéro.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/*
+benn · site de l'agence, version 1 (4 déc. 2026). Charte : design system « benn ».
+VOIX   : phrases courtes et concrètes, vouvoiement ; on montre ce qui est fait.
+IDÉE   : les cinq fûts du logo portent la page. Ils touchent le sol (bord bas des blocs), un fût par pôle, une couleur de pôle par section.
+FORMES : angles droits pour les images, les bandes et les fûts ; 16 px pour les cartes et les champs ; pilule pour les boutons et les étiquettes.
+TYPO   : Poppins seulement. 300 pour le texte à partir de 18 px, 400 en dessous, 500 pour les titres, les boutons et les noms de pôles.
+COULEURS : fond crème, encre, orange pour l'action (jamais en texte sur fond clair) ; terracotta pour les liens.
+*/
+/* Poppins servie avec le site (fonts/) ; si ces fichiers ne se chargent pas, la même police arrive par Google Fonts (lien dans l'en-tête des pages) */
+@font-face {font-family:"Poppins benn";font-weight:300;font-style:normal;font-display:swap;src:url(/fonts/poppins-300.woff) format("woff")}
+@font-face {font-family:"Poppins benn";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/poppins-400.woff) format("woff")}
+@font-face {font-family:"Poppins benn";font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/poppins-500.woff) format("woff")}
+:root {
+  --fond: #F4EEE4;
+  --fond-doux: #ECE4D7;
+  --surface: #FBF8F2;
+  --encre: #141414;
+  --encre-douce: #5A534B;
+  --filet: #CFC5B5;
+  --orange: #D4702A;
+  --ocre: #CB9548;
+  --terracotta: #9E3C21;
+  --vert: #24604A;
+  --indigo: #2E3F7C;
+  --sur-orange: #141414;
+  --sur-couleur: #F4EEE4;
+  --encre-fixe: #141414;
+  --creme-fixe: #F4EEE4;
+  --ocre-s: #DDAA5C;
+  --terracotta-s: #C8583A;
+  --vert-s: #4F9175;
+  --indigo-s: #6C82D4;
+  --douce-s: #B9AF9F;
+  --filet-s: #3A3530;
+  --marge: 32px;
+  --hd: 64px;
+  --f: "Poppins benn",Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme: light;
+}
+[data-p="1"] {
+  --pc: var(--orange);
+  --pcs: var(--orange);
+  --sur-pc: var(--sur-orange);
+}
+[data-p="2"] {
+  --pc: var(--ocre);
+  --pcs: var(--ocre-s);
+  --sur-pc: var(--sur-orange);
+}
+[data-p="3"] {
+  --pc: var(--terracotta);
+  --pcs: var(--terracotta-s);
+  --sur-pc: var(--sur-couleur);
+}
+[data-p="4"] {
+  --pc: var(--vert);
+  --pcs: var(--vert-s);
+  --sur-pc: var(--sur-couleur);
+}
+[data-p="5"] {
+  --pc: var(--indigo);
+  --pcs: var(--indigo-s);
+  --sur-pc: var(--sur-couleur);
+}
+*, *::before, *::after { @apply box-border min-w-0; }
+html {
+  @apply scroll-smooth scroll-pt-[calc(var(--hd)_+_16px)];
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  zoom: 0.9;
+}
+body {
+  @apply m-0 text-encre font-normal text-[16px] leading-[26px] font-sans overflow-x-clip;
+  background: var(--fond);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video, iframe { @apply block max-w-full; }
+img { @apply h-auto; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { @apply m-0 p-0; }
+ul, ol { list-style: none; }
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+button { @apply cursor-pointer; }
+a { color: inherit; }
+b, strong { @apply font-medium; }
+::selection { @apply bg-benn-orange text-(--sur-orange); }
+:focus-visible {
+  @apply outline-offset-3;
+  outline: 2px solid var(--encre);
+}
+.band-ink :focus-visible, .ft :focus-visible, .trust :focus-visible, .hero-pic :focus-visible {
+  @apply outline-(--creme-fixe);
+}
+[hidden] { display: none !important; }
+.sr {
+  @apply w-px h-px overflow-hidden whitespace-nowrap -m-px p-0;
+  position: absolute !important;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+.skip { @apply fixed left-4 -top-20 z-100 py-3 px-4 bg-encre text-fond rounded-full no-underline font-medium; }
+.skip:focus { @apply top-3; }
+.wrap { @apply w-[min(1240px,100%_-_2*var(--marge))] mx-auto; }

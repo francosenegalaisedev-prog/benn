@@ -1,0 +1,11 @@
+---
+// Bandeau « Grands comptes et institutions » de l'accueil (atouts partagés avec la page Grands comptes).
+import { GC_ATOUTS } from '../../data/home';
+import { WA_GC, wa } from '../../config';
+---
+<section class="band band-ink v3-gc motif" id="grands-comptes"><div class="wrap two gc">
+ <div><p class="etq">Grands comptes et institutions</p><h2 class="h2" style="margin-top:12px" data-split>benn au service de votre croissance</h2>
+  <p class="chapeau">Pour les entreprises, les institutions et les réseaux à plusieurs sites : une expérience digitale et en point de vente à la hauteur de vos ambitions.</p>
+  <div class="row"><a class="btn mag" href="grands-comptes.html">Découvrir le programme</a><a class="btn btn-2 mag" href={wa(WA_GC)} target="_blank" rel="noopener">Ligne directe</a></div></div>
+ <ul class="gc-f">{GC_ATOUTS.map((a) => <li><b>{a.title}</b><span>{a.text}</span></li>)}</ul>
+</div></section>

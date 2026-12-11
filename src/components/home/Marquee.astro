@@ -1,0 +1,5 @@
+---
+// Bandeau défilant des cinq pôles (la liste est doublée pour boucler sans à-coup).
+import { POLES } from '../../data/poles';
+---
+<div class="mq" aria-hidden="true"><div class="mq-t flex w-max will-change-transform">{[...POLES, ...POLES].map((p) => <span class="mq-i" data-p={p.n}><i class="fut"></i>{p.name}</span>)}</div></div>

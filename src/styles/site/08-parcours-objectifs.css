@@ -1,0 +1,48 @@
+/* 08 · Parcours par secteur, par où commencer.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- parcours par secteur ---------- */
+.jtabs {
+  @apply flex gap-2 mb-7 overflow-x-auto mx-[calc(-1*var(--marge))] py-0.5 px-[var(--marge)];
+  scrollbar-width: none;
+}
+.jtabs::-webkit-scrollbar { @apply hidden; }
+.jtab { @apply flex-none; }
+.jp-t { @apply mb-5; }
+.jrn { @apply grid; }
+.jstep { @apply relative pt-3.5 pr-0 pb-4.5 pl-6.5; }
+.jstep::before {
+  @apply absolute left-0 top-0 bottom-0 w-2.5 bg-pole;
+  content: "";
+}
+.jstep h4 { @apply mt-0.5 font-medium text-[17px] leading-6; }
+.jstep p { @apply mt-1 text-[15px] leading-6 text-encre-douce; }
+.jp { @apply block mt-2 font-medium text-[13px] leading-[18px]; }
+.jp-gain { @apply mt-6 py-4 px-5 rounded-2xl bg-surface border border-filet; }
+/* ---------- par où commencer ---------- */
+.goals { @apply grid gap-2.5; }
+.goal {
+  @apply flex items-center min-h-14 py-2.5 px-5 rounded-2xl border border-filet bg-surface font-medium text-[16px] leading-[22px] font-sans text-left;
+  transition: border-color .15s,background-color .15s,color .15s;
+}
+.goal:hover { @apply border-encre; }
+.goal.is-on {
+  @apply border-encre text-fond;
+  background: var(--encre);
+}
+.jobs { @apply flex flex-wrap items-center gap-2 mt-6; }
+.jobs-t { @apply basis-full font-medium text-[14px]; }
+.sol-out { @apply mt-7 p-6 rounded-2xl bg-surface border border-filet; }
+.sol-for { @apply text-[14px] text-encre-douce mb-1.5; }
+.sol-out h3:focus { outline: none; }
+.recs { @apply grid gap-3 my-4.5 mx-0; }
+.rec { @apply relative pt-0.5 pr-0 pb-1 pl-5; }
+.rec::before {
+  @apply absolute left-0 top-0 bottom-0 w-2;
+  content: "";
+  background: var(--pc);
+}
+.rec small { @apply block text-[13px] leading-[18px] text-encre-douce; }
+.rec b { @apply block text-[17px] leading-6; }
+.rec span { @apply block text-[15px] leading-[22px] text-encre-douce; }
+.note { @apply mt-2.5 text-[14px] leading-[22px] text-encre-douce; }

@@ -1,0 +1,199 @@
+/* 27 · Retouches v3.1 à v3.6.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* v3.1b : ouverture, le texte au-dessus du logotype posé au sol */
+.vh-h { @apply text-[clamp(44px,min(7vw,9.4svh),128px)]; }
+.vh-h.vh-long { @apply text-[clamp(30px,min(4.2vw,6.2svh),80px)] max-w-[26ch]; }
+.vh-logo, .vh-glow { @apply w-[min(1440px,104vw,100svh)]; }
+.vh-act { @apply mt-[clamp(18px,3svh,32px)]; }
+/* v3.3 : ouverture (promesse, chiffre sourcé, « Votre expert des deux mondes ») */
+.vh-stat {
+  @apply grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 items-baseline mt-[clamp(18px,2.6svh,28px)] max-w-[42ch];
+}
+.vh-stat b {
+  @apply row-[1_/_3] font-light text-[clamp(46px,min(5vw,7.4svh),80px)] leading-[.9] font-sans tracking-[-.05em] text-benn-orange;
+}
+.vh-stat span { @apply font-normal text-[clamp(15px,1.25vw,18px)] leading-[1.4] font-sans text-encre; }
+.vh-stat small { @apply font-normal text-[12px] leading-[1.45] font-sans text-encre-douce; }
+.vh-c.vh-x { @apply text-encre font-normal; }
+@media (min-width:1000px) {
+  .vh-in { @apply grid grid-cols-[minmax(0,1fr)_minmax(260px,330px)] gap-x-[clamp(36px,5vw,90px)]; }
+  .vh-in>* { @apply col-[1]; }
+  .vh-in>.vh-stat {
+    @apply col-[2] row-[2_/_span_4] m-0 grid-cols-[1fr] pt-6 px-6 pb-5 rounded-[20px] border border-(--line);
+    align-self: end;
+    background: color-mix(in srgb,var(--surface) 72%,transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .vh-in>.vh-stat b { @apply row-[auto]; }
+}
+/* v3.3 : chaque carte de pôle prend toute la couleur de son fût, le texte écrit dedans (contrastes vérifiés : 4,7 à 8,5:1) */
+.vpc .vp {
+  @apply border-transparent text-(--pt);
+  --pf: var(--pc);
+  --pt: #141414;
+  background: var(--pf);
+}
+.vpc .vp[data-p="1"] {
+  --pf: #D4702A;
+  --pt: #0A0A0A;
+}
+.vpc .vp[data-p="2"] {
+  --pf: #CB9548;
+  --pt: #141414;
+}
+.vpc .vp[data-p="3"] {
+  --pf: #9E3C21;
+  --pt: #F4EEE4;
+}
+.vpc .vp[data-p="4"] {
+  --pf: #24604A;
+  --pt: #F4EEE4;
+}
+.vpc .vp[data-p="5"] {
+  --pf: #2E3F7C;
+  --pt: #F4EEE4;
+}
+.vpc .vp-fut {
+  @apply opacity-14;
+  background: var(--pt);
+  box-shadow: none;
+}
+.vpc .vp-n { -webkit-text-stroke: 1.5px color-mix(in srgb,var(--pt) 38%,transparent); }
+.vpc .vp .v3-k, .vpc .vp-t, .vpc .vp-m, .vpc .vp-l { @apply text-(--pt); }
+.vpc .vp .v3-k::before { background: var(--pt); }
+.vpc .vp-s li {
+  @apply border-[color-mix(in_srgb,var(--pt)_34%,transparent)] text-(--pt);
+  background: color-mix(in srgb,var(--pt) 9%,transparent);
+}
+.vpc .vp .btn {
+  @apply text-(--pf) border-(--pt);
+  background: var(--pt);
+}
+.vpc .vp .btn:hover { background: color-mix(in srgb,var(--pt) 86%,var(--pf)); }
+.vpc .vp :focus-visible { @apply outline-(--pt); }
+/* v3.4 : « Pourquoi benn » en trois cartes égales */
+@media (width >= theme(--breakpoint-md)) {
+  .v3 .why.bento li:nth-child(1), .v3 .why.bento li:nth-child(4) { @apply col-[auto]; }
+}
+/* v3.4 (Julien, 18 h 26) : cartes des pôles, une seule couleur de texte (noir) et textes alignés en haut.
+   Fonds : les teintes vives des fûts (celles du logotype sur fond sombre) ; noir #0A0A0A partout : 4,6 à 9,4:1. */
+.vpc .vp { align-items: start; }
+.vpc .vp[data-p="1"] { --pf: #D4702A; }
+.vpc .vp[data-p="2"] { --pf: #DDAA5C; }
+.vpc .vp[data-p="3"] { --pf: #C8583A; }
+.vpc .vp[data-p="4"] { --pf: #4F9175; }
+.vpc .vp[data-p="5"] { --pf: #6C82D4; }
+.vpc .vp[data-p] { --pt: #0A0A0A; }
+.vpc .vp-b {
+  align-self: start;
+  align-content: start;
+}
+.vpc .vp-n {
+  @apply right-auto left-[clamp(22px,3.4vw,52px)] top-[clamp(14px,2vw,26px)] text-[clamp(110px,12vw,190px)];
+}
+.vpc .vp-fut { @apply h-[52%]; }
+@media (width < theme(--breakpoint-md)) {
+  .vpc .vp-n { @apply hidden; }
+  .vpc .vp-fut { @apply h-full; }
+}
+/* v3.4 : « Pourquoi benn », textes calés en haut, sous le trait orange (plus de titre qui chevauche le trait sur téléphone) */
+.v3 .why.bento li {
+  @apply min-h-0;
+  align-content: start;
+  padding-top: calc(46px + clamp(16px,1.6vw,24px));
+}
+/* v3.4 (Julien, 18 h 28) : ouverture sans « Votre expert des deux mondes », slogan agrandi, deux boutons de même taille */
+.vh-s {
+  @apply gap-3.5 mt-[clamp(18px,2.8svh,30px)] font-medium text-[clamp(19px,1.9vw,28px)] leading-[1.25] font-sans tracking-[-.01em];
+}
+.vh-f { @apply gap-1 h-[clamp(22px,2vw,30px)]; }
+.vh-f b { @apply w-[5px]; }
+.vh-act { @apply grid grid-cols-2 w-max max-w-full; }
+.vh-act .btn { @apply w-full px-7; }
+@media (width < theme(--breakpoint-sm)) {
+  .vh-act { @apply grid-cols-[minmax(0,1fr)] w-full max-w-[380px]; }
+}
+@media (min-width:1000px) {
+  .vh-in>.vh-stat { @apply row-[2_/_span_3]; }
+}
+/* v3.5 (Julien, 18 h 43) : ouverture sans l'étiquette « benn · Saly, Sénégal » ; le titre passe en première ligne */
+.vh-in>.vh-h { @apply mt-0; }
+@media (min-width:1000px) {
+  .vh-in>.vh-stat { @apply row-[1_/_span_3]; }
+}
+/* v3.5 (Julien, 18 h 44) : grands comptes remontés juste après les cinq pôles, et signalés d'une ligne discrète dans l'ouverture */
+.vh-gc .lien { @apply text-encre; }
+.v3-gc { @apply scroll-mt-18; }
+/* v3.5 : page grands comptes, quatre points du programme en deux colonnes (au lieu de trois plus un orphelin) */
+@media (width >= theme(--breakpoint-md)) {
+  .v3 .vals:has(> .val:nth-child(4):last-child) { @apply grid-cols-2; }
+}
+/* v3.5 (Julien, 18 h 52) : motif arcades en fond de section. Ajouter ou retirer la classe « motif » suffit.
+   Tuile raccordable fournie par Julien (fond clair) et sa déclinaison sombre (teintes vives, arcs ivoire). */
+.motif { @apply relative isolate; }
+.motif::after {
+  @apply absolute inset-0 -z-1 pointer-events-none opacity-15;
+  content: "";
+  background: url(/img/motif-arcades-sombre.svg) 0 100%/clamp(240px,24vw,380px) auto repeat;
+  -webkit-mask-image: linear-gradient(0deg,#000 0,rgba(0,0,0,.5) 70px,transparent 180px);
+  mask-image: linear-gradient(0deg,#000 0,rgba(0,0,0,.5) 70px,transparent 180px);
+}
+[data-theme="light"] .motif:not(.band-ink)::after {
+  @apply opacity-11;
+  background-image: url(/img/motif-arcades-clair.svg);
+}
+.v3-final.motif::after {
+  @apply opacity-13;
+  -webkit-mask-image: radial-gradient(120% 120% at 100% 100%,#000 0%,rgba(0,0,0,.5) 40%,transparent 75%);
+  mask-image: radial-gradient(120% 120% at 100% 100%,#000 0%,rgba(0,0,0,.5) 40%,transparent 75%);
+}
+@media (prefers-contrast:more) {
+  .motif::after { @apply hidden; }
+}
+/* v3.5 (Julien, 18 h 48) : tous les boutons de section à la même taille.
+   Largeur commune de 260 px (les libellés courants y tiennent) ; un groupe au libellé plus long s'aligne sur lui ;
+   sur téléphone, pleine largeur (380 px au plus). À part : petits boutons des cartes (.btn-s), boutons pleine largeur
+   des formulaires (.btn-block), en-tête et menu. */
+.v3 .vh-act, .v3 .cta-btns, .v3 .lcv-a { @apply flex flex-wrap w-auto max-w-none; }
+.v3 .vh-act .btn, .v3 .cta-btns .btn { @apply w-auto flex-[0_0_auto]; }
+.v3 main .btn:not(.btn-s):not(.btn-block) { @apply min-w-[260px]; }
+.v3 .v3-final .row { @apply grid grid-cols-[minmax(0,1fr)] w-max max-w-full; }
+.v3 .v3-final .row .btn { @apply w-full; }
+@media (min-width:1000px) {
+  .v3 .v3-final .row { @apply grid-cols-none grid-flow-col auto-cols-[minmax(0,1fr)]; }
+}
+@media (max-width:599.98px) {
+  .v3 main .btn:not(.btn-s):not(.btn-block) { @apply w-full max-w-[380px] min-w-0; }
+  .v3 .vh-act, .v3 .cta-btns, .v3 .lcv-a, .v3 .row:has(> .btn:not(.btn-s)) {
+    @apply grid grid-cols-[minmax(0,1fr)] w-full max-w-[380px];
+  }
+}
+/* v3.6 (Julien, 19 h 05) : la barre de menu reste noire, en mode sombre comme en mode clair.
+   Elle porte les jetons du mode sombre, son menu déroulant « Nos pôles » aussi ; le reste du site suit le mode choisi. */
+.v3 .hd {
+  @apply text-encre;
+  --fond: #141414;
+  --fond-doux: #1B1916;
+  --surface: #221F1B;
+  --encre: #F4EEE4;
+  --encre-douce: #B9AF9F;
+  --filet: #3A3530;
+  --ocre: #DDAA5C;
+  --terracotta: #C8583A;
+  --vert: #4F9175;
+  --indigo: #6C82D4;
+  --sur-couleur: #141414;
+  --encre-fixe: #0C0B0A;
+  --p1: var(--orange);
+  --p2: var(--ocre);
+  --p3: var(--terracotta);
+  --p4: var(--vert);
+  --p5: var(--indigo);
+  --glass: color-mix(in srgb,var(--fond) 90%,transparent);
+  --line: color-mix(in srgb,var(--encre) 12%,transparent);
+  color-scheme: dark;
+}
+.v3 .hd .lg-l { @apply hidden; }
+.v3 .hd .lg-d { @apply block; }

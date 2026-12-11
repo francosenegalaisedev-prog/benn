@@ -1,0 +1,31 @@
+---
+// En-tête : logo, menu (les pôles en liste déroulante), recherche, thème, WhatsApp, devis.
+// « current » (data-page de la page) met aria-current="page" sur l'entrée du menu correspondante.
+import Icon from '../ui/Icon.astro';
+import { POLES } from '../../data/poles';
+import { NAV } from '../../data/navigation';
+import { wa } from '../../config';
+
+interface Props {
+  current?: string;
+}
+const { current = '' } = Astro.props;
+const here = (page: string) => (current === page ? 'page' : undefined);
+---
+<header class="hd" id="hd">
+ <div class="hd-in">
+  <a class="brand" href="index.html" aria-label="benn, retour à l’accueil" translate="no"><picture class="lg-l"><source media="(min-width:1040px)" srcset="img/benn-logotype.svg" /><img src="img/benn-logotype-petit-format.svg" alt="" width="104" height="34" /></picture><picture class="lg-d"><source media="(min-width:1040px)" srcset="img/benn-logotype-fond-sombre.svg" /><img src="img/benn-logotype-petit-format-sombre.svg" alt="" width="104" height="34" /></picture></a>
+  <nav class="nav" aria-label="Menu principal">
+   <div class="dd"><button class="nav-a dd-b" type="button" aria-expanded="false" aria-controls="dd-poles" aria-current={here('poles')}>Nos pôles</button>
+    <div class="dd-p" id="dd-poles" hidden>{POLES.map((p) => <a href={`${p.slug}.html`} data-p={p.n}><i class="fut"></i><b>{p.name}</b><small>{p.mission}</small></a>)}</div></div>
+   {NAV.map((l) => <a class="nav-a" href={l.href} aria-current={here(l.page)}>{l.label}</a>)}
+  </nav>
+  <div class="hd-act">
+   <button class="ico-b srch" id="srch" type="button" aria-haspopup="dialog" aria-controls="cmdk" aria-label="Rechercher sur le site" title="Rechercher"><Icon name="search" /><kbd class="kbd" id="kbd">Ctrl K</kbd></button>
+   <button class="ico-b theme" id="theme" type="button" aria-pressed="true" aria-label="Mode sombre" title="Mode sombre ou clair"><Icon name="moon" /><Icon name="sun" /></button>
+   <a class="btn-wa" href={wa()} data-wa target="_blank" rel="noopener" aria-label="Écrire à benn sur WhatsApp"><Icon name="whatsapp" /><span>WhatsApp</span></a>
+   <a class="btn btn-s hd-cta mag" href="contact.html#devis">Demander un devis</a>
+   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mm">Menu</button>
+  </div>
+ </div>
+</header>

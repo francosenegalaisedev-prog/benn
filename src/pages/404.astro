@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { wa } from '../config';
+---
+<BaseLayout page="404" file="404.html" seo="404" notFound>
+<PageHero kicker="Erreur 404" title="Page introuvable" lead="Cette adresse a peut-être changé. Repartez de l’accueil, ou dites-nous ce que vous cherchez.">
+ <div class="row"><a class="btn" href="index.html">Retour à l’accueil</a><a class="btn btn-2" href={wa()} data-wa target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+</PageHero>
+</BaseLayout>

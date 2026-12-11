@@ -1,0 +1,34 @@
+/* 04 · En-tête et menu.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- en-tête, menu ---------- */
+.hd {
+  @apply sticky top-0 z-50 bg-fond border-b border-b-transparent;
+  transition: border-color .2s;
+}
+.hd.solid { @apply border-b-filet; }
+.hd-in { @apply flex items-center gap-4 h-[var(--hd)]; }
+.brand { @apply block flex-none mr-auto; }
+.brand img { @apply w-[104px] h-auto; }
+.nav { @apply hidden; }
+.hd-act { @apply flex items-center gap-2; }
+.burger {
+  @apply min-h-10 py-1 px-4 rounded-full border-[1.5px] border-encre bg-transparent font-medium text-[14px] leading-5 font-sans;
+}
+.burger[aria-expanded=true] {
+  @apply text-fond;
+  background: var(--encre);
+}
+.mm {
+  @apply fixed z-49 bg-fond overflow-y-auto pt-6 px-[var(--marge)] pb-10;
+  inset: var(--hd) 0 0 0;
+}
+.mm-t { @apply mb-3; }
+.mm-p { @apply flex items-stretch gap-3.5 py-3 px-0 font-medium text-[18px] leading-[26px] no-underline; }
+.mm-p::before {
+  @apply flex-none w-2 bg-pole;
+  content: "";
+}
+.mm-l { @apply grid mt-5 mx-0 mb-6 border-t border-t-filet; }
+.mm-l a { @apply py-3.5 px-0 border-b border-b-filet no-underline text-[17px]; }
+.mm-act { @apply grid gap-3; }

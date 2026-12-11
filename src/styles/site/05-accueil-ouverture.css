@@ -1,0 +1,67 @@
+/* 05 · Accueil : ouverture, diaporama, bandeau.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- accueil : ouverture ---------- */
+.hero { @apply pt-10; }
+.hero-g { @apply grid; }
+.hero-t { @apply pb-10; }
+.hero .chapeau { @apply mt-5 max-w-[36ch]; }
+.hero-lead { @apply mt-3.5 max-w-[60ch] text-encre-douce; }
+.futs { @apply w-[min(100%,360px)] h-auto; }
+.hero-pic {
+  @apply mx-[calc(-1*var(--marge))] pt-8 px-[var(--marge)] pb-6 text-(--creme-fixe);
+  background: var(--encre-fixe);
+}
+/* diaporama : un défilement natif, d'une image à l'autre (au doigt, au clavier, par les fûts ou tout seul) */
+.hshow {
+  @apply flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain;
+  scrollbar-width: none;
+}
+.hshow::-webkit-scrollbar { @apply hidden; }
+.hsl { @apply relative flex-[0_0_100%] snap-start snap-always; }
+.hsl img { @apply w-full aspect-[4/3] object-cover; }
+.hsl .badge { @apply absolute left-3 top-3; }
+.hsl figcaption { @apply pt-3.5 px-0 pb-0.5 text-(--creme-fixe); }
+.hq { @apply block font-medium text-[17px] leading-6; }
+.hl { @apply block mt-1 text-[13px] leading-[18px] text-(--douce-s); }
+.hs-ctl { @apply flex items-center justify-between gap-4 mt-4; }
+.hs-dots { @apply flex items-end gap-2.5; }
+.hs-dot {
+  @apply w-5 h-8 p-0 grid justify-items-center;
+  border: 0;
+  background: transparent;
+  align-items: end;
+}
+.hs-dot::before {
+  @apply w-1.5 h-3.5;
+  content: "";
+  background: var(--douce-s);
+  transition: height .2s,background-color .2s;
+}
+.hs-dot.is-on::before {
+  @apply h-7;
+  background: var(--orange);
+}
+.hs-pause {
+  @apply min-h-8 py-0.5 px-3.5 rounded-full border border-(--douce-s) text-(--creme-fixe) text-[13px];
+  background: transparent;
+}
+.hs-pause .t-play, .hs-pause[aria-pressed=true] .t-pause { @apply hidden; }
+.hs-pause[aria-pressed=true] .t-play { @apply inline; }
+/* engagements : la forme du bandeau, séparé par un petit fût orange */
+.trust {
+  @apply text-(--creme-fixe) pt-2 px-0 pb-7;
+  background: var(--encre-fixe);
+}
+.trust ul { @apply grid gap-3; }
+.trust li { @apply flex items-center gap-3 font-medium text-[14px] leading-5; }
+.trust li::before {
+  @apply flex-none w-[5px] h-4;
+  content: "";
+  background: var(--orange);
+}
+.trust a {
+  @apply underline-offset-3;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}

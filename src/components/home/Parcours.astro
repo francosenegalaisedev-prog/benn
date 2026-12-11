@@ -1,0 +1,15 @@
+---
+// « Être présents sur l'ensemble du parcours consommateur » : un onglet par secteur, les étapes colorées par pôle.
+// Onglets pilotés par site.js (role="tablist").
+import SectionHead from '../ui/SectionHead.astro';
+import { PARCOURS } from '../../data/home';
+import { pole } from '../../data/poles';
+---
+<section class="band v3b" id="phygital"><div class="wrap">
+ <SectionHead kicker="Notre promesse" title="Être présents sur l’ensemble du parcours consommateur" lead="Un aperçu du trajet de votre client, dispositif par dispositif." />
+ <div class="jtabs" role="tablist" aria-label="Choisir un secteur">{PARCOURS.map((s, i) => <button class={i === 0 ? 'chip jtab is-on' : 'chip jtab'} type="button" role="tab" id={`jt-${s.id}`} aria-controls={`jp-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'} data-jt={s.id}>{s.label}</button>)}<span class="jt-ind" aria-hidden="true"></span></div>
+ {PARCOURS.map((s, i) => (
+  <div class="jpanel" role="tabpanel" id={`jp-${s.id}`} aria-labelledby={`jt-${s.id}`} hidden={i > 0}><h3 class="h4 jp-t">{s.title}</h3><ol class="jrn">{s.steps.map((st, j) => <li class="jstep" data-p={st.pole} style={`--j:${j}`}><span class="font-medium text-[13px] leading-[18px] text-encre-douce">{j + 1}</span><h4>{st.title}</h4><p>{st.text}</p><span class="jp">{pole(st.pole).short}</span></li>)}</ol><p class="jp-gain"><b>Pour vous :</b> {s.gain}</p></div>
+ ))}
+ <p class="petit soft mt-4">Exemples de parcours : chaque projet est construit sur mesure.</p>
+</div></section>

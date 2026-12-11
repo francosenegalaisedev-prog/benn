@@ -1,0 +1,22 @@
+---
+// Formulaire du programme grands comptes. Les cases « Pôles concernés » viennent de src/data/poles.ts.
+import OutBox from '../ui/OutBox.astro';
+import { POLES } from '../../data/poles';
+---
+<form class="card" id="f-gc">
+  <h2 class="h3" style="margin-bottom:6px">Parlons de vos sites</h2><p class="petit soft" style="margin-bottom:20px">Votre demande est préparée pour WhatsApp : elle arrive sur notre ligne et nous la transmettons à la bonne équipe.</p>
+  <fieldset class="fset"><legend>Vous êtes</legend><div class="opts"><label class="opt"><input type="radio" name="vous" value="Entreprise" checked /><span>Entreprise</span></label><label class="opt"><input type="radio" name="vous" value="Institution ou administration" /><span>Institution ou administration</span></label><label class="opt"><input type="radio" name="vous" value="Réseau, franchise ou groupe" /><span>Réseau, franchise ou groupe</span></label><label class="opt"><input type="radio" name="vous" value="Autre" /><span>Autre</span></label></div></fieldset>
+  <div class="fld"><label for="g-nom">Nom *</label><input type="text" id="g-nom" name="nom" autocomplete="family-name" required /></div>
+  <div class="fld"><label for="g-pre">Prénom *</label><input type="text" id="g-pre" name="prenom" autocomplete="given-name" required /></div>
+  <div class="fld"><label for="g-fon">Fonction</label><input type="text" id="g-fon" name="fonction" autocomplete="organization-title" /></div>
+  <div class="fld"><label for="g-org">Organisation *</label><input type="text" id="g-org" name="organisation" autocomplete="organization" required /></div>
+  <div class="fld"><label for="g-tel">Téléphone ou WhatsApp *</label><input type="tel" id="g-tel" name="tel" autocomplete="tel" required placeholder="+221 XX XXX XX XX" /></div>
+  <div class="fld"><label for="g-mail">E-mail *</label><input type="email" id="g-mail" name="mail" autocomplete="email" spellcheck="false" autocapitalize="off" required /></div>
+  <div class="fld"><label for="g-sites">Nombre de sites</label><select id="g-sites" name="sites"><option>Un seul site</option><option>2 à 5 sites</option><option>6 à 20 sites</option><option>Plus de 20 sites</option></select></div>
+  <div class="fld"><label for="g-villes">Villes ou régions concernées</label><input type="text" id="g-villes" name="villes" autocomplete="off" /></div>
+  <fieldset class="fset"><legend>Pôles concernés (plusieurs choix possibles)</legend><div class="opts">{POLES.map((p) => <label class="opt" data-p={p.n}><input type="checkbox" name="poles" value={`${p.n} · ${p.name}`} /><span>{p.name}</span></label>)}</div></fieldset>
+  <div class="fld"><label for="g-ech">Échéance</label><select id="g-ech" name="echeance"><option>Dès que possible</option><option>Dans les trois mois</option><option>Dans l’année</option><option>À définir ensemble</option></select></div>
+  <div class="fld"><label for="g-pro">Décrivez votre projet *</label><textarea id="g-pro" name="projet" required></textarea></div>
+  <label class="ck"><input type="checkbox" name="ok" required /><span>J’accepte que benn me recontacte (WhatsApp, appel ou e-mail).</span></label>
+  <button class="btn btn-block" type="submit">Préparer ma demande</button><OutBox k="g" />
+ </form>

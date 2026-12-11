@@ -1,0 +1,31 @@
+---
+// Accueil.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Marquee from '../components/home/Marquee.astro';
+import PhygitalConcret from '../components/home/PhygitalConcret.astro';
+import PolesCarousel from '../components/home/PolesCarousel.astro';
+import GrandsComptesBand from '../components/home/GrandsComptesBand.astro';
+import Parcours from '../components/home/Parcours.astro';
+import Essayez from '../components/home/Essayez.astro';
+import Objectifs from '../components/home/Objectifs.astro';
+import Preuves from '../components/home/Preuves.astro';
+import Pourquoi from '../components/home/Pourquoi.astro';
+import LogCardBand from '../components/ui/LogCardBand.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import { siteWeb } from '../lib/seo';
+---
+<BaseLayout page="accueil" file="index.html" seo="index" jsonld={[siteWeb()]} qr>
+<Hero />
+<Marquee />
+<PhygitalConcret />
+<PolesCarousel />
+<GrandsComptesBand />
+<Parcours />
+<Essayez />
+<Objectifs />
+<Preuves />
+<Pourquoi />
+<LogCardBand />
+<FinalCta />
+</BaseLayout>

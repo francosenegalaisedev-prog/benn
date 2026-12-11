@@ -1,0 +1,22 @@
+---
+// Icônes du site (24 × 24, au trait). « arrow » suit les liens « Découvrir… », les autres servent dans l'en-tête.
+type Name = 'arrow' | 'search' | 'moon' | 'sun' | 'whatsapp';
+interface Props {
+  name: Name;
+}
+const ICONS: Record<Name, { cls: string; svg: string }> = {
+  arrow: { cls: 'i i-ar', svg: '<path d="M4 12h15M13 6l6 6-6 6"/>' },
+  search: { cls: 'i', svg: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>' },
+  moon: { cls: 'i i-moon', svg: '<path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6Z"/>' },
+  sun: {
+    cls: 'i i-sun',
+    svg: '<circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/>',
+  },
+  whatsapp: {
+    cls: 'i',
+    svg: '<path d="M12 3.2c-5 0-9 3.5-9 7.8 0 2.2 1 4.2 2.7 5.6l-.8 4.2 4.5-2.3c.8.2 1.7.3 2.6.3 5 0 9-3.5 9-7.8s-4-7.8-9-7.8Z"/>',
+  },
+};
+const icon = ICONS[Astro.props.name];
+---
+<svg class={icon.cls} viewBox="0 0 24 24" aria-hidden="true" set:html={icon.svg} />

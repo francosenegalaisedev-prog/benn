@@ -1,0 +1,16 @@
+---
+// Bandeau final « Un projet ? » : devis et WhatsApp (message prérempli).
+import { WA_DEFAUT, wa } from '../../config';
+
+interface Props {
+  title: string;
+  lead: string;
+  devis?: string;        // ancre du formulaire de devis
+  message?: string;      // message WhatsApp
+}
+const { title, lead, devis = 'contact.html#devis', message = WA_DEFAUT } = Astro.props;
+---
+<section class="band band-ink band-tight"><div class="wrap cta-band">
+ <div><h2 class="h2">{title}</h2><p class="chapeau">{lead}</p></div>
+ <div class="cta-btns"><a class="btn" href={devis}>Demander un devis</a><a class="btn btn-2" href={wa(message)} data-wa={message} target="_blank" rel="noopener">WhatsApp</a></div>
+</div></section>

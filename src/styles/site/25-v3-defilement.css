@@ -1,0 +1,29 @@
+/* 25 · v3 : animations liées au défilement.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- liés au défilement (navigateurs récents) ---------- */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .vh-down i { animation: down 1.8s var(--ease) infinite; }
+  }
+  .js .ftl .tf {
+    transform: scaleY(0);
+    transition: transform 1.3s var(--spring);
+    transition-delay: calc(var(--i)*.09s + .1s);
+  }
+  .js .ft-mark.in .ftl .tf { transform: none; }
+}
+@keyframes down {0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (prefers-reduced-motion:reduce) {
+  .js [data-split] .si, .js [data-rise], .js.v3 .rv, .js .vh-art, .js .vph-pic {
+    @apply opacity-100;
+    transform: none;
+    translate: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+@media print {
+  .cur, .cmdk, .ld, .vh-art, .mq { display: none !important; }
+  .v3 .hd { @apply static; }
+}

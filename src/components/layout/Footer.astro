@@ -1,0 +1,20 @@
+---
+// Pied de page : appel au devis, pôles, liens de l'agence, contact, mentions de la société.
+import Icon from '../ui/Icon.astro';
+import Logotype from '../art/Logotype.astro';
+import { POLES } from '../../data/poles';
+import { ADRESSE, LOGCARD_URL, SLOGAN, SOCIETE, TEL, TEL_URI, wa } from '../../config';
+---
+<footer class="ft">
+ <div class="wrap">
+  <div class="grid gap-3 mb-[clamp(56px,7vw,96px)]"><p class="text-(--douce-s) text-[16px]">Un projet ?</p><a class="ft-big inline-flex items-center gap-[.18em] w-max max-w-full font-light text-[clamp(64px,12vw,200px)] leading-[.9] font-sans tracking-[-.055em] text-(--creme-fixe) no-underline mag" href="contact.html#devis">Parlons-en<Icon name="arrow" /></a></div>
+  <div class="ft-g">
+   <div><p class="mt-4 font-medium text-[12px] leading-[18px] tracking-[.22em] uppercase">{SLOGAN}</p><p class="mt-2 text-(--douce-s)">{ADRESSE}</p></div>
+   <div><h2>Nos pôles</h2>{POLES.map((p) => <a href={`${p.slug}.html`} data-p={p.n}><i class="fut"></i>{p.name}</a>)}</div>
+   <div><h2>L’agence</h2><a href="realisations.html">Réalisations</a><a href="agence.html">L’agence et l’équipe</a><a href="grands-comptes.html">Programme grands comptes</a><a href="agence.html#rejoindre">Rejoindre l’équipe</a><a href={LOGCARD_URL} target="_blank" rel="noopener">La fiche by LogCard</a></div>
+   <div><h2>Contact</h2><a href={TEL_URI}>{TEL}</a><a href={wa()} data-wa target="_blank" rel="noopener">WhatsApp</a><a href="contact.html#devis">Demander un devis</a></div>
+  </div>
+  <div class="ft-b"><p>© 2026 benn · Tous droits réservés · {SOCIETE.nom} · Conçu, produit et développé au Sénégal.</p><p>{SOCIETE.nom} {SOCIETE.forme} · RCCM {SOCIETE.rccm} · NINEA {SOCIETE.ninea} · {SOCIETE.siege}</p><p>Démonstrations : projets fictifs. Visuels créés par IA : visuels non contractuels.</p></div>
+ </div>
+ <div class="ft-mark mt-[clamp(48px,7vw,96px)] py-0 px-[clamp(8px,2vw,28px)] leading-[0] pointer-events-none"><Logotype class="ftl block w-full h-auto" prefix="t" fit /></div>
+</footer>

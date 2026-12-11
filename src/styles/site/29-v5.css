@@ -1,0 +1,14 @@
+/* 29 · v5 : objectifs.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- v5 (10 déc. 2026) ---------- */
+/* objectifs : 7 boutons sans bouton seul sur sa ligne (2 colonnes : le dernier prend la ligne ; 3 colonnes : 4 puis 3) */
+@media (width >= theme(--breakpoint-sm)) {
+  .goals .goal:last-child:nth-child(odd) { @apply col-span-full; }
+}
+@media (width >= theme(--breakpoint-lg)) {
+  .goals { @apply grid-cols-12; }
+  .goals .goal { @apply col-span-3; }
+  .goals .goal:nth-child(n+5), .goals .goal:last-child:nth-child(odd) { @apply col-span-4; }
+}
+.out-sent { @apply mt-3; }

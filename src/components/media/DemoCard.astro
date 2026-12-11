@@ -1,0 +1,13 @@
+---
+// Carte d'une démonstration (projet fictif). « page » préfixe data-media, la clé de remplacement de l'image (medias.json).
+import type { Demo } from '../../data/demos';
+import { pole } from '../../data/poles';
+
+interface Props {
+  d: Demo;
+  page: string;
+}
+const { d, page } = Astro.props;
+const id = d.image.src.replace(/^.*\//, '').replace(/\.[a-z]+$/, '');
+---
+<article class="demo"><div class="demo-i relative aspect-[16/10] bg-fond-doux"><img src={d.image.src} alt={`${d.title}, démonstration`} width={d.image.width} height={d.image.height} loading="lazy" data-media={`${page}/${id}`} /><span class="badge">Projet fictif</span><span class="cap">Visuel non contractuel</span></div><div class="demo-b"><h3 class="h3">{d.title}</h3><p>{d.text}</p><div class="pls">{d.poles.map((n) => <span class="pl" data-p={n}>{pole(n).short}</span>)}</div><button class="btn btn-2 btn-s" type="button" data-lb="demo" data-src={d.preview} data-title={`${d.title} · projet fictif`} data-text={`${d.text} Secteur : ${d.sector}. Visuel non contractuel.`}>Voir la démonstration</button></div></article>

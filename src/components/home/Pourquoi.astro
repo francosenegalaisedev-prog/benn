@@ -1,0 +1,8 @@
+---
+// « Pourquoi benn »
+import { POURQUOI } from '../../data/home';
+---
+<section class="band v3b" id="pourquoi"><div class="wrap">
+ <div class="sh"><p class="etq">Pourquoi <span class="bn">benn</span></p><h2 class="h2">Une vision globale, une exécution coordonnée</h2></div>
+ <ul class="why bento">{POURQUOI.map((w) => <li class="spot"><h3 class="h4">{w.title}</h3><p>{w.text}</p></li>)}</ul>
+</div></section>

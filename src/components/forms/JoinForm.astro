@@ -1,0 +1,13 @@
+---
+// Candidature spontanée (page L'agence).
+import OutBox from '../ui/OutBox.astro';
+---
+<form class="card" id="f-join">
+   <div class="fld"><label for="j-nom">Nom et prénom *</label><input type="text" id="j-nom" name="nom" autocomplete="name" required /></div>
+   <div class="fld"><label for="j-met">Métier *</label><select id="j-met" name="metier" required><option value="">Sélectionnez</option><option>Commercial de terrain</option><option>Photographe</option><option>Vidéaste</option><option>Graphiste</option><option>Développeur</option><option>Poseur</option><option>Autre métier</option></select></div>
+   <div class="fld"><label for="j-ville">Ville</label><input type="text" id="j-ville" name="ville" autocomplete="address-level2" placeholder="Mbour, Saly, Dakar…" /></div>
+   <div class="fld"><label for="j-tel">Téléphone ou WhatsApp *</label><input type="tel" id="j-tel" name="tel" autocomplete="tel" required placeholder="+221 XX XXX XX XX" /></div>
+   <div class="fld"><label for="j-exp">Votre expérience <small>(facultatif)</small></label><textarea id="j-exp" name="message" placeholder="Vos réalisations, vos outils, vos disponibilités…"></textarea></div>
+   <label class="ck"><input type="checkbox" name="ok" required /><span>J’accepte que benn me recontacte (WhatsApp, appel ou e-mail).</span></label>
+   <button class="btn btn-block" type="submit">Préparer ma candidature</button><OutBox k="j" />
+  </form>

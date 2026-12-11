@@ -1,0 +1,209 @@
+/* 18 · Logotype de l'ouverture, cartes des pôles, enseigne connectée.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ouverture : le logotype benn en filigrane, traits fins, couleurs des fûts en transparence ; les fûts touchent le sol */
+.wm-w {
+  @apply col-[1] row-[1] relative z-0 pointer-events-none leading-[0];
+  align-self: end;
+}
+.hero-t { @apply relative z-1 col-[1] row-[1]; }
+.wm { @apply block w-full h-auto overflow-visible; }
+.wm path {
+  @apply stroke-7;
+  stroke-linejoin: round;
+}
+.wm .wl {
+  @apply fill-encre stroke-encre;
+  fill-opacity: .035;
+  stroke-opacity: .2;
+}
+.wm .wf {
+  @apply fill-(--c) stroke-(--c);
+  fill-opacity: .16;
+  stroke-opacity: .7;
+}
+[data-theme="dark"] .wm .wl {
+  fill-opacity: .05;
+  stroke-opacity: .26;
+}
+[data-theme="dark"] .wm .wf { fill-opacity: .2; }
+@media (width >= theme(--breakpoint-md)) {
+  .wm-w { @apply row-[1/3]; }
+  .wm path { @apply stroke-[3.4]; }
+}
+/* cartes des pôles : la couleur du pôle monte du sol, numéro du pôle */
+.pole { @apply isolate overflow-hidden; }
+.pole-w {
+  @apply absolute inset-0 -z-1;
+  background: linear-gradient(to top,color-mix(in srgb,var(--pc) 22%,transparent),color-mix(in srgb,var(--pc) 5%,transparent) 70%,transparent);
+  transform: scaleY(.3);
+  transform-origin: 50% 100%;
+  transition: transform .6s var(--ease);
+}
+.pole:hover .pole-w, .pole:focus-visible .pole-w { transform: scaleY(1); }
+.pole-n {
+  @apply absolute right-3 bottom-1.5 font-light text-[56px] leading-none font-sans tracking-[-.04em] text-pole opacity-32;
+  transition: opacity .3s,translate .5s var(--spring);
+}
+.pole:hover .pole-n, .pole:focus-visible .pole-n {
+  @apply opacity-85;
+  translate: 0 -6px;
+}
+.ph { background: linear-gradient(to top,color-mix(in srgb,var(--pc) 12%,var(--fond)),var(--fond) 62%); }
+/* l'enseigne connectée : le visiteur y met son logo */
+.cfg {
+  @apply grid gap-7;
+  align-items: start;
+}
+.cfg-stage { @apply relative grid gap-3; }
+.cfg-scene {
+  @apply relative grid place-items-center min-h-[300px] aspect-[4/3] pt-7 px-5 pb-11 rounded-2xl overflow-hidden border border-filet;
+  background: linear-gradient(to top,var(--fond-doux) 0 14%,transparent 14%),
+    repeating-linear-gradient(0deg,transparent 0 37px,color-mix(in srgb,var(--encre) 5%,transparent) 37px 38px),var(--surface);
+}
+.cfg-sign {
+  @apply relative m-0 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] items-center gap-x-[5%] w-[min(94%,600px)] aspect-[3/1] py-[3.2%] px-[4%] rounded-lg bg-(--bg) text-(--fg);
+  grid-template-areas: "logo txt qr";
+  box-shadow: 0 22px 44px -18px rgb(12 11 10 / .5),inset 0 0 0 1px color-mix(in srgb,var(--fg) 12%,transparent);
+  transition: background-color .45s var(--ease),color .45s var(--ease),width .5s var(--ease),aspect-ratio .5s var(--ease),border-radius .4s;
+}
+.cfg-sign::before, .cfg-sign::after {
+  @apply absolute -top-5.5 w-1 h-5.5 bg-[color-mix(in_srgb,var(--encre)_55%,transparent)];
+  content: "";
+}
+.cfg-sign::before { @apply left-[12%]; }
+.cfg-sign::after { @apply right-[12%]; }
+.cfg-logo { @apply [grid-area:logo] flex items-center h-full min-h-0; }
+.cfg-logo img { @apply w-auto max-w-full max-h-[72%] object-contain; }
+.cfg-txt { @apply [grid-area:txt] grid gap-1; }
+.cfg-txt b { @apply font-medium text-[clamp(15px,2.2vw,24px)] leading-[1.15] font-sans wrap-anywhere; }
+.cfg-txt span { @apply font-normal text-[clamp(11px,1.25vw,14px)] leading-[1.35] font-sans opacity-82; }
+.cfg-qr {
+  @apply [grid-area:qr] relative block w-[clamp(70px,11vw,124px)] aspect-square p-[5px] rounded-lg bg-white;
+  transition: opacity .3s;
+}
+.cfg-qr svg { @apply w-full h-full; }
+.cfg-qr.off { @apply opacity-25 pointer-events-none; }
+.txt-logo .cfg-sign { grid-template-areas: "txt txt qr"; }
+.txt-logo .cfg-txt b { @apply text-[clamp(20px,3.6vw,40px)] tracking-[-.01em]; }
+.cfg[data-support="chevalet"] .cfg-sign {
+  @apply grid-cols-[1fr] justify-items-center gap-y-[5%] text-center w-[min(56%,270px)] aspect-[.7] py-[9%] px-[8%] rounded-xl;
+  grid-template-areas: "logo" "txt" "qr";
+  transform: perspective(900px) rotateX(9deg);
+  transform-origin: 50% 100%;
+}
+.cfg[data-support="chevalet"] .cfg-logo { @apply justify-center h-auto; }
+.cfg[data-support="chevalet"] .cfg-logo img { @apply max-h-13.5; }
+.cfg[data-support="chevalet"] .cfg-sign::before, .cfg[data-support="chevalet"] .cfg-sign::after { @apply hidden; }
+.cfg[data-support="chevalet"].txt-logo .cfg-sign { grid-template-areas: "txt" "txt" "qr"; }
+.cfg[data-support="bache"] .cfg-sign {
+  @apply w-[min(96%,640px)] aspect-[2.2/1] rounded-xs;
+  background: radial-gradient(circle at 10px 10px,#bdb4a6 4px,transparent 5px) 0 0/calc(100% - 20px) calc(100% - 20px) var(--bg);
+  background-color: var(--bg);
+}
+.cfg[data-support="bache"] .cfg-sign::before, .cfg[data-support="bache"] .cfg-sign::after {
+  @apply -top-7.5 h-7.5 w-0.5;
+}
+.cfg[data-support="vitrine"] .cfg-scene {
+  background: linear-gradient(115deg,transparent 30%,rgb(255 255 255 / .35) 34%,transparent 40%,transparent 62%,rgb(255 255 255 / .22) 65%,transparent 70%),
+  linear-gradient(to top,var(--fond-doux) 0 14%,transparent 14%),linear-gradient(160deg,#9fb6c2,#6f8794);
+}
+.cfg[data-support="vitrine"] .cfg-sign {
+  @apply rounded-sm;
+  background: color-mix(in srgb,var(--bg) 88%,transparent);
+  box-shadow: none;
+  backdrop-filter: blur(2px);
+}
+.cfg[data-support="vitrine"] .cfg-sign::before, .cfg[data-support="vitrine"] .cfg-sign::after { @apply hidden; }
+.cfg-badge { @apply absolute left-3 top-3 z-2; }
+.cfg-scan { @apply flex gap-2.5 items-start text-[14px] leading-[22px]; }
+.cfg-scan .fut { @apply mt-0.5; }
+.cfg-ctl { @apply grid gap-5.5; }
+.cfg-ctl fieldset {
+  @apply grid gap-2.5 m-0 p-0 min-w-0;
+  border: 0;
+}
+.cfg-ctl legend { @apply p-0 mb-2.5 font-medium text-[16px] leading-[22px] font-sans; }
+.cfg-ctl .fld { @apply m-0; }
+.cfg-ctl .fld span { @apply text-[14px] leading-5 font-medium; }
+.cfg-opts, .cfg-sw { @apply flex flex-wrap gap-2; }
+.cfg-c {
+  @apply w-9.5 h-9.5 p-0 rounded-full border-2 border-filet bg-(--sw);
+  box-shadow: inset 0 0 0 3px var(--fond);
+  transition: border-color .15s,scale .2s var(--spring);
+}
+.cfg-c[aria-pressed="true"] {
+  @apply border-encre;
+  scale: 1.08;
+}
+.cfg-up { @apply flex flex-wrap items-center gap-3; }
+.cfg-up input:focus-visible+label {
+  @apply outline-offset-3;
+  outline: 2px solid var(--encre);
+}
+.cfg-reset {
+  @apply p-0 text-[14px];
+  border: 0;
+  background: none;
+}
+.cfg-note, .cfg-lead { @apply text-[14px] leading-[22px] text-encre-douce; }
+.cfg .row { @apply mt-0; }
+@keyframes cfg-pop {0%{scale:.965}60%{scale:1.015}to{scale:1}}
+.cfg-sign.pop { animation: cfg-pop .45s var(--spring); }
+@media (prefers-reduced-motion:no-preference) {
+  .cfg-qr::after {
+    @apply absolute -inset-1.5 rounded-xl border-2 border-benn-orange opacity-0;
+    content: "";
+    animation: halo 2.4s ease-out infinite;
+  }
+  .js .wm path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: wm-draw 2.4s var(--ease) .25s forwards;
+  }
+  .js .wm .wf {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: wm-draw 1.6s var(--ease) forwards,wm-rise 1.1s var(--spring) both;
+    animation-delay: calc(var(--i)*.11s + .35s),calc(var(--i)*.11s + .35s);
+  }
+  .js .wm .wl { animation: wm-draw 2.4s var(--ease) .25s forwards,wm-fill 1.6s var(--ease) 1s both; }
+  .poles-g .pole-w {
+    animation: pole-wash both var(--ease);
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+}
+@keyframes wm-draw {to{stroke-dashoffset:0}}
+@keyframes wm-rise {from{transform:scaleY(0)}}
+@keyframes wm-fill {from{fill-opacity:0}}
+@keyframes pole-wash {from{scale:1 0}}
+@media (width >= theme(--breakpoint-lg)) {
+  .cfg { @apply grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)] gap-12; }
+  .cfg-stage { @apply sticky top-[calc(var(--hd)_+_24px)]; }
+}
+@media (width < theme(--breakpoint-lg)) {
+  /* sur téléphone et tablette, l'aperçu reste en haut pendant qu'on règle : on voit son logo changer */
+  .cfg-stage { @apply sticky top-[calc(var(--hd)_+_4px)] z-3 pt-1.5 px-0 pb-2.5 bg-fond; }
+  .band-doux .cfg-stage { background: var(--fond-doux); }
+  .cfg-scene { @apply aspect-video min-h-0; }
+  .cfg-scan { @apply text-[13px] leading-[19px]; }
+}
+@media (width < theme(--breakpoint-sm)) {
+  .cfg-scene { @apply aspect-[auto] min-h-[210px] pt-6.5 px-3 pb-8.5; }
+  .cfg-sign { @apply w-full; }
+  .cfg[data-support="chevalet"] .cfg-sign { @apply w-[46%]; }
+  .cfg[data-support="chevalet"] .cfg-qr { @apply w-16; }
+}
+@media (pointer:coarse) {
+  .ico-b, .cfg-c { @apply w-11 h-11; }
+  .btn-wa { @apply min-h-11 min-w-11; }
+  .cfg-reset { @apply min-h-11; }
+}
+@media print {
+  .hd, .fab, .fab-w, .mm, .fp, .hs-ctl, .prog { display: none !important; }
+  .band-ink, .ft, .trust, .sband {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

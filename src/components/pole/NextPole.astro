@@ -1,0 +1,11 @@
+---
+// Lien pleine largeur vers le pôle suivant.
+import Icon from '../ui/Icon.astro';
+import type { Pole } from '../../data/poles';
+
+interface Props {
+  p: Pole;   // le pôle suivant
+}
+const { p } = Astro.props;
+---
+<a class="vnext" href={`${p.slug}.html`} data-p={p.n}><span class="wrap vnext-in grid gap-3.5"><span class="v3-k">Pôle suivant</span><span class="vnext-t inline-flex items-center gap-[.25em] font-light text-[clamp(42px,7.4vw,120px)] leading-none font-sans tracking-[-.05em]">{p.name}<Icon name="arrow" /></span></span></a>

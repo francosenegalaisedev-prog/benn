@@ -1,0 +1,5 @@
+---
+// Légende des formules (Essentiel, Pro, Premium).
+import { FORMULES } from '../../data/formules';
+---
+<p class="tiers-c"><span class="lab">Formules :</span>{Object.entries(FORMULES).map(([t, f]) => <span><span class={`tier t${t}`}>{f.label}</span>{f.text}</span>)}</p>

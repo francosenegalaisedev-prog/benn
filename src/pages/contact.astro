@@ -1,0 +1,27 @@
+---
+// Contact et devis.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import DevisForm from '../components/forms/DevisForm.astro';
+import NousJoindre from '../components/contact/NousJoindre.astro';
+import Steps from '../components/ui/Steps.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import { ETAPES_DEVIS, FAQ_CONTACT } from '../data/contact';
+import { faqPage } from '../lib/seo';
+import { EMAIL } from '../config';
+
+const lead = EMAIL
+  ? 'Cinq champs, et votre demande est prête : vous l’envoyez sur WhatsApp, par e-mail, ou les deux. Vous recevez un devis écrit, ligne par ligne.'
+  : 'Cinq champs, et votre demande est prête : vous l’envoyez sur WhatsApp en un geste. Vous recevez un devis écrit, ligne par ligne.';
+---
+<BaseLayout page="contact" file="contact.html" seo="contact" jsonld={[faqPage(FAQ_CONTACT)]}>
+<PageHero kicker="Contact" title="Parlons de votre projet" lead={lead} />
+<section class="band band-doux" id="devis"><div class="wrap ct">
+ <DevisForm />
+ <div class="side">
+  <NousJoindre />
+  <div class="card"><h2 class="h3">Comment ça se passe</h2><Steps items={ETAPES_DEVIS} /></div>
+ </div>
+</div></section>
+<FaqSection title="Avant de nous écrire" items={FAQ_CONTACT} />
+</BaseLayout>

@@ -1,0 +1,6 @@
+---
+// Écran d'ouverture (première visite de la session) : le logotype se dessine, puis s'efface. Piloté par site.js.
+import Logotype from '../art/Logotype.astro';
+import { SLOGAN } from '../../config';
+---
+<div class="ld" aria-hidden="true"><div class="ld-in"><Logotype class="ld-logo" prefix="l" /><p class="ld-s">{SLOGAN}</p></div></div>

@@ -1,0 +1,45 @@
+/* 28 · v4 : finitions, accessibilité, vitesse.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ===================== v4 (6 déc. 2026) : finitions, accessibilité, vitesse =====================
+   Même site, mêmes couleurs, mêmes blocs. On retire ce qui faisait « gabarit » et on soigne le détail. */
+/* Étiquettes de section : casse normale et petit fût orange (le trait du b), au lieu des capitales espacées */
+.etq, .v3 .etq {
+  @apply text-[14px] leading-5 normal-case;
+  letter-spacing: 0;
+}
+.etq .bn { letter-spacing: 0; }
+.etq::before {
+  @apply inline-block w-1 h-[.95em] mr-2.5 rounded-[1px] bg-benn-orange;
+  content: "";
+  vertical-align: -.12em;
+}
+/* Grain retiré (calque plein écran coûteux sur les téléphones modestes) ; barre de menu pleine, sans flou */
+.v3 body::after { content: none; }
+.v3 .hd {
+  background: #141414;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Toucher : pas de délai de double tap, retour discret aux couleurs de benn */
+html { -webkit-tap-highlight-color: rgb(212 112 42 / .18); }
+a, button, input, select, textarea, label, summary, [role="button"] { @apply touch-manipulation; }
+/* Encoches des téléphones (viewport-fit=cover) */
+.v3 .hd {
+  @apply left-[max(12px,env(safe-area-inset-left))] right-[max(12px,env(safe-area-inset-right))];
+  top: calc(12px + env(safe-area-inset-top));
+}
+.v3 .wrap {
+  @apply w-[min(1320px,100%_-_2*max(var(--marge),env(safe-area-inset-left),env(safe-area-inset-right)))];
+}
+.v3 .mm {
+  padding-top: calc(104px + env(safe-area-inset-top));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+}
+/* Ancres : la section visée s'arrête sous la barre de menu */
+section[id], h2[id], h3[id], form[id] { @apply scroll-mt-24; }
+/* Listes déroulantes natives lisibles en mode sombre (Windows) */
+select { @apply bg-fond text-encre; }
+select option { @apply bg-surface text-encre; }
+/* Recherche : la zone de saisie montre le focus clavier */
+.cmdk-f:focus-within { box-shadow: inset 0 -2px 0 var(--orange); }

@@ -1,0 +1,12 @@
+---
+// Grande image sous l'en-tête du pôle. data-media : clé de remplacement de l'image dans public/medias.json.
+import type { Pole } from '../../data/poles';
+
+interface Props {
+  p: Pole;
+}
+const { p } = Astro.props;
+const img = p.picture;
+const id = img.src.replace(/^.*\//, '').replace(/\.[a-z]+$/, '');
+---
+<div class="wrap"><figure class="vph-pic" data-p={p.n}><img width={img.width} height={img.height} data-media={`${p.slug}/${id}`} src={img.src} alt={img.alt} loading="eager" fetchpriority="high" /><span class="badge">{img.badge}</span></figure></div>

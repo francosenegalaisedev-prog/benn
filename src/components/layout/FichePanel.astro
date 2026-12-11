@@ -1,0 +1,17 @@
+---
+// Volet « fiche LogCard » : la fiche de benn dans un téléphone, et son QR code. Ouvert par les liens data-fp-open.
+import QrFiche from '../art/QrFiche.astro';
+---
+<div class="fp" id="fp" hidden>
+ <div class="fp-bg" data-fp-close></div>
+ <aside class="fp-in" role="dialog" aria-modal="true" aria-labelledby="fp-t">
+  <div class="fp-h"><div><p class="font-medium text-[11px] leading-4 tracking-[.2em] uppercase text-(--douce-s)">Exemple, fiche LogCard</p><h2 id="fp-t">La fiche benn, comme sur votre téléphone</h2></div>
+   <button class="x" type="button" data-fp-close>Fermer</button></div>
+  <div class="fp-phone"><iframe id="fp-if" title="Fiche LogCard de benn" data-src="fiche/index.html?embed=1"></iframe></div>
+  <div class="fp-b">
+   <div class="fp-qr"><QrFiche /></div>
+   <div><p>Scannez avec votre téléphone : la même fiche s’ouvre, sur LogCard. Prestations, réalisations, vidéo, devis et contact.</p>
+    <div class="fp-acts"><button class="btn btn-s" type="button" data-fp-go="catalogue">Nos prestations</button><a class="btn btn-2 btn-s" href="fiche/index.html" target="_blank" rel="noopener">Ouvrir la fiche</a></div></div>
+  </div>
+ </aside>
+</div>

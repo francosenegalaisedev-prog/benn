@@ -1,0 +1,17 @@
+---
+// « Pour qui » et « Ce que nous mesurons », puis les liens vers les autres pôles.
+import type { Pole } from '../../data/poles';
+import { POLES } from '../../data/poles';
+
+interface Props {
+  p: Pole;
+}
+const { p } = Astro.props;
+const others = POLES.filter((o) => o.n !== p.n);
+---
+<section class="band v3b" data-p={p.n}><div class="wrap two">
+ <div><p class="etq">Pour qui</p><h2 class="h3 sub-h">Quelques exemples</h2><ul class="forwho">{p.forWho.map((f) => <li data-sect={f.sect}><b>{f.who}</b><span>{f.what}</span></li>)}</ul></div>
+ <div><p class="etq">Ce que nous mesurons</p><h2 class="h3 sub-h">Pour savoir ce qui marche</h2><ul class="meas">{p.measures.map((m) => <li>{m}</li>)}</ul>
+  <p class="inmeth mt-5 text-encre-douce" set:html={p.method} />
+  <p class="petit" style="margin-top:18px">Il travaille avec les autres pôles :</p><div class="others">{others.map((o) => <a class="chip" href={`${o.slug}.html`} data-p={o.n}><i class="fut"></i>{o.name}</a>)}</div></div>
+</div></section>

@@ -1,0 +1,11 @@
+---
+// Menu plein écran des téléphones, ouvert par le bouton « Menu » de l'en-tête.
+import { POLES } from '../../data/poles';
+import { NAV } from '../../data/navigation';
+import { wa } from '../../config';
+---
+<div class="mm" id="mm" hidden>
+  <p class="etq mm-t">Nos cinq pôles</p>{POLES.map((p, i) => <a class="mm-p" href={`${p.slug}.html`} data-p={p.n} style={`--i:${i}`}><i class="fut"></i><span>{p.name}</span></a>)}
+  <div class="mm-l"><a href="index.html">Accueil</a>{NAV.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+  <div class="mm-act"><a class="btn" href="contact.html#devis">Demander un devis</a><a class="btn btn-2" href={wa()} data-wa target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+</div>

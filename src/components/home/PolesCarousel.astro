@@ -1,0 +1,26 @@
+---
+// Carrousel des cinq pôles. Le fût de chaque carte porte le même view-transition-name que l'en-tête de la page du pôle.
+import Icon from '../ui/Icon.astro';
+import { POLES } from '../../data/poles';
+---
+<section class="vpc pt-[clamp(80px,10vw,140px)] px-0 pb-[clamp(36px,5vw,64px)]" id="poles" aria-label="Nos cinq pôles">
+ <div class="wrap pb-[clamp(18px,2.4vw,30px)] flex items-end justify-between gap-5">
+  <div><p class="v3-k">Nos domaines de compétences</p><h2 class="mt-3 font-light text-[clamp(34px,4.6vw,66px)] leading-none font-sans tracking-[-.04em]" data-split>Cinq pôles qui se coordonnent</h2></div>
+  <div class="car-nav" data-car-for="vpc-t"><button class="car-b" type="button" data-car="-1" aria-label="Pôle précédent"><Icon name="arrow" /></button><button class="car-b" type="button" data-car="1" aria-label="Pôle suivant"><Icon name="arrow" /></button></div>
+ </div>
+ <div class="vps-track car" id="vpc-t" tabindex="0" role="region" aria-label="Les cinq pôles : faites glisser ou utilisez les flèches">{POLES.map((p, i) => (
+  <article class="vp" data-p={p.n} style={`--n:${i}`}>
+   <div class="vp-fut" style={`view-transition-name:fut-${p.n}`}></div>
+   <span class="vp-n" aria-hidden="true">{String(p.n).padStart(2, '0')}</span>
+   <div class="vp-b">
+    <p class="v3-k">Pôle {p.n}</p>
+    <h3 class="vp-t">{p.name}</h3>
+    <p class="vp-m">{p.mission}</p>
+    <p class="vp-l">{p.line}</p>
+    <ul class="vp-s flex flex-wrap gap-2">{p.services.map((s) => <li>{s.title}</li>)}</ul>
+    <a class="btn mag" href={`${p.slug}.html`}>Découvrir le pôle<Icon name="arrow" /></a>
+   </div>
+  </article>
+ ))}</div>
+ <div class="vps-rail car-rail" aria-hidden="true">{POLES.map((p) => <i data-p={p.n}><b></b></i>)}</div>
+</section>

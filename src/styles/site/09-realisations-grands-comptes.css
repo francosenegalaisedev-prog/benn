@@ -1,0 +1,62 @@
+/* 09 · Réalisations, démonstrations, pourquoi, grands comptes, appel final.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- réalisations, démonstrations ---------- */
+.proof, .rgrid { @apply grid grid-cols-[repeat(2,1fr)] gap-2; }
+.tile, .rt { @apply relative overflow-hidden bg-(--encre-fixe) aspect-square; }
+.proof .tile:first-child { @apply col-span-full aspect-[16/10]; }
+.tile img, .rt img {
+  @apply w-full h-full object-cover;
+  transition: transform .5s;
+}
+.tile:hover img, .rt:hover img { transform: scale(1.03); }
+.tile .badge, .rt .badge, .demo-i .badge, .frame .badge { @apply absolute left-2.5 top-2.5; }
+.tile figcaption, .rt figcaption {
+  @apply absolute left-0 bottom-0 max-w-[92%] py-2 px-3 bg-(--encre-fixe) text-(--creme-fixe) font-medium text-[13px] leading-[18px];
+}
+.tile figcaption small, .rt figcaption small { @apply block font-normal text-[12px] leading-4 text-(--douce-s); }
+.tile button, .rt button {
+  @apply absolute inset-0 bg-transparent p-0;
+  border: 0;
+}
+.play {
+  @apply absolute right-2.5 top-2.5 inline-flex items-center min-h-7 py-0.5 px-3 rounded-full bg-benn-orange text-(--sur-orange) font-medium text-[12px] leading-4 font-sans;
+}
+.rchips { @apply flex flex-wrap gap-2 mb-5; }
+.demos { @apply grid gap-6; }
+.demo { @apply bg-surface border border-filet rounded-2xl overflow-hidden flex flex-col; }
+.demo-i img { @apply w-full h-full object-cover; }
+.demo-i .cap {
+  @apply absolute right-0 bottom-0 py-1 px-2.5 bg-(--encre-fixe) text-(--creme-fixe) text-[11px] leading-4;
+}
+.demo-b { @apply flex flex-col items-start gap-2.5 pt-5 px-6 pb-6 flex-1; }
+.demo-b p { @apply text-[15px] leading-6 text-encre-douce; }
+.pls { @apply flex flex-wrap gap-y-1.5 gap-x-3.5; }
+.pl { @apply inline-flex items-center gap-2 font-medium text-[13px] leading-[18px]; }
+.pl::before {
+  @apply w-[5px] h-3.5 bg-pole;
+  content: "";
+}
+.demo-b .btn { @apply mt-auto; }
+/* ---------- pourquoi ---------- */
+.why { @apply grid gap-0; }
+.why li { @apply py-5 px-0 border-t border-t-filet; }
+.why p { @apply mt-1.5 text-encre-douce; }
+/* ---------- grands comptes, LogCard ---------- */
+.gc .chapeau { @apply mt-4; }
+.gc-f { @apply grid gap-0; }
+.gc-f li { @apply py-4.5 px-0 border-t border-t-(--filet-s); }
+.gc-f b { @apply block text-[17px] leading-6; }
+.gc-f span { @apply block mt-1 text-[15px] leading-6 text-(--douce-s); }
+.lc { @apply grid gap-5 items-center p-6 rounded-2xl bg-surface border border-filet; }
+.lc-logo img { @apply w-18 h-auto rounded-xl; }
+.lc p { @apply mt-2 text-encre-douce; }
+.lc-acts { @apply flex flex-wrap gap-3; }
+/* ---------- appel final, arcades ---------- */
+.final { @apply pb-0; }
+.needs { @apply flex flex-wrap gap-2 mt-4; }
+.arcades {
+  @apply h-[calc(var(--w)*.21154)] mt-14;
+  --w: 520px;
+  background: url(/img/benn-motif-arcades.svg) left top/var(--w) auto repeat-x;
+}

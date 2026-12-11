@@ -1,0 +1,12 @@
+---
+// Tuile d'une réalisation (photo ou vidéo), ouverte en grand par site.js (data-lb).
+// variant : « tile » dans le carrousel de l'accueil, « rt » dans les grilles.
+import type { Realisation } from '../../data/realisations';
+
+interface Props {
+  r: Realisation;
+  variant: 'tile' | 'rt';
+}
+const { r, variant } = Astro.props;
+---
+<figure class={variant} data-cat={r.category}><img data-real src={r.src} alt={r.title} width={r.width} height={r.height} loading="lazy" decoding="async" />{r.video && <span class="play">Lire la vidéo</span>}<span class="badge">{r.video ? 'Vidéo benn' : 'Photo benn'}</span><figcaption>{r.title}<small>{r.category}</small></figcaption>{r.video ? <button type="button" data-lb="video" data-src={r.video} data-poster={r.src} data-title={r.title} data-text={r.text}><span class="sr">Voir la vidéo : {r.title}</span></button> : <button type="button" data-lb="photo" data-src={r.src} data-title={r.title} data-text={r.text}><span class="sr">Agrandir : {r.title}</span></button>}</figure>

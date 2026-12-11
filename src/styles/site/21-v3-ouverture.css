@@ -1,0 +1,59 @@
+/* 21 · v3 : ouverture et textes qui montent.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- ouverture : les cinq fûts montent du sol, le logotype se forme, le rideau se lève ---------- */
+.ld { @apply hidden; }
+.intro .ld {
+  @apply fixed inset-0 z-100 grid place-items-center bg-[#141414] cursor-pointer;
+  animation: ld-out .9s var(--ease-io) 2.05s forwards;
+}
+.ld-in { @apply grid justify-items-center gap-6.5 w-[min(68vw,500px)]; }
+.ld-logo { @apply w-full h-auto overflow-visible; }
+.ld-logo .lf {
+  @apply fill-(--c);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ld-rise .95s var(--spring) both;
+  animation-delay: calc(var(--i)*.09s + .1s);
+}
+.ld-logo .ll {
+  @apply fill-[#F4EEE4] opacity-0;
+  animation: ld-fade .7s var(--ease) .8s forwards;
+}
+.ld-s {
+  @apply font-normal text-[14px] leading-[1.4] font-sans tracking-[.04em] text-[#B9AF9F] opacity-0;
+  animation: ld-fade .7s var(--ease) 1.05s forwards;
+}
+@keyframes ld-rise {from{transform:scaleY(0)}}
+@keyframes ld-fade {to{opacity:1}}
+@keyframes ld-out {to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.intro body { @apply overflow-hidden; }
+/* ---------- textes qui montent ---------- */
+.sw { @apply inline-block overflow-clip align-top pb-[.1em] mb-[-.1em]; }
+.si { @apply inline-block; }
+.js [data-split] .si {
+  transform: translateY(108%);
+  transition: transform 1.05s var(--ease);
+  transition-delay: calc(var(--i)*48ms + var(--d,0s));
+}
+.js [data-split].in .si { transform: none; }
+.js [data-rise] {
+  @apply opacity-0;
+  translate: 0 26px;
+  transition: opacity 1s var(--ease),translate 1s var(--ease);
+  transition-delay: var(--d,0s);
+}
+.js [data-rise].in {
+  @apply opacity-100;
+  translate: none;
+}
+.js.v3 .rv {
+  @apply opacity-0;
+  translate: 0 34px;
+  transition: opacity .9s var(--ease),translate .9s var(--ease);
+  transition-delay: var(--d,0s);
+}
+.js.v3 .rv.in {
+  @apply opacity-100;
+  translate: none;
+}

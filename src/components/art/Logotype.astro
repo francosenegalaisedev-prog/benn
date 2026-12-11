@@ -1,0 +1,17 @@
+---
+// Logotype benn en SVG (tracés : src/data/logotype.ts), animé par la CSS.
+// prefix : classes des tracés, prefix + « f » pour les fûts, prefix + « l » pour les lettres
+//          (l : écran d'ouverture, g et v : accueil, t : pied de page).
+// fit : cale le dessin en bas (preserveAspectRatio) ; gradients : fûts en dégradé de la couleur du pôle (accueil).
+import { LOGOTYPE, LOGOTYPE_VIEWBOX } from '../../data/logotype';
+
+interface Props {
+  class: string;
+  prefix: 'l' | 'g' | 'v' | 't';
+  fit?: boolean;
+  gradients?: boolean;
+}
+const { class: cls, prefix, fit = false, gradients = false } = Astro.props;
+const FUTS = [1, 2, 3, 4, 5];
+---
+<svg class={cls} viewBox={LOGOTYPE_VIEWBOX} preserveAspectRatio={fit ? 'xMidYMax meet' : undefined} aria-hidden="true" focusable="false">{gradients && <defs>{FUTS.map((n) => <linearGradient id={`vg${n}`} x1="0" y1="1" x2="0" y2="0"><stop offset="0" style={`stop-color:var(--p${n})`} /><stop offset=".55" style={`stop-color:var(--p${n});stop-opacity:.55`} /><stop offset="1" style={`stop-color:var(--p${n});stop-opacity:.05`} /></linearGradient>)}</defs>}{LOGOTYPE.map((t) => t.f ? <path class={`${prefix}f`} data-f={t.f} fill={gradients ? `url(#vg${t.f})` : undefined} style={`--i:${t.f - 1};--c:var(--p${t.f})`} d={t.d} /> : <path class={`${prefix}l`} d={t.d} />)}</svg>

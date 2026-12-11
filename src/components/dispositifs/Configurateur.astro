@@ -1,0 +1,36 @@
+---
+// Configurateur « Votre enseigne connectée » (accueil et pôle 4) : le visiteur pose son logo ou son nom sur un support,
+// choisit couleur et destination du QR code. Logique dans public/js/v3.js et public/js/qr.js (QR recalculé dans la page).
+// Puis l'offre LogCard (fabrication, pose, fiche).
+import QrSupport from '../art/QrSupport.astro';
+import { FICHE_URL, LOGCARD_URL, wa } from '../../config';
+---
+<div class="cfg" id="cfg" data-support="enseigne" data-fiche={FICHE_URL}>
+ <div class="cfg-stage">
+  <div class="cfg-scene">
+   <figure class="cfg-sign" id="cfg-sign" style="--bg:#141414;--fg:#F4EEE4">
+    <div class="cfg-logo"><img id="cfg-img" src="img/benn-logotype-fond-sombre.svg" alt="Logo affiché sur le support" width="168" height="55" /></div>
+    <figcaption class="cfg-txt"><b id="cfg-name">benn</b><span id="cfg-sub">Scannez : notre fiche</span></figcaption>
+    <a class="cfg-qr" id="cfg-qr" href={FICHE_URL} target="_blank" rel="noopener" data-fp-open=""><QrSupport /></a>
+   </figure>
+  </div>
+  <p class="cfg-scan"><i class="fut" style="--pc:var(--p4)"></i><span id="cfg-scan">Touchez ou scannez le QR code.</span></p>
+ </div>
+ <form class="cfg-ctl" id="cfg-form" novalidate>
+  <fieldset><legend>Votre logo ou votre nom</legend>
+   <div class="cfg-up"><input class="sr" type="file" id="cfg-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" /><label class="btn btn-2 btn-s" for="cfg-file">Importer votre logo</label>
+    <button class="lien cfg-reset" type="button" id="cfg-reset" hidden>Retirer le logo</button></div>
+   <label class="fld"><span>Ou le nom de votre établissement</span><input id="cfg-in-name" name="etablissement" type="text" maxlength="26" autocomplete="organization" placeholder="Ex. : Le Baobab" /></label>
+   <p class="cfg-note">Votre logo reste sur votre appareil.</p></fieldset>
+  <fieldset><legend>Le support</legend><div class="cfg-opts"><label class="opt"><input type="radio" name="cfg-sup" value="enseigne" checked /><span>Enseigne</span></label><label class="opt"><input type="radio" name="cfg-sup" value="chevalet" /><span>Chevalet de table</span></label><label class="opt"><input type="radio" name="cfg-sup" value="bache" /><span>Bâche</span></label><label class="opt"><input type="radio" name="cfg-sup" value="vitrine" /><span>Vitrophanie</span></label></div></fieldset>
+  <fieldset><legend>La couleur</legend><div class="cfg-sw" role="group" aria-label="Couleur du support"><button type="button" class="cfg-c" data-bg="#141414" data-fg="#F4EEE4" style="--sw:#141414" aria-label="Encre" aria-pressed="true"></button><button type="button" class="cfg-c" data-bg="#F4EEE4" data-fg="#141414" style="--sw:#F4EEE4" aria-label="Crème" aria-pressed="false"></button><button type="button" class="cfg-c" data-bg="#D4702A" data-fg="#141414" style="--sw:#D4702A" aria-label="Orange" aria-pressed="false"></button><button type="button" class="cfg-c" data-bg="#CB9548" data-fg="#141414" style="--sw:#CB9548" aria-label="Ocre" aria-pressed="false"></button><button type="button" class="cfg-c" data-bg="#9E3C21" data-fg="#F4EEE4" style="--sw:#9E3C21" aria-label="Terracotta" aria-pressed="false"></button><button type="button" class="cfg-c" data-bg="#24604A" data-fg="#F4EEE4" style="--sw:#24604A" aria-label="Vert" aria-pressed="false"></button><button type="button" class="cfg-c" data-bg="#2E3F7C" data-fg="#F4EEE4" style="--sw:#2E3F7C" aria-label="Indigo" aria-pressed="false"></button></div></fieldset>
+  <fieldset><legend>Le QR code ouvre</legend><div class="cfg-opts">
+   <label class="opt"><input type="radio" name="cfg-qr" value="fiche" checked /><span>Votre fiche</span></label>
+   <label class="opt"><input type="radio" name="cfg-qr" value="wa" /><span>Votre WhatsApp</span></label>
+   <label class="opt"><input type="radio" name="cfg-qr" value="url" /><span>Votre site, menu ou avis</span></label></div>
+   <label class="fld" id="cfg-f-wa" hidden><span>Votre numéro WhatsApp, avec l’indicatif</span><input id="cfg-in-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+221 …" /></label>
+   <label class="fld" id="cfg-f-url" hidden><span>Adresse de la page</span><input id="cfg-in-url" name="lien" type="url" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="https://…" /></label></fieldset>
+  <div class="row"><a class="btn" id="cfg-go" href={wa("Bonjour benn, je veux un support connecté avec mon logo.")} data-wa target="_blank" rel="noopener">Je veux ce support</a></div>
+ </form>
+</div>
+ <div class="lcv"><img class="block w-[clamp(84px,9vw,120px)] h-auto" src="img/logcard-blanc-vertical.svg" alt="LogCard" width="120" height="120" /><p class="font-normal text-[clamp(17px,1.55vw,22px)] leading-[1.45] font-sans max-w-[48ch] text-white">Nous le fabriquons dans notre atelier, nous le posons chez vous. Le QR code ouvre la page de votre choix, ou utilisez notre solution&nbsp;: la fiche by LogCard.</p><div class="lcv-a"><a class="btn btn-blanc" href="contact.html#pole-disp">Demander un devis</a><a class="btn btn-contour-blanc" href={LOGCARD_URL} target="_blank" rel="noopener">Découvrir LogCard</a></div></div>

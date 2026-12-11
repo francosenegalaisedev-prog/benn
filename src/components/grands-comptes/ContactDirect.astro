@@ -1,0 +1,7 @@
+---
+// Carte « Contact direct » (page Grands comptes).
+import { TEL, TEL_URI, WA_GC, wa } from '../../config';
+---
+<div class="card"><h2 class="h3">Contact direct</h2><p class="petit soft" style="margin-top:8px">Une question avant d’écrire votre demande ? Appelez-nous ou écrivez-nous sur WhatsApp.</p>
+   <p style="margin:12px 0 14px"><b>Téléphone et WhatsApp :</b> <a class="lien" href={TEL_URI}>{TEL}</a></p>
+   <a class="btn btn-2 btn-block" href={wa(WA_GC)} target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>

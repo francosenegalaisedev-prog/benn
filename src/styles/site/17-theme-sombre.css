@@ -1,0 +1,93 @@
+/* 17 · Mode sombre, en-tête, bouton Contact.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ================= v2.1 (retours de Julien, 4 déc. 16 h 06) ================= */
+:root {
+  --p1: var(--orange);
+  --p2: var(--ocre);
+  --p3: var(--terracotta);
+  --p4: var(--vert);
+  --p5: var(--indigo);
+  --wa: #25D366;
+  --sur-wa: #0B2414;
+}
+/* mode sombre : les mêmes jetons, teintes du design system pour fond sombre */
+[data-theme="dark"] {
+  --fond: #141414;
+  --fond-doux: #1B1916;
+  --surface: #221F1B;
+  --encre: #F4EEE4;
+  --encre-douce: #B9AF9F;
+  --filet: #3A3530;
+  --ocre: #DDAA5C;
+  --terracotta: #C8583A;
+  --vert: #4F9175;
+  --indigo: #6C82D4;
+  --sur-couleur: #141414;
+  --encre-fixe: #0C0B0A;
+  color-scheme: dark;
+}
+[data-theme="dark"] body { background: var(--fond); }
+[data-theme="dark"] .band-ink, [data-theme="dark"] .trust, [data-theme="dark"] .ft {
+  box-shadow: inset 0 1px 0 var(--filet);
+}
+[data-theme="dark"] .arcades { background-image: url(/img/benn-motif-arcades-sombre.svg); }
+.lg-d { @apply hidden; }
+[data-theme="dark"] .lg-l { @apply hidden; }
+[data-theme="dark"] .lg-d { @apply block; }
+[data-theme="dark"] .qr-fig, [data-theme="dark"] .fp-qrc { @apply bg-white; }
+/* en-tête : toujours affiché ; mode sombre ; WhatsApp en vert */
+.hd.hd-up { transform: none; }
+.hd-act { @apply gap-2; }
+.i {
+  @apply w-5 h-5 stroke-current stroke-[1.8];
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico-b {
+  @apply inline-grid place-items-center flex-none w-10 h-10 p-0 rounded-full border-[1.5px] border-filet bg-transparent text-encre;
+  transition: border-color .15s,background-color .15s,rotate .5s var(--spring);
+}
+.ico-b:hover { @apply border-encre; }
+.theme .i-sun, [data-theme="dark"] .theme .i-moon { @apply hidden; }
+[data-theme="dark"] .theme .i-sun { @apply block; }
+.theme:active { rotate: -20deg; }
+.btn-wa {
+  @apply inline-flex items-center justify-center gap-2 flex-none min-w-10 min-h-10 py-1 px-2.5 rounded-full bg-(--wa) text-(--sur-wa) font-medium text-[14px] leading-5 font-sans no-underline;
+  transition: background-color .15s,scale .15s;
+}
+.btn-wa:hover { background: #1EBE5A; }
+.btn-wa:active { scale: .96; }
+.btn-wa span { @apply hidden; }
+@media (width >= theme(--breakpoint-lg)) {
+  .btn-wa { @apply pt-1 pr-4 pb-1 pl-3; }
+  .btn-wa span { @apply inline; }
+}
+/* bouton flottant « Contact » : WhatsApp, appel, devis */
+.fab-w { @apply fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5; }
+.fab-w .fab {
+  @apply static min-h-12 py-1 px-6 rounded-full border-[1.5px] border-encre text-fond font-medium text-[15px] leading-5 font-sans;
+  background: var(--encre);
+  box-shadow: 0 8px 24px rgb(12 11 10 / .22);
+}
+.fab-w .fab:hover {
+  @apply border-benn-orange text-(--sur-orange);
+  background: var(--orange);
+}
+.fab-x, .fab-w.open .fab-o { @apply hidden; }
+.fab-w.open .fab-x { @apply inline; }
+.fab-m { @apply flex flex-col items-end gap-2; }
+.fab-i {
+  @apply inline-flex items-center gap-2.5 min-h-11 pt-1.5 pr-4.5 pb-1.5 pl-3.5 rounded-full border border-filet text-encre font-medium text-[14px] leading-5 font-sans no-underline;
+  background: var(--surface);
+  box-shadow: 0 8px 22px rgb(12 11 10 / .16);
+}
+.fab-i:hover { @apply border-encre; }
+.fab-i.fab-wa {
+  @apply border-(--wa) text-(--sur-wa);
+  background: var(--wa);
+}
+@media (width >= theme(--breakpoint-md)) {
+  .fab-w { @apply right-6 bottom-6; }
+}

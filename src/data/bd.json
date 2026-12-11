@@ -1,0 +1,231 @@
+{
+ "tarifs": "Bonjour benn, je souhaite recevoir votre liste de prestations 2027.",
+ "prio": {
+  "trouve": [
+   [
+    "dev",
+    "Site vitrine",
+    "Votre entreprise ouverte 24 h/24, avec e-mails pro et Google Maps."
+   ],
+   [
+    "com",
+    "Page Google Business",
+    "Une page à jour sur Google Maps, des avis collectés depuis vos supports."
+   ],
+   [
+    "disp",
+    "Panneau ou sticker QR",
+    "Le client devant vous ouvre votre site d’un geste."
+   ]
+  ],
+  "vendre": [
+   [
+    "dev",
+    "Site marchand",
+    "Catalogue, commande WhatsApp et lien Wave, commandes suivies."
+   ],
+   [
+    "mkt",
+    "Marketing stratégique",
+    "Étude de marché, plan d’action et campagnes sponsorisées."
+   ],
+   [
+    "av",
+    "Shooting produit",
+    "Des photos qui donnent envie d’acheter."
+   ]
+  ],
+  "marque": [
+   [
+    "com",
+    "Logo et charte",
+    "De la première esquisse à la charte complète."
+   ],
+   [
+    "com",
+    "Création digitale",
+    "Menus et visuels, pour l’écran comme pour l’impression."
+   ],
+   [
+    "av",
+    "Shooting de marque",
+    "Vos locaux, votre équipe, votre ambiance."
+   ]
+  ],
+  "reseaux": [
+   [
+    "com",
+    "Community management",
+    "Calendrier éditorial, publications, rapport régulier."
+   ],
+   [
+    "av",
+    "Photo et vidéo",
+    "Des images qui donnent envie, pour vos réseaux."
+   ],
+   [
+    "mkt",
+    "Marketing stratégique",
+    "Un plan d’actions et des campagnes sponsorisées."
+   ]
+  ],
+  "boutique": [
+   [
+    "disp",
+    "Chevalets et stickers QR",
+    "Menu, avis, Wi-Fi, WhatsApp, à portée de scan."
+   ],
+   [
+    "mkt",
+    "Marketing opérationnel",
+    "Les bons supports phygitaux, choisis et mis en place."
+   ],
+   [
+    "com",
+    "Page Google Business",
+    "Plus visible auprès de ceux qui cherchent près de vous."
+   ]
+  ],
+  "lieu": [
+   [
+    "disp",
+    "Bâches et panneaux connectés",
+    "Grand format, avec un QR code vers la bonne page."
+   ],
+   [
+    "com",
+    "Visuel grand format",
+    "Bâche, panneau, kakémono, vitrine : à votre image."
+   ],
+   [
+    "av",
+    "Suivi en photo et en vidéo",
+    "L’avancement montré à vos clients."
+   ]
+  ],
+  "trafic": [
+   [
+    "dev",
+    "Référencement SEO et GEO",
+    "Votre site remonte dans Google, et les IA peuvent citer votre entreprise."
+   ],
+   [
+    "com",
+    "Page Google Business",
+    "Votre fiche Google Maps à jour, avec les avis de vos clients."
+   ],
+   [
+    "mkt",
+    "Marketing stratégique",
+    "Des campagnes sponsorisées pour des visites dès maintenant."
+   ]
+  ]
+ },
+ "sect": {
+  "resto": [
+   "disp",
+   "Stickers de table et chevalets menu",
+   "Le menu, les avis et le Wi-Fi à portée de scan."
+  ],
+  "hotel": [
+   "disp",
+   "Panneau d’accueil et services",
+   "Wi-Fi, room service, conciergerie, en français et en anglais."
+  ],
+  "tourisme": [
+   "dev",
+   "Site bilingue",
+   "Français et anglais, pour vos clients étrangers."
+  ],
+  "commerce": [
+   "av",
+   "Shooting produit",
+   "Vos produits mis en valeur, en boutique et en ligne."
+  ],
+  "promoteur": [
+   "av",
+   "Spot publicitaire / vidéo corporate",
+   "Votre programme présenté en images, dès le lancement."
+  ],
+  "agence": [
+   "disp",
+   "Panneaux « À vendre » connectés",
+   "Le passant ouvre l’annonce d’un geste."
+  ],
+  "services": [
+   "com",
+   "Textile d’équipe",
+   "Polos et t-shirts en sérigraphie ou transfert."
+  ],
+  "institution": [
+   "com",
+   "Charte complète",
+   "Une même identité sur tous vos sites."
+  ]
+ },
+ "pn": {
+  "mkt": "Marketing phygital",
+  "av": "Audiovisuel",
+  "com": "Communication et community management",
+  "disp": "Dispositifs phygitaux",
+  "dev": "Développement informatique"
+ },
+ "num": {
+  "mkt": 1,
+  "av": 2,
+  "com": 3,
+  "disp": 4,
+  "dev": 5
+ },
+ "mprio": {
+  "resto": "boutique",
+  "hotel": "trouve",
+  "commerce": "vendre",
+  "promoteur": "lieu",
+  "agence": "lieu",
+  "tourisme": "reseaux",
+  "services": "marque",
+  "institution": "marque"
+ },
+ "mname": {
+  "resto": "Restaurants et cafés",
+  "hotel": "Hôtels et résidences",
+  "commerce": "Commerces et boutiques",
+  "promoteur": "Promoteurs immobiliers",
+  "agence": "Agences immobilières",
+  "tourisme": "Tourisme et loisirs",
+  "services": "Entreprises",
+  "institution": "Institutions"
+ },
+ "svc": {
+  "marketing-strategique": "Marketing stratégique",
+  "marketing-operationnel": "Marketing opérationnel",
+  "photo-et-video": "Photo et vidéo",
+  "radio-et-television": "Radio et télévision",
+  "logo-et-charte-graphique": "Logo et charte graphique",
+  "creation-digitale": "Création digitale",
+  "community-management": "Community management",
+  "page-google-business": "Page Google Business",
+  "objets-et-textile": "Objets et textile",
+  "supports-connectes": "Supports connectés",
+  "impression-grand-format": "Impression grand format",
+  "objets-connectes": "Objets connectés",
+  "chevalets-et-stickers-qr": "Chevalets et stickers QR",
+  "supports-daccueil-et-de-service": "Supports d’accueil et de service",
+  "impression-et-encodage-a-latelier": "Impression et encodage à l’atelier",
+  "landing-page": "Landing page",
+  "site-vitrine": "Site vitrine",
+  "site-marchand": "Site marchand",
+  "application": "Application",
+  "developpement-ia-et-chatbot": "Développement IA et chatbot",
+  "referencement-seo-et-geo": "Référencement SEO et GEO"
+ },
+ "poleAll": {
+  "mkt": "1 · Marketing phygital (plusieurs services)",
+  "av": "2 · Audiovisuel (plusieurs services)",
+  "com": "3 · Communication et community management (plusieurs services)",
+  "disp": "4 · Dispositifs phygitaux (plusieurs services)",
+  "dev": "5 · Développement informatique (plusieurs services)"
+ },
+ "logcard": "https://logcard.io"
+}

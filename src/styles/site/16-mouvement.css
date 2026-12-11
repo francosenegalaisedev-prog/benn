@@ -1,0 +1,208 @@
+/* 16 · Mouvement, cibles tactiles, transitions entre pages.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* =====================================================================
+   VERSION 2 (4 déc.) : mouvement et composants, dans la charte.
+   Une seule séquence à l'ouverture (les fûts montent du sol, le titre se révèle) ; au défilement, seuls les titres
+   de section, les images et les fûts des pôles bougent. Tout le mouvement est sous « prefers-reduced-motion:
+   no-preference » : sans mouvement, la page est entière et immobile. Les effets liés au défilement sont en CSS
+   (animation-timeline) : sans prise en charge, rien ne bouge et tout reste visible.
+   ===================================================================== */
+:root {
+  --ease: cubic-bezier(.22,1,.36,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
+}
+/* titre de l'accueil : chaque mot dans son cache */
+.w { @apply inline-block overflow-clip align-top pt-[.1em] px-0 pb-[.14em] mt-[-.1em] mx-0 mb-[-.14em]; }
+.w>span { @apply inline-block; }
+/* les cinq fûts de l'ouverture, en SVG dans la page */
+.futs .f path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+/* barre de progression : les cinq couleurs des pôles, dans l'ordre des fûts */
+.prog {
+  @apply absolute left-0 right-0 -bottom-px h-[3px] hidden pointer-events-none;
+  background: linear-gradient(90deg,var(--orange) 0 20%,var(--ocre) 20% 40%,var(--terracotta) 40% 60%,var(--vert) 60% 80%,var(--indigo) 80% 100%);
+}
+/* en-tête : il se range quand on descend, revient dès qu'on remonte */
+.hd { transition: border-color .2s,transform .35s var(--ease); }
+.hd.hd-up { transform: translateY(-100%); }
+/* bandeau slogan (design system) : le slogan en capitales, séparé par un petit fût orange */
+.sband {
+  @apply overflow-clip text-(--creme-fixe) py-5 px-0;
+  background: var(--encre-fixe);
+}
+.sb-track { @apply flex items-center gap-6 w-max whitespace-nowrap; }
+.sb-track span { @apply font-medium text-[13px] leading-[18px] tracking-[.25em] uppercase; }
+.sb-track i {
+  @apply block flex-none w-[5px] h-4;
+  background: var(--orange);
+}
+/* onglets du parcours : un indicateur qui glisse d'un secteur à l'autre */
+.jtabs { @apply relative; }
+.jt-ind { @apply hidden; }
+.js .jt-ind {
+  @apply block absolute left-0 top-0 z-0 w-[var(--w,0)] h-[var(--h,40px)] rounded-full bg-encre pointer-events-none opacity-0;
+  transform: translate(var(--x,0),var(--y,2px));
+}
+.js .jt-ind.ok { @apply opacity-100; }
+.js .jtab {
+  @apply relative z-1;
+  background: transparent;
+  transition: color .25s,border-color .25s;
+}
+.js .jtab.is-on {
+  @apply text-fond border-encre;
+  background: transparent;
+}
+/* diaporama : le fût du point actif se remplit pendant que l'image reste affichée */
+.hs-dot { @apply relative; }
+.hs-dot.is-on::before {
+  @apply opacity-35;
+  background: var(--douce-s);
+}
+.hs-dot::after {
+  @apply absolute left-[calc(50%_-_3px)] bottom-0 w-1.5 h-7;
+  content: "";
+  background: var(--orange);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.hs-dot.is-on::after { transform: none; }
+/* accordéons : le plus tourne en croix */
+.faq summary::after { transition: rotate .3s var(--ease); }
+.faq details[open] summary::after {
+  content: "+";
+  rotate: 45deg;
+}
+/* boutons : un léger appui */
+.btn, .chip, .goal { transition: background-color .15s,color .15s,border-color .15s,scale .15s; }
+.btn:active, .chip:active, .goal:active { scale: .97; }
+/* UI UX Pro Max (cibles tactiles) : 44 px au moins pour tout ce qu'on touche du doigt */
+@media (pointer:coarse) {
+  .chip, .btn-s, .burger, .hs-pause, .x, .svc-ex, .opt span, .lc-mini, .goal { @apply min-h-11; }
+  .hs-dot { @apply h-11; }
+  .brand, .trust a { @apply inline-flex items-center min-h-11; }
+  .tier { @apply min-h-0; }
+}
+@media (width >= theme(--breakpoint-md)) {
+  .sband { @apply py-6.5 px-0; }
+  .sb-track { @apply gap-8; }
+  .sb-track span { @apply text-[16px] leading-[22px]; }
+  .sb-track i { @apply h-5; }
+  .hs-dot.is-on::before {
+    @apply opacity-100;
+    background: var(--filet);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* ouverture de l'accueil : une seule séquence */
+  .hero-h .w>span {
+    animation: w-up .9s var(--ease) both;
+    animation-delay: calc(var(--i)*70ms + 100ms);
+  }
+  .hero .chapeau { animation: fade-up .7s var(--ease) .5s both; }
+  .hero .hero-lead { animation: fade-up .7s var(--ease) .6s both; }
+  .hero .row { animation: fade-up .7s var(--ease) .7s both; }
+  .futs .f path {
+    animation: grow 1s var(--spring) both;
+    animation-delay: calc(var(--i)*90ms + .3s);
+  }
+  .hsl:first-child img { animation: settle 1.6s var(--ease) both; }
+  /* pages intérieures : le fût du pôle monte, le titre arrive */
+  .ph[data-p] .ph-g::before {
+    transform-origin: 50% 100%;
+    animation: grow 1.1s var(--spring) .05s both;
+  }
+  .ph-in>* { animation: fade-up .7s var(--ease) both; }
+  .ph-in>:nth-child(2) { animation-delay: .08s; }
+  .ph-in>:nth-child(3) { animation-delay: .16s; }
+  .ph-in>:nth-child(4) { animation-delay: .24s; }
+  .ph-in>:nth-child(5) { animation-delay: .32s; }
+  /* parcours : les six moments arrivent l'un après l'autre quand on change de secteur */
+  .js .jpanel:not([hidden]) .jstep {
+    animation: fade-up .5s var(--ease) both;
+    animation-delay: calc(var(--j)*55ms);
+  }
+  .js .jt-ind { transition: transform .5s var(--spring),width .5s var(--spring),height .3s var(--ease); }
+  /* menu du téléphone */
+  .mm:not([hidden]) { animation: mm-in .3s var(--ease) both; }
+  .mm:not([hidden]) .mm-p {
+    animation: fade-up .45s var(--ease) both;
+    animation-delay: calc(var(--i)*45ms + 60ms);
+  }
+  /* diaporama */
+  .run .hs-dot.is-on::after { animation: fill 5.5s linear both; }
+  /* cartes, au survol (souris) */
+  @media (hover:hover) {
+    .demo, .svc { transition: border-color .2s,translate .35s var(--ease); }
+    .demo:hover, .svc:hover {
+      @apply border-encre;
+      translate: 0 -3px;
+    }
+    .pole::before { transition: scale .45s var(--spring); }
+    .pole:hover::before, .pole:focus-visible::before { scale: 1.8 1; }
+    .poles-g .pole { transition: opacity .3s var(--ease); }
+    .poles-g:has(.pole:hover) .pole:not(:hover) { @apply opacity-45; }
+  }
+  @keyframes w-up {from{transform:translateY(112%)}}
+  @keyframes fade-up {from{opacity:0;transform:translateY(14px)}}
+  @keyframes grow {from{transform:scaleY(0)}}
+  @keyframes settle {from{scale:1.08}}
+  @keyframes mm-in {from{opacity:0;transform:translateY(-8px)}}
+  @keyframes fill {from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  /* au défilement (CSS seul) */
+  @supports (animation-timeline:view()) {
+    .sh {
+      animation: fade-up both var(--ease);
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    .poles-g .pole::before {
+      transform-origin: 0 100%;
+      animation: grow both var(--ease);
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    .frame img, .st-m img, .tile img, .rt img, .demo-i img {
+      animation: curtain both var(--ease);
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+    .sb-track {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    @keyframes curtain {from{clip-path:inset(100% 0 0 0);scale:1.12}to{clip-path:inset(0);scale:1}}
+    @keyframes drift {from{transform:translateX(0)}to{transform:translateX(-32%)}}
+  }
+  @supports (animation-timeline:scroll()) {
+    .prog {
+      @apply block;
+      animation: prog linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes prog {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  }
+  /* accordéons qui s'ouvrent en douceur */
+  @supports (interpolate-size:allow-keywords) {
+    .faq details { interpolate-size: allow-keywords; }
+    .faq details::details-content {
+      @apply h-0 overflow-clip;
+      transition: height .4s var(--ease),content-visibility .4s allow-discrete;
+    }
+    .faq details[open]::details-content { @apply h-auto; }
+  }
+}
+/* transitions entre les pages du site (navigateurs qui les prennent en charge) */
+@view-transition {navigation:auto}
+::view-transition-old(root) { animation: vt-out .18s ease-in both; }
+::view-transition-new(root) { animation: vt-in .4s var(--ease) both; }
+@keyframes vt-out {to{opacity:0}}
+@keyframes vt-in {from{opacity:0;transform:translateY(10px)}}
+.hd { view-transition-name: entete; }
+@media (prefers-reduced-motion:reduce) {
+  @view-transition {navigation:none}
+}

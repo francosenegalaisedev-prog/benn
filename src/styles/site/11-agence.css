@@ -1,0 +1,33 @@
+/* 11 · Page L'agence.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- agence ---------- */
+.story { @apply grid gap-12; }
+.st-row { @apply grid gap-6 items-center; }
+.st-t .chapeau { @apply mt-3; }
+.st-t p:not(.chapeau) { @apply mt-3 text-encre-douce; }
+.st-m img { @apply w-full aspect-[4/3] object-cover; }
+.vals { @apply grid gap-0; }
+.val { @apply py-5 px-0 border-t border-t-filet; }
+.val p { @apply mt-1.5 text-encre-douce; }
+.org { @apply grid justify-items-center; }
+.org-top { @apply inline-flex items-center min-h-12 py-1.5 px-6 rounded-full bg-encre text-fond font-medium; }
+.org-p { @apply grid gap-0 w-full; }
+.org-p a { @apply relative block pt-4 pr-0 pb-4 pl-6 border-t border-t-filet font-medium no-underline; }
+.org-p a::before {
+  @apply absolute left-0 top-0 bottom-0 w-2.5 bg-pole;
+  content: "";
+}
+.org-p small { @apply block font-normal text-[14px] leading-[22px] text-encre-douce; }
+.team { @apply grid grid-cols-[repeat(2,1fr)] gap-y-0 gap-x-6; }
+.mate { @apply py-4 px-0 border-t border-t-filet; }
+.mate-ph { @apply mb-3; }
+.mate-ph img { @apply w-full aspect-[4/5] object-cover; }
+.mate h3 { @apply font-medium text-[16px] leading-[22px]; }
+.mate p { @apply text-[14px] leading-5 text-encre-douce; }
+.stats { @apply grid gap-0; }
+.stat { @apply py-5 px-0 border-t border-t-filet; }
+.stat b { @apply block font-medium text-[44px] leading-[1.05] tracking-[-.02em]; }
+.stat span { @apply block mt-2; }
+.stat small { @apply block mt-1.5 text-[13px] leading-[18px] text-encre-douce; }
+.legal { @apply grid gap-1 mt-4 text-encre-douce; }

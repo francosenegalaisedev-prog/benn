@@ -1,0 +1,11 @@
+---
+// Message préparé par un formulaire (site.js) : envoi WhatsApp, e-mail si EMAIL est réglé, copie.
+// k : préfixe des identifiants du formulaire (d devis, g grands comptes, j candidature).
+import { EMAIL, FORM_ENDPOINT } from '../../config';
+
+interface Props {
+  k: 'd' | 'g' | 'j';
+}
+const { k } = Astro.props;
+---
+<div class="out" id={`${k}-out`} hidden><b>Votre message est prêt.</b><pre id={`${k}-msg`}></pre><div class="row"><a class="btn btn-s" id={`${k}-wa`} href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>{EMAIL && <a class="btn btn-2 btn-s" id={`${k}-email`} href="#">Envoyer par e-mail</a>}<button class="btn btn-2 btn-s" type="button" data-copy={`${k}-msg`}>Copier</button></div>{FORM_ENDPOINT && <p class="petit soft out-sent" id={`${k}-sent`} hidden></p>}</div>

@@ -1,0 +1,70 @@
+/* 12 · Formulaires.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- formulaires ---------- */
+.ct {
+  @apply grid gap-6;
+  align-items: start;
+}
+.card { @apply p-6 rounded-2xl bg-surface border border-filet; }
+.side { @apply grid gap-6; }
+.fld { @apply grid gap-1.5 mb-4; }
+.fld label, .fset legend { @apply font-medium text-[14px] leading-5; }
+.fld label small { @apply font-normal text-encre-douce; }
+input[type=text], input[type=tel], input[type=email], input[type=url], select, textarea {
+  @apply w-full min-h-12 py-2.5 px-4 rounded-2xl border border-filet bg-fond font-normal text-[16px] leading-6 font-sans;
+}
+textarea { @apply min-h-[120px] resize-y; }
+input:focus, select:focus, textarea:focus {
+  @apply outline-offset-1 border-encre;
+  outline: 2px solid var(--encre);
+}
+::placeholder { @apply text-encre-douce opacity-80; }
+.fset {
+  @apply mt-0 mx-0 mb-4.5 p-0;
+  border: 0;
+}
+.fset legend { @apply mb-2 p-0; }
+.opts { @apply flex flex-wrap gap-2; }
+.opt { @apply relative inline-flex; }
+.opt input { @apply absolute opacity-0 inset-0 m-0; }
+.opt span {
+  @apply inline-flex items-center gap-2 min-h-10 py-1.5 px-4 rounded-full border border-filet bg-fond text-[14px] leading-5 cursor-pointer;
+}
+.opt[data-p] span::before {
+  @apply w-[5px] h-4 bg-pole;
+  content: "";
+}
+.opt input:checked+span {
+  @apply border-encre text-fond;
+  background: var(--encre);
+}
+.opt input:focus-visible+span {
+  @apply outline-offset-2;
+  outline: 2px solid var(--encre);
+}
+.ck { @apply flex gap-2.5 items-start mt-1 mx-0 mb-4.5 text-[14px] leading-[22px]; }
+.ck input { @apply flex-none w-5 h-5 mt-px mx-0 mb-0 accent-encre; }
+.out { @apply mt-4.5 p-4.5 rounded-2xl border border-encre bg-fond; }
+.out pre {
+  @apply mt-2.5 mx-0 mb-0 whitespace-pre-wrap font-normal text-[14px] leading-[22px] font-sans text-encre-douce;
+  word-break: break-word;
+}
+.steps {
+  @apply mt-3.5;
+  counter-reset: s;
+}
+.steps li {
+  @apply relative pt-3 pr-0 pb-3 pl-10 border-t border-t-filet;
+  counter-increment: s;
+}
+.steps li::before {
+  @apply absolute left-0 top-3 grid place-items-center w-7 h-7 rounded-full border border-encre font-medium text-[13px];
+  content: counter(s);
+}
+.steps b { @apply block; }
+.steps span { @apply block text-[15px] leading-6 text-encre-douce; }
+.info { @apply mt-3.5 mx-0 mb-4.5; }
+.info li { @apply py-3 px-0 border-t border-t-filet; }
+.info b { @apply block text-[14px] leading-5; }
+.side .btn+.btn { @apply mt-2.5; }

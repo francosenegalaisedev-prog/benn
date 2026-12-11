@@ -1,0 +1,13 @@
+---
+// Carrousel des réalisations de l'équipe (sélection ACCUEIL de src/data/realisations.ts).
+import SectionHead from '../ui/SectionHead.astro';
+import Icon from '../ui/Icon.astro';
+import MediaTile from '../media/MediaTile.astro';
+import { ACCUEIL, realisation } from '../../data/realisations';
+---
+<section class="band v3b v3-real" id="preuves"><div class="wrap">
+ <SectionHead kicker="Nos réalisations" title="Pôle audiovisuel" lead="Du tournage aux prises de vue, jusqu’à la promotion de votre marque. Faites appel à benn." />
+ <div class="car-nav justify-end -mt-1.5 mb-3.5" data-car-for="proof-t"><button class="car-b" type="button" data-car="-1" aria-label="Réalisation précédente"><Icon name="arrow" /></button><button class="car-b" type="button" data-car="1" aria-label="Réalisation suivante"><Icon name="arrow" /></button></div></div>
+ <div class="strip car" id="proof-t" tabindex="0" role="region" aria-label="Nos réalisations : faites glisser ou utilisez les flèches"><div class="proof" data-media-liste="accueil" data-media-tuile="tile">{ACCUEIL.map((id) => <MediaTile r={realisation(id)} variant="tile" />)}</div></div>
+ <div class="wrap"><p class="row"><a class="lien" href="realisations.html">Toutes les réalisations et démonstrations</a></p></div>
+</section>

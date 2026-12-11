@@ -1,0 +1,26 @@
+---
+// Programme grands comptes.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GcHero from '../components/grands-comptes/GcHero.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import ValueList from '../components/ui/ValueList.astro';
+import GcForm from '../components/forms/GcForm.astro';
+import Steps from '../components/ui/Steps.astro';
+import ContactDirect from '../components/grands-comptes/ContactDirect.astro';
+import { GC_ATOUTS } from '../data/home';
+import { ETAPES_GC } from '../data/contact';
+---
+<BaseLayout page="gc" file="grands-comptes.html" seo="grands-comptes">
+<GcHero />
+<section class="band band-doux"><div class="wrap">
+ <SectionHead kicker="Le programme" title="Un interlocuteur, une seule équipe" />
+ <ValueList items={GC_ATOUTS} />
+</div></section>
+<section class="band" id="demande"><div class="wrap ct">
+ <GcForm />
+ <div class="side">
+  <div class="card"><h2 class="h3">Comment ça se passe</h2><Steps items={ETAPES_GC} /></div>
+  <ContactDirect />
+ </div>
+</div></section>
+</BaseLayout>

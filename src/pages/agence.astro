@@ -1,0 +1,39 @@
+---
+// L'agence : vision et mission, valeurs, organisation, équipe, chiffres, société et candidatures.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Histoire from '../components/agence/Histoire.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import ValueList from '../components/ui/ValueList.astro';
+import JoinForm from '../components/forms/JoinForm.astro';
+import { CHIFFRES, EQUIPE, VALEURS } from '../data/agence';
+import { POLES } from '../data/poles';
+import { LOGCARD_URL, SOCIETE } from '../config';
+---
+<BaseLayout page="agence" file="agence.html" seo="agence">
+<PageHero kicker="L’agence" title="Une seule équipe, de la stratégie à la pose" lead="benn est une agence de communication phygitale installée à Saly Niakh Niakhal : stratégie, identité, outils numériques, supports et contenus, réunis sous un même toit." />
+<Histoire />
+<section class="band"><div class="wrap">
+ <SectionHead kicker="Nos valeurs, en actes" title="L’ADN de benn et de La Franco Sénégalaise" lead="Ce qui guide nos décisions, et que vous pouvez vérifier." />
+ <ValueList items={VALEURS} />
+</div></section>
+<section class="band band-doux"><div class="wrap">
+ <SectionHead center kicker="Notre organisation" title="Une direction, cinq pôles" lead="Les pôles sont complémentaires : ils travaillent ensemble autour d’une même expérience client." />
+ <div class="org"><span class="org-top">Direction générale</span><span class="w-px h-7 bg-encre"></span><div class="org-p">{POLES.map((p) => <a href={`${p.slug}.html`} data-p={p.n}>{p.name}<small>{p.mission}</small></a>)}</div></div>
+</div></section>
+<section class="band"><div class="wrap">
+ <SectionHead kicker="L’équipe" title="Les visages de benn" />
+ <ul class="team">{EQUIPE.map((m) => <li class="mate"><h3>{m.name}</h3><p>{m.role}</p></li>)}</ul>
+</div></section>
+<section class="band band-doux"><div class="wrap">
+ <SectionHead kicker="Pourquoi maintenant" title="Le Sénégal est connecté : c’est le moment de connecter vos supports." />
+ <ul class="stats">{CHIFFRES.map((c) => <li class="stat"><b data-to={c.to} data-from={c.from} data-dec={c.decimals} data-suf={c.suffix}>{c.value}</b><span>{c.text}</span><small>{c.source}</small></li>)}</ul>
+</div></section>
+<section class="band"><div class="wrap two">
+ <div><p class="etq">Deux marques, une société</p><h2 class="h3 sub-h">benn pour l’agence, LogCard pour la carte de visite digitale</h2>
+  <div class="legal"><span>{SOCIETE.nom} {SOCIETE.forme}</span><span>RCCM {SOCIETE.rccm}</span><span>NINEA {SOCIETE.ninea}</span><span>{SOCIETE.siege}</span></div>
+  <p style="margin-top:16px"><a class="lien" href={LOGCARD_URL} target="_blank" rel="noopener">Découvrir LogCard</a></p></div>
+ <div id="rejoindre"><p class="etq">Rejoindre l’équipe</p><h2 class="h3 sub-h">Commerciaux, photographes, vidéastes, graphistes, développeurs, poseurs</h2>
+  <JoinForm /></div>
+</div></section>
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+// Titre de section : surtitre (facultatif), titre h2, chapeau (facultatif). « center » centre le bloc.
+interface Props {
+  kicker?: string;
+  title: string;
+  lead?: string;
+  center?: boolean;
+}
+const { kicker, title, lead, center = false } = Astro.props;
+---
+<div class={center ? 'sh center' : 'sh'}>{kicker && <p class="etq">{kicker}</p>}<h2 class="h2">{title}</h2>{lead && <p class="chapeau">{lead}</p>}</div>

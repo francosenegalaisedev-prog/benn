@@ -1,0 +1,23 @@
+---
+// En-tête d'une page de pôle : fût de couleur (transition depuis l'accueil), fil d'Ariane, logo du pôle, mission.
+import type { Pole } from '../../data/poles';
+
+interface Props {
+  p: Pole;
+}
+const { p } = Astro.props;
+const nn = String(p.n).padStart(2, '0');
+---
+<section class="vph" data-p={p.n}>
+ <div class="vph-fut" aria-hidden="true" style={`view-transition-name:fut-${p.n}`}></div>
+ <span class="vph-n" aria-hidden="true">{nn}</span>
+ <div class="wrap grid gap-4.5 max-w-[1100px]">
+  <nav class="crumb" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span>/</span><a href="index.html#poles">Nos pôles</a><span>/</span><span aria-current="page">{p.name}</span></nav>
+  <img class="ph-logo lg-l" src={`img/benn-pole-${p.n}.svg`} alt="benn" width="208" height="68" /><img class="ph-logo lg-d" src={`img/benn-pole-${p.n}-sombre.svg`} alt="benn" width="208" height="68" />
+  <p class="v3-k">Pôle {p.n}</p>
+  <h1 class="vph-h" data-split>{p.name}</h1>
+  <p class="font-medium text-[clamp(18px,1.8vw,24px)] leading-[1.4] font-sans max-w-[40ch]" data-rise>{p.mission}</p>
+  <p class="max-w-[62ch] text-encre-douce text-[17px] leading-7" data-rise>{p.line}</p>
+  <div class="vh-act" data-rise><a class="btn mag" href={`contact.html#pole-${p.key}`}>Demander un devis</a><a class="btn btn-2 mag" href="#prestations">Nos prestations</a></div>
+ </div>
+</section>

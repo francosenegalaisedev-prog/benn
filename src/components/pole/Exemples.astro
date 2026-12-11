@@ -1,0 +1,19 @@
+---
+// « Exemples » d'un pôle : réalisations de l'équipe (pôle audiovisuel) et démonstrations.
+import SectionHead from '../ui/SectionHead.astro';
+import MediaTile from '../media/MediaTile.astro';
+import DemoCard from '../media/DemoCard.astro';
+import type { Pole } from '../../data/poles';
+import { REALISATIONS } from '../../data/realisations';
+import { demo } from '../../data/demos';
+
+interface Props {
+  p: Pole;
+}
+const { p } = Astro.props;
+---
+<section class="band v3b"><div class="wrap">
+ <SectionHead title="Exemples" />
+ {p.realisations && <div class="rgrid" data-media-liste="toutes" data-media-max="6" data-media-tuile="rt" style="margin-bottom:24px">{REALISATIONS.slice(0, 6).map((r) => <MediaTile r={r} variant="rt" />)}</div>}
+ <div class="demos">{p.demos.map((id) => <DemoCard d={demo(id)} page={p.slug} />)}</div>
+</div></section>

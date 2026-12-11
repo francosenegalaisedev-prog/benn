@@ -1,0 +1,33 @@
+/* 19 · Couche v3 : jetons et réglages.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/*
+benn · site v3 : l'allure. Chargé après site.css (v2.1), dont il garde les jetons, les composants et le mode sombre.
+IDÉE   : la nuit à Saly, des fûts de lumière. Sombre par défaut (bouton pour le clair). Poppins seule, très grande en 300.
+MOUVEMENT : tout monte du sol (masques et fûts) ; une ouverture, puis des révélations au défilement ; rien sans demande
+            si le visiteur a réduit les animations.
+CONTRÔLE : en-tête flottant, recherche ⌘K, curseur et boutons aimantés à la souris, mode sombre en cercle.
+*/
+.v3 {
+  --hd: 72px;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --ease-io: cubic-bezier(.65,0,.35,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
+  --glass: color-mix(in srgb,var(--fond) 70%,transparent);
+  --line: color-mix(in srgb,var(--encre) 12%,transparent);
+}
+.v3 body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.v3 body::after {
+  @apply fixed inset-0 z-95 pointer-events-none opacity-5;
+  content: "";
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(/%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="light"].v3 body::after { @apply opacity-[.035]; }
+.v3 .wrap { @apply w-[min(1320px,100%_-_2*var(--marge))]; }
+.v3 main { @apply pt-24; }
+.v3 main[data-page="accueil"], .v3 main[data-page="poles"] { @apply pt-0; }
+.v3 .band { @apply py-[clamp(72px,9vw,132px)] px-0; }
+.v3 .band-tight { @apply py-[clamp(48px,6vw,80px)] px-0; }

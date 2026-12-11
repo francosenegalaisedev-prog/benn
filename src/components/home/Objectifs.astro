@@ -1,0 +1,11 @@
+---
+// « À chaque objectif, une solution » : objectif + métier, la réponse est composée par site.js (window.BD).
+import SectionHead from '../ui/SectionHead.astro';
+import { METIERS, OBJECTIFS } from '../../data/home';
+---
+<section class="band v3b" id="commencer"><div class="wrap">
+ <SectionHead kicker="Découvrir nos services, concrètement" title="À chaque objectif, une solution." lead="Découvrez nos solutions informatiques et technologiques." />
+ <div class="goals">{OBJECTIFS.map((g) => <button class="goal" type="button" data-goal={g.id}>{g.label}</button>)}</div>
+ <div class="jobs" role="group" aria-label="Votre métier"><span class="jobs-t">Votre métier :</span>{METIERS.map((m) => <button class="chip" type="button" data-job={m.id} data-type={m.type}>{m.label}</button>)}</div>
+ <div class="sol-out" id="sol-out" aria-live="polite" hidden></div>
+</div></section>

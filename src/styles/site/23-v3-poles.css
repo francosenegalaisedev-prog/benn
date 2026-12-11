@@ -1,0 +1,58 @@
+/* 23 · v3 : pages des pôles.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- pages des pôles ---------- */
+.vph {
+  @apply relative min-h-[94svh] grid overflow-hidden isolate pt-[132px] px-0 pb-[clamp(48px,6vw,80px)];
+  align-items: end;
+  background: radial-gradient(90% 75% at 0% 100%,color-mix(in srgb,var(--pc) 36%,transparent),transparent 62%),
+    radial-gradient(50% 50% at 100% 10%,color-mix(in srgb,var(--pc) 12%,transparent),transparent 70%),var(--fond);
+}
+.vph-fut {
+  @apply absolute left-0 bottom-0 -z-1 w-[clamp(18px,2.4vw,38px)] h-[80%] bg-pole;
+  box-shadow: 0 0 80px 10px color-mix(in srgb,var(--pc) 35%,transparent);
+}
+.vph-n {
+  @apply absolute right-[-.02em] bottom-[-.14em] -z-1 font-light text-[clamp(220px,34vw,540px)] leading-none font-sans tracking-[-.07em] text-transparent pointer-events-none;
+  -webkit-text-stroke: 1.5px color-mix(in srgb,var(--pc) 60%,transparent);
+}
+.vph .crumb { @apply mb-2; }
+.vph .ph-logo { @apply w-[176px] h-auto; }
+.vph-h {
+  @apply font-light text-[clamp(50px,8.4vw,136px)] leading-[.95] font-sans tracking-[-.05em] max-w-[14ch];
+}
+.vph-pic {
+  @apply relative mt-[clamp(24px,4vw,56px)] mx-0 mb-0 aspect-[21/9] rounded-[28px] overflow-hidden bg-(--encre-fixe);
+}
+.vph-pic img {
+  @apply w-full h-[118%] object-cover;
+  translate: 0 var(--py,-6%);
+}
+.vph-pic .badge { @apply absolute left-3.5 top-3.5; }
+.js .vph-pic {
+  clip-path: inset(18% 6% 0 6% round 28px);
+  transition: clip-path 1.3s var(--ease);
+}
+.js .vph-pic.in { clip-path: inset(0 0 0 0 round 28px); }
+@media (width < theme(--breakpoint-md)) {
+  .vph-pic { @apply aspect-[4/3]; }
+}
+.vnext {
+  @apply block relative overflow-hidden isolate no-underline border-t border-t-(--line) py-[clamp(56px,8vw,120px)] px-0;
+  color: inherit;
+}
+.vnext::before {
+  @apply absolute inset-0 -z-1 bg-pole;
+  content: "";
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform .75s var(--ease);
+}
+.vnext:hover::before, .vnext:focus-visible::before { transform: scaleY(1); }
+.vnext:hover, .vnext:focus-visible { @apply text-(--sur-pc); }
+.vnext:hover .v3-k, .vnext:focus-visible .v3-k { color: inherit; }
+.vnext-t .i {
+  @apply w-[.62em] h-[.62em] stroke-[1.1];
+  transition: translate .5s var(--ease);
+}
+.vnext:hover .vnext-t .i { translate: .16em 0; }

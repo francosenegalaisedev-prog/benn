@@ -1,0 +1,11 @@
+---
+// Dernier écran de l'accueil : une question par pôle, puis devis, WhatsApp et liste de prestations.
+import { POLES } from '../../data/poles';
+import { WA_TARIFS, wa } from '../../config';
+---
+<section class="v3-final motif"><div class="wrap">
+ <h2 class="font-light text-[clamp(46px,8.4vw,136px)] leading-[.96] font-sans tracking-[-.05em] max-w-[13ch] mb-7" data-split>Que peut faire benn pour vous ?</h2>
+ <p class="chapeau">Dites-nous par où commencer :</p>
+ <div class="needs">{POLES.map((p) => <a class="chip" href={`contact.html#pole-${p.key}`} data-p={p.n}><i class="fut"></i>{p.need}</a>)}</div>
+ <div class="row"><a class="btn mag" href="contact.html#devis">Demander un devis</a><a class="btn btn-2 mag" href={wa()} data-wa target="_blank" rel="noopener">Écrire sur WhatsApp</a><a class="btn btn-2 mag" href={wa(WA_TARIFS)} data-tarifs target="_blank" rel="noopener">Recevoir notre liste de prestations</a></div>
+</div></section>

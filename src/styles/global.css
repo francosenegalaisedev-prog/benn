@@ -1,0 +1,85 @@
+/* Feuille principale du site, importée par src/layouts/BaseLayout.astro (Vite la compile et la minifie).
+
+   Tout le style est écrit en Tailwind 4 :
+   - les jetons benn (couleurs, police, points de rupture) sont dans @theme, plus bas ;
+   - les sections propres à une page portent leurs utilitaires dans leur composant (src/components/…) ;
+   - les composants partagés (boutons, bandes, en-tête, cartes…) et les états animés par le JavaScript sont des classes
+     écrites en utilitaires (@apply) dans src/styles/site/, numérotées dans l'ordre de la v5 : à spécificité égale, une
+     règle plus bas l'emporte, l'ordre des fichiers compte donc ;
+   - les utilitaires passent devant ces classes (couche utilities après components).
+   Pas de « preflight » Tailwind : src/styles/site/01-fondations.css contient la remise à zéro de la v5. */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./site/01-fondations.css" layer(components);
+@import "./site/02-typographie.css" layer(components);
+@import "./site/03-boutons.css" layer(components);
+@import "./site/04-en-tete.css" layer(components);
+@import "./site/05-accueil-ouverture.css" layer(components);
+@import "./site/06-bandes-poles.css" layer(components);
+@import "./site/07-qr-code.css" layer(components);
+@import "./site/08-parcours-objectifs.css" layer(components);
+@import "./site/09-realisations-grands-comptes.css" layer(components);
+@import "./site/10-pages-interieures.css" layer(components);
+@import "./site/11-agence.css" layer(components);
+@import "./site/12-formulaires.css" layer(components);
+@import "./site/13-fenetres.css" layer(components);
+@import "./site/14-pied-de-page.css" layer(components);
+@import "./site/15-largeurs.css" layer(components);
+@import "./site/16-mouvement.css" layer(components);
+@import "./site/17-theme-sombre.css" layer(components);
+@import "./site/18-ouverture-enseigne.css" layer(components);
+@import "./site/19-v3-base.css" layer(components);
+@import "./site/20-v3-en-tete.css" layer(components);
+@import "./site/21-v3-ouverture.css" layer(components);
+@import "./site/22-v3-accueil.css" layer(components);
+@import "./site/23-v3-poles.css" layer(components);
+@import "./site/24-v3-pied-recherche.css" layer(components);
+@import "./site/25-v3-defilement.css" layer(components);
+@import "./site/26-v3-carrousels.css" layer(components);
+@import "./site/27-retouches-v3.css" layer(components);
+@import "./site/28-finitions-v4.css" layer(components);
+@import "./site/29-v5.css" layer(components);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* « dark: » et « light: » suivent le thème choisi sur le site (bouton de l'en-tête, attribut data-theme). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Jetons benn. Ils renvoient aux variables de 01-fondations.css et 17-theme-sombre.css, qui changent avec le thème :
+   bg-fond, text-encre, border-filet… suivent donc le thème clair ou sombre sans « dark: ». */
+@theme inline {
+  --font-sans: var(--f);                       /* Poppins benn */
+
+  --color-fond: var(--fond);
+  --color-fond-doux: var(--fond-doux);
+  --color-surface: var(--surface);
+  --color-encre: var(--encre);
+  --color-encre-douce: var(--encre-douce);
+  --color-filet: var(--filet);
+
+  /* Couleurs de la marque */
+  --color-benn-orange: var(--orange);
+  --color-benn-ocre: var(--ocre);
+  --color-benn-terracotta: var(--terracotta);
+  --color-benn-vert: var(--vert);
+  --color-benn-indigo: var(--indigo);
+
+  /* Pôles : p1 à p5, et « pole » = couleur du pôle de l'élément parent porteur de data-p="1…5" */
+  --color-p1: var(--p1);
+  --color-p2: var(--p2);
+  --color-p3: var(--p3);
+  --color-p4: var(--p4);
+  --color-p5: var(--p5);
+  --color-pole: var(--pc);
+
+  /* Points de rupture de la v5 */
+  --breakpoint-sm: 35rem;                      /* 560px */
+  --breakpoint-md: 47.5rem;                    /* 760px */
+  --breakpoint-lg: 65rem;                      /* 1040px */
+}
+
+/* Transitions entre les pages (navigation entre documents), hors couches : règles de premier niveau. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

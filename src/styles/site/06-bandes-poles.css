@@ -1,0 +1,23 @@
+/* 06 · Bandes et index des pôles.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- bandes ---------- */
+.band { @apply py-16 px-0; }
+.band-doux { @apply bg-fond-doux; }
+.band-ink { @apply bg-(--encre-fixe) text-(--creme-fixe); }
+.band-tight { @apply py-12 px-0; }
+.two { @apply grid gap-10; }
+/* ---------- index des pôles : cinq fûts qui touchent le sol ---------- */
+.poles { @apply pb-0; }
+.poles-g { @apply grid; }
+.pole { @apply relative block pt-5 pr-0 pb-7 pl-6.5 no-underline; }
+.pole::before {
+  @apply absolute left-0 top-0 bottom-0 w-2.5;
+  content: "";
+  background: var(--pc);
+}
+.pole .etq { @apply block mb-2; }
+.pole-m { @apply mt-2; }
+.pole .petit { @apply mt-2 text-encre-douce; }
+.pole .lien { @apply inline-block mt-3 text-[14px]; }
+.pole:hover .lien { @apply decoration-2; }

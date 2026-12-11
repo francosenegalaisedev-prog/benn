@@ -1,0 +1,203 @@
+/* 22 · v3 : sections de l'accueil.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- accueil : l'ouverture ---------- */
+.vh {
+  @apply relative h-svh min-h-[600px] grid overflow-hidden isolate pt-[clamp(104px,15svh,150px)] px-0 pb-0;
+  align-items: start;
+}
+.vh-art {
+  @apply absolute left-0 right-0 bottom-0 -z-1 grid justify-items-center pointer-events-none;
+  translate: 0 var(--sy,0px);
+}
+.vh-logo, .vh-glow { @apply [grid-area:1/1] w-[min(1520px,112vw,128svh)] h-auto overflow-visible; }
+.vh-logo .vl {
+  @apply fill-encre stroke-encre stroke-3;
+  fill-opacity: .025;
+  stroke-opacity: .22;
+}
+.vh-logo .vf, .vh-glow .gf {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.vh-logo .vf {
+  @apply stroke-(--c) stroke-3;
+  stroke-opacity: .8;
+}
+.vh-glow {
+  @apply opacity-60;
+  filter: blur(42px);
+}
+.vh-glow .gl { fill: none; }
+.vh-glow .gf { @apply fill-(--c); }
+[data-theme="light"] .vh-glow { @apply opacity-35; }
+.vh-in { @apply relative; }
+.vh-h {
+  @apply mt-4.5 font-light text-[clamp(44px,min(7.6vw,10.6svh),136px)] leading-[.95] font-sans tracking-[-.05em] max-w-[15ch];
+}
+.vh-c {
+  @apply mt-[clamp(18px,3svh,30px)] max-w-[30ch] font-light text-[clamp(18px,1.8vw,25px)] leading-[1.42] font-sans text-encre-douce;
+}
+.vh-act { @apply mt-[clamp(22px,3.6svh,36px)] flex flex-wrap gap-3; }
+@media (width < theme(--breakpoint-md)) {
+  .vh .vh-down { @apply hidden; }
+}
+.vh-down {
+  @apply absolute left-[50%] bottom-5 grid justify-items-center gap-2.5 text-encre-douce font-medium text-[12px] leading-none font-sans tracking-[.1em] no-underline z-1;
+  translate: -50% 0;
+}
+.vh-down i {
+  @apply block w-0.5 h-11.5;
+  background: linear-gradient(var(--orange),transparent);
+  transform-origin: 50% 0;
+}
+.js .vh-art {
+  @apply opacity-0;
+  transition: opacity 1.6s var(--ease) .1s;
+}
+.js .vh-art.in { @apply opacity-100; }
+/* bandeau des pôles, qui accélère avec le défilement */
+.mq {
+  @apply overflow-hidden py-6 px-0 bg-fond;
+  border-block: 1px solid var(--line);
+}
+.mq-i {
+  @apply inline-flex items-center gap-6 pr-12 font-light text-[clamp(28px,4.4vw,62px)] leading-[1.1] font-sans tracking-[-.03em] whitespace-nowrap;
+}
+.mq-i .fut {
+  @apply w-2.5 h-[.9em];
+  background: var(--pc);
+}
+.mq-i:nth-child(even) {
+  @apply text-transparent;
+  -webkit-text-stroke: 1px var(--encre);
+}
+.v3 .trust { @apply py-5.5 px-0; }
+/* le manifeste : les mots s'allument au défilement */
+.v3-man { @apply py-[clamp(110px,15vw,220px)] px-0; }
+.man {
+  @apply mt-7.5 font-light text-[clamp(30px,4.6vw,68px)] leading-[1.14] font-sans tracking-[-.035em] max-w-[21ch];
+}
+.js .man .mw {
+  @apply opacity-14;
+  transition: opacity .3s linear;
+}
+.js .man .mw.on { @apply opacity-100; }
+/* les cinq pôles : défilement horizontal épinglé (ordinateur), cartes empilées (téléphone) */
+.vps { @apply relative; }
+.vps-track { @apply flex gap-[2.2vw] py-0 px-[4vw]; }
+.vp {
+  @apply relative flex-none overflow-hidden isolate rounded-[30px] border border-(--line) grid grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] p-[clamp(26px,4vw,60px)];
+  align-items: end;
+  background: radial-gradient(110% 90% at 0% 100%,color-mix(in srgb,var(--pc) 42%,transparent),transparent 62%),
+    radial-gradient(60% 60% at 100% 0%,color-mix(in srgb,var(--pc) 14%,transparent),transparent 70%),var(--surface);
+}
+.vp-fut {
+  @apply absolute left-[clamp(26px,4vw,60px)] bottom-0 w-[clamp(24px,3vw,46px)] h-[74%] bg-pole;
+  transform-origin: 50% 100%;
+  box-shadow: 0 0 60px 6px color-mix(in srgb,var(--pc) 40%,transparent);
+}
+.vp-n {
+  @apply absolute right-[clamp(16px,3vw,44px)] top-0 font-light text-[clamp(130px,20vw,320px)] leading-[.9] font-sans tracking-[-.07em] text-transparent pointer-events-none;
+  -webkit-text-stroke: 1.5px color-mix(in srgb,var(--pc) 75%,transparent);
+}
+.vp-b {
+  @apply col-[2] grid gap-3.5 max-w-[600px] relative;
+  align-content: end;
+}
+.vp-t {
+  @apply font-normal text-[clamp(30px,3.6vw,54px)] leading-[1.02] font-sans tracking-[-.035em] text-balance;
+}
+.vp-m { @apply font-medium text-[clamp(16px,1.4vw,19px)] leading-[1.45] font-sans; }
+.vp-l { @apply text-encre-douce; }
+.vp-s li {
+  @apply py-[5px] px-3.5 rounded-full border border-(--line) bg-[color-mix(in_srgb,var(--fond)_55%,transparent)] text-[13px] leading-5;
+}
+.vp .btn {
+  @apply mt-1.5;
+  justify-self: start;
+}
+.vps-rail { @apply hidden; }
+@media (width >= theme(--breakpoint-md)) and (prefers-reduced-motion:no-preference) {
+  .js .vps { @apply h-[var(--vpsH,520vh)]; }
+  .js .vps-pin {
+    @apply sticky top-0 h-svh grid grid-rows-[auto_minmax(0,1fr)_auto] pt-[98px];
+    overflow: hidden;
+    overflow: clip;
+  }
+  .js .vps-track { @apply h-full will-change-transform; }
+  .js .vp { @apply w-[min(84vw,1120px)] h-full max-h-[640px] self-center; }
+  .js .vps-rail { @apply flex justify-center items-end gap-3 h-16 pb-4.5; }
+  .vps-rail i { @apply relative block w-[7px] h-8.5 bg-(--line); }
+  .vps-rail b {
+    @apply absolute inset-0 bg-pole;
+    transform: scaleY(var(--f,0));
+    transform-origin: 50% 100%;
+  }
+}
+@media (width < theme(--breakpoint-md)), (prefers-reduced-motion:reduce) {
+  .vps { @apply pt-18 px-0 pb-6; }
+  .vps-track { @apply flex-col py-0 px-[var(--marge)] gap-3.5; }
+  .vp {
+    @apply sticky grid-cols-[1fr] min-h-0 pt-7.5 pr-5.5 pb-6.5 pl-14.5;
+    top: calc(84px + var(--n)*12px);
+  }
+  .vp-b { @apply col-[1]; }
+  .vp-fut { @apply left-5 w-3.5 h-full; }
+  .vp-n { @apply text-[110px] top-1.5; }
+}
+/* sections de l'accueil */
+.v3 .jtabs { @apply gap-2.5; }
+.v3 .jtab { @apply min-h-11.5 py-1.5 px-5 text-[15px]; }
+.v3 .jrn { @apply gap-3.5; }
+.v3 .jstep { @apply rounded-[22px]; }
+.strip {
+  @apply overflow-x-auto overscroll-x-contain pt-1.5 px-[max(var(--marge),calc((100%_-_1320px)/2))] pb-4.5 cursor-grab;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.strip::-webkit-scrollbar { @apply hidden; }
+.strip.drag { @apply cursor-grabbing select-none; }
+.strip .proof { @apply flex gap-4 w-max; }
+.strip .tile { @apply w-[clamp(240px,30vw,420px)] aspect-[4/5] rounded-3xl; }
+.strip .proof .tile:first-child { @apply col-[auto] aspect-[4/5] w-[clamp(300px,42vw,620px)]; }
+.strip .tile figcaption { @apply rounded-[0_14px_0_0]; }
+.v3 .why.bento { @apply grid gap-3.5; }
+.spot { @apply relative overflow-hidden isolate; }
+.spot::before, .v3 .svc::before, .v3 .val::before, .v3 .demo::before {
+  @apply absolute inset-0 -z-1 pointer-events-none opacity-0;
+  content: "";
+  transition: opacity .35s;
+  background: radial-gradient(420px circle at var(--x,-200px) var(--y,-200px),color-mix(in srgb,var(--pc,var(--orange)) 18%,transparent),transparent 45%);
+}
+.spot:hover::before, .v3 .svc:hover::before, .v3 .val:hover::before, .v3 .demo:hover::before {
+  @apply opacity-100;
+}
+.v3 .why.bento li {
+  @apply p-[clamp(24px,3vw,40px)] border border-(--line) rounded-[26px] bg-surface min-h-[200px] grid gap-2.5;
+  align-content: end;
+}
+.v3 .why.bento li::after {
+  @apply absolute left-[clamp(24px,3vw,40px)] top-0 w-1.5 h-11.5 bg-benn-orange;
+  content: "";
+}
+.v3 .why.bento h3 { @apply font-normal text-[clamp(22px,2.2vw,30px)] leading-[1.15] font-sans tracking-[-.02em]; }
+@media (width >= theme(--breakpoint-md)) {
+  .v3 .why.bento { @apply grid-cols-[repeat(3,1fr)]; }
+  .v3 .why.bento li:nth-child(1), .v3 .why.bento li:nth-child(4) { @apply col-span-2; }
+}
+.v3 .svc, .v3 .val, .v3 .demo { @apply relative isolate overflow-hidden rounded-3xl; }
+.v3 .lc { @apply rounded-[28px] p-[clamp(22px,3vw,40px)]; }
+.v3-gc .h2 { @apply font-light text-[clamp(36px,5vw,72px)] leading-none font-sans tracking-[-.04em]; }
+.v3-final { @apply py-[clamp(110px,15vw,230px)] px-0 relative overflow-hidden; }
+.v3 .needs .chip { @apply min-h-11.5; }
+/* l'enseigne connectée, de nuit */
+.v3 .cfg-scene {
+  @apply rounded-[26px];
+  background: radial-gradient(70% 55% at 50% 0%,color-mix(in srgb,#F4EEE4 12%,transparent),transparent 70%),
+  linear-gradient(to top,color-mix(in srgb,var(--encre-fixe) 70%,var(--fond)) 0 15%,transparent 15%),
+  repeating-linear-gradient(0deg,transparent 0 41px,color-mix(in srgb,var(--encre) 6%,transparent) 41px 42px),var(--surface);
+}
+.v3 .cfg-sign {
+  box-shadow: 0 30px 70px -20px color-mix(in srgb,var(--bg) 70%,#000),0 0 90px -10px color-mix(in srgb,var(--bg) 45%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--fg) 12%,transparent);
+}

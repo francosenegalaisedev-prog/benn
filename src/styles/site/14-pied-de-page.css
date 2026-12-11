@@ -1,0 +1,24 @@
+/* 14 · Pied de page.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- pied de page ---------- */
+.ft { @apply bg-(--encre-fixe) text-(--creme-fixe) pt-14; }
+.ft-g { @apply grid gap-8; }
+.ft-logo { @apply w-[168px] h-auto; }
+.ft h2 { @apply mb-2.5 font-medium text-[12px] leading-4 tracking-[.25em] uppercase text-(--douce-s); }
+.ft-g a, .ft-g .t { @apply flex items-center gap-2.5 py-[5px] px-0 text-[15px] leading-[22px] no-underline; }
+.ft-g a:hover { @apply underline underline-offset-3; }
+.ft-g a[data-p]::before {
+  @apply flex-none w-[5px] h-4 bg-(--pcs);
+  content: "";
+}
+.ft-b { @apply grid gap-1.5 mt-10 pt-5 border-t border-t-(--filet-s) text-[13px] leading-5 text-(--douce-s); }
+.ft-futs { @apply block w-[min(100%,300px)] h-auto mt-10; }
+.fab {
+  @apply fixed right-4 bottom-4 z-40 inline-flex items-center min-h-11 py-1 px-4.5 rounded-full text-fond border-[1.5px] border-fond font-medium text-[14px] leading-5 font-sans no-underline;
+  background: var(--encre);
+}
+.fab:hover {
+  @apply text-(--sur-orange) border-benn-orange;
+  background: var(--orange);
+}

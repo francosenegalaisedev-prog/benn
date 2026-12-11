@@ -1,0 +1,12 @@
+---
+// Recherche du site (Ctrl K ou ⌘K) : index dans window.BX (src/data/bx.json), résultats affichés par site.js.
+import Icon from '../ui/Icon.astro';
+---
+<div class="cmdk" id="cmdk" hidden>
+ <div class="cmdk-bg" data-cmdk-close></div>
+ <div class="cmdk-in" role="dialog" aria-modal="true" aria-label="Rechercher sur le site">
+  <div class="cmdk-f"><Icon name="search" /><input id="cmdk-q" name="q" type="text" aria-label="Rechercher sur le site" enterkeyhint="search" role="combobox" aria-expanded="true" aria-controls="cmdk-l" aria-autocomplete="list" placeholder="Un pôle, un service, une page…" autocomplete="off" spellcheck="false" /><button class="min-h-8 py-1 px-2.5 rounded-lg border border-filet bg-transparent font-medium text-[12px] leading-none font-sans text-encre-douce" type="button" data-cmdk-close>Échap</button></div>
+  <ul class="overflow-auto overscroll-contain p-2" id="cmdk-l" role="listbox" aria-label="Résultats"></ul>
+  <p class="flex gap-4.5 py-2.5 px-5 border-t border-t-(--line) text-[12px] leading-4 text-encre-douce"><span>Flèches pour choisir</span><span>Entrée pour ouvrir</span></p>
+ </div>
+</div>

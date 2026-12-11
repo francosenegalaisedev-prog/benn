@@ -1,0 +1,99 @@
+/* 10 · Pages intérieures et pages des pôles.
+   Écrit en Tailwind : utilitaires (@apply) et jetons du thème ; transformations, transitions, animations et
+   dégradés restent en CSS. Fichiers chargés dans l'ordre de leur numéro (src/styles/global.css) : l'ordre compte. */
+/* ---------- pages intérieures : ouverture ---------- */
+.crumb { @apply flex flex-wrap gap-2 pt-4 px-0 pb-0 text-[13px] leading-5 text-encre-douce; }
+.crumb a {
+  @apply underline-offset-3;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.ph { @apply pt-8 px-0 pb-0; }
+.ph .etq { @apply mb-3; }
+.ph .chapeau { @apply mt-4 max-w-[60ch]; }
+.ph-in { @apply pb-12; }
+.ph[data-p] .ph-g { @apply relative pl-7.5; }
+.ph[data-p] .ph-g::before {
+  @apply absolute left-0 top-0 bottom-0 w-3.5;
+  content: "";
+  background: var(--pc);
+}
+.ph-g { @apply grid gap-7; }
+.ph-logo { @apply w-[176px] h-auto mb-7; }
+.mission { @apply mt-3.5 font-medium text-[18px] leading-[26px]; }
+.ph-txt { @apply mt-2.5 max-w-[60ch] text-encre-douce; }
+.frame {
+  @apply relative bg-fond-doux;
+  align-self: end;
+}
+.frame img { @apply w-full aspect-[4/3] object-cover; }
+.frame-scene {
+  align-self: end;
+  background: var(--surface);
+  border: 1px solid var(--filet);
+  border-bottom: 0;
+}
+/* ---------- pages pôles ---------- */
+.tiers-c { @apply flex flex-wrap gap-y-2 gap-x-4.5 mb-5 text-[14px] leading-[22px] text-encre-douce; }
+.tiers-c .lab { @apply font-medium text-encre; }
+.tiers-c>span { @apply inline-flex items-center gap-2; }
+.tier {
+  @apply inline-flex items-center min-h-5.5 py-px px-2.5 rounded-full border border-encre font-medium text-[11px] leading-4 font-sans tracking-[.04em] text-encre whitespace-nowrap;
+}
+.tier.tX { @apply bg-encre text-fond; }
+.tier.tP { @apply bg-fond-doux; }
+.pole-intro { @apply flex gap-3.5 mb-5 py-4 px-5 rounded-2xl bg-surface border border-filet; }
+.pole-intro::before {
+  @apply flex-none w-2 bg-pole;
+  content: "";
+}
+.svcs { @apply grid gap-4; }
+.svc { @apply p-6 rounded-2xl bg-surface border border-filet; }
+.svc-h { @apply flex items-stretch gap-3; }
+.svc-h::before {
+  @apply flex-none w-2 bg-pole;
+  content: "";
+}
+.svc>p { @apply mt-2 text-encre-douce; }
+.svc ul { @apply mt-3.5; }
+.svc li { @apply py-3 px-0 border-t border-t-filet; }
+.svc .nm { @apply flex flex-wrap items-center gap-y-1.5 gap-x-2.5; }
+.svc li small { @apply block mt-0.5 text-[14px] leading-[22px] text-encre-douce; }
+.svc-ex { @apply mt-2 min-h-8 py-0.5 px-3.5 rounded-full border border-encre bg-transparent text-[13px]; }
+.svc-ex:hover {
+  @apply text-fond;
+  background: var(--encre);
+}
+.svc-note, .pole-note { @apply mt-3 text-[14px] leading-[22px] text-encre-douce; }
+.soon { @apply mt-5 py-4 px-5 rounded-2xl border border-dashed border-encre-douce; }
+.forwho li, .meas li { @apply relative pt-3.5 pr-0 pb-3.5 pl-5.5 border-t border-t-filet; }
+.forwho li::before, .meas li::before {
+  @apply absolute left-0 top-3.5 bottom-3.5 w-2 bg-pole;
+  content: "";
+}
+.forwho b { @apply block; }
+.forwho span:not(.you) { @apply block text-[15px] leading-6 text-encre-douce; }
+.you {
+  @apply inline-flex ml-2.5 py-px px-2.5 rounded-full text-fond font-medium text-[11px] leading-4;
+  background: var(--encre);
+  vertical-align: 2px;
+}
+.sub-h { @apply mt-2 mx-0 mb-4; }
+.inmeth b { @apply text-encre; }
+.others { @apply flex flex-wrap gap-2 mt-2.5; }
+.faq details { @apply border-t border-t-filet; }
+.faq summary {
+  @apply flex justify-between gap-4 py-4.5 px-0 font-medium text-[17px] leading-[26px] cursor-pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { @apply hidden; }
+.faq summary::after {
+  @apply flex-none font-light text-[26px] leading-[26px];
+  content: "+";
+}
+.faq details[open] summary::after { content: "–"; }
+.faq details p { @apply pt-0 px-0 pb-5 max-w-[68ch] text-encre-douce; }
+.cta-band { @apply grid gap-6 items-center; }
+.cta-band .chapeau { @apply mt-2.5; }
+.cta-btns { @apply flex flex-wrap gap-3; }
+.cta-btns .btn { @apply flex-[1_1_200px]; }

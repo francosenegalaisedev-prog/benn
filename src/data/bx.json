@@ -1,0 +1,672 @@
+[
+ {
+  "t": "Accueil",
+  "u": "index.html",
+  "g": "Pages"
+ },
+ {
+  "t": "Réalisations",
+  "u": "realisations.html",
+  "g": "Pages"
+ },
+ {
+  "t": "L’agence et l’équipe",
+  "u": "agence.html",
+  "g": "Pages"
+ },
+ {
+  "t": "Programme grands comptes",
+  "u": "grands-comptes.html",
+  "g": "Pages"
+ },
+ {
+  "t": "Contact et devis",
+  "u": "contact.html",
+  "g": "Pages"
+ },
+ {
+  "t": "Rejoindre l’équipe",
+  "u": "agence.html#rejoindre",
+  "g": "Pages"
+ },
+ {
+  "t": "La fiche by LogCard",
+  "u": "index.html#logcard",
+  "g": "Pages"
+ },
+ {
+  "t": "Marketing phygital",
+  "u": "marketing-phygital.html",
+  "g": "Pôles",
+  "p": 1,
+  "d": "Attirer, convertir et fidéliser, sur tous les canaux."
+ },
+ {
+  "t": "Audiovisuel",
+  "u": "audiovisuel.html",
+  "g": "Pôles",
+  "p": 2,
+  "d": "Faire connaître, valoriser et diffuser vos messages."
+ },
+ {
+  "t": "Communication et community management",
+  "u": "communication.html",
+  "g": "Pôles",
+  "p": 3,
+  "d": "Créer une marque cohérente et reconnaissable."
+ },
+ {
+  "t": "Dispositifs phygitaux",
+  "u": "dispositifs-phygitaux.html",
+  "g": "Pôles",
+  "p": 4,
+  "d": "Connecter vos espaces physiques à vos services digitaux."
+ },
+ {
+  "t": "Développement informatique",
+  "u": "developpement-informatique.html",
+  "g": "Pôles",
+  "p": 5,
+  "d": "Construire, intégrer et sécuriser vos outils numériques."
+ },
+ {
+  "t": "Marketing stratégique",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1
+ },
+ {
+  "t": "Marketing opérationnel",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1
+ },
+ {
+  "t": "Photo et vidéo",
+  "u": "audiovisuel.html#prestations",
+  "g": "Audiovisuel",
+  "p": 2
+ },
+ {
+  "t": "Radio et télévision",
+  "u": "audiovisuel.html#prestations",
+  "g": "Audiovisuel",
+  "p": 2
+ },
+ {
+  "t": "Logo et charte graphique",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3
+ },
+ {
+  "t": "Création digitale",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3
+ },
+ {
+  "t": "Community management",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3
+ },
+ {
+  "t": "Page Google Business",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3
+ },
+ {
+  "t": "Objets et textile",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3
+ },
+ {
+  "t": "Supports connectés",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4
+ },
+ {
+  "t": "Impression grand format",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4
+ },
+ {
+  "t": "Objets connectés",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4
+ },
+ {
+  "t": "Chevalets et stickers QR",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4
+ },
+ {
+  "t": "Supports d’accueil et de service",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4
+ },
+ {
+  "t": "Impression et encodage à l’atelier",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4
+ },
+ {
+  "t": "Landing page",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5
+ },
+ {
+  "t": "Site vitrine",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5
+ },
+ {
+  "t": "Site marchand",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5
+ },
+ {
+  "t": "Application",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5
+ },
+ {
+  "t": "Développement IA et chatbot",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5
+ },
+ {
+  "t": "Référencement SEO et GEO",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5
+ },
+ {
+  "t": "Étude du besoin",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Étude de marché",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Analyse terrain",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Business model",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Plan d’action",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Campagnes sponsorisées",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Audiovisuel",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Charte graphique et création digitale",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Réseaux sociaux",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Dispositifs phygitaux",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Développement informatique",
+  "u": "marketing-phygital.html#prestations",
+  "g": "Marketing phygital",
+  "p": 1,
+  "s": 1
+ },
+ {
+  "t": "Shooting produit / e-commerce",
+  "u": "audiovisuel.html#prestations",
+  "g": "Audiovisuel",
+  "p": 2,
+  "s": 1
+ },
+ {
+  "t": "Shooting corporate / marque",
+  "u": "audiovisuel.html#prestations",
+  "g": "Audiovisuel",
+  "p": 2,
+  "s": 1
+ },
+ {
+  "t": "Spot publicitaire / vidéo corporate",
+  "u": "audiovisuel.html#prestations",
+  "g": "Audiovisuel",
+  "p": 2,
+  "s": 1
+ },
+ {
+  "t": "Spots radio et télévisés",
+  "u": "audiovisuel.html#prestations",
+  "g": "Audiovisuel",
+  "p": 2,
+  "s": 1
+ },
+ {
+  "t": "Présentateur, présentatrice",
+  "u": "audiovisuel.html#prestations",
+  "g": "Audiovisuel",
+  "p": 2,
+  "s": 1
+ },
+ {
+  "t": "Logo Essentiel",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Identité Pro",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Charte complète",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Visuel petit format",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Visuel grand format",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "CM Contenu client",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "CM Visibilité",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "CM Grands comptes et institutions",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Création et optimisation",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Google Maps et recherche Google",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Mug personnalisé",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Mug réactif",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "T-shirt",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Polo",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Casquette",
+  "u": "communication.html#prestations",
+  "g": "Communication et community management",
+  "p": 3,
+  "s": 1
+ },
+ {
+  "t": "Avis Google",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Wifi",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Bâche connectée",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Kakémono connecté",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Enseigne connectée",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Panneau connecté",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Mug personnalisé connecté",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Mug réactif connecté",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "T-shirt connecté",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Polo connecté",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Casquette connectée",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Chevalets de table",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Stickers de table et de porte",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Vitrophanie",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Panneau Wi-Fi et services",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Room service et conciergerie",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Suivez-nous sur les réseaux",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Impression de vos supports",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Encodage NFC des supports",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Test de chaque QR code",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Pose sur place",
+  "u": "dispositifs-phygitaux.html#prestations",
+  "g": "Dispositifs phygitaux",
+  "p": 4,
+  "s": 1
+ },
+ {
+  "t": "Landing Express",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Landing Premium",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Vitrine Essentiel",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Vitrine Premium",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Boutique Express",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Boutique Sur mesure",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Application web",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Application mobile",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Chatbot",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Développement IA",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "SEO",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "GEO",
+  "u": "developpement-informatique.html#prestations",
+  "g": "Développement informatique",
+  "p": 5,
+  "s": 1
+ },
+ {
+  "t": "Écrire sur WhatsApp",
+  "u": "https://wa.me/__WA__?text=Bonjour%20benn%2C%20je%20vous%20%C3%A9cris%20depuis%20votre%20site.",
+  "g": "Actions",
+  "x": 1
+ },
+ {
+  "t": "Appeler benn · __TEL__",
+  "u": "tel:__TEL_E164__",
+  "g": "Actions"
+ },
+ {
+  "t": "Demander un devis",
+  "u": "contact.html#devis",
+  "g": "Actions"
+ },
+ {
+  "t": "Essayer l’enseigne connectée avec votre logo",
+  "u": "index.html#essayez",
+  "g": "Actions"
+ },
+ {
+  "t": "Passer en mode sombre ou clair",
+  "a": "theme",
+  "g": "Actions"
+ }
+]

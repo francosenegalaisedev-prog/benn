@@ -1,0 +1,8 @@
+---
+// Liste de valeurs ou d'atouts (titre et texte), page L'agence et page Grands comptes.
+interface Props {
+  items: { title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="vals">{items.map((v) => <li class="val"><h3 class="h4">{v.title}</h3><p>{v.text}</p></li>)}</ul>

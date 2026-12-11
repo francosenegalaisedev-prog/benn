@@ -1,0 +1,213 @@
+{
+ "lisezmoi": "Photos et vidéos du site. Mode d’emploi : LISEZMOI-MEDIAS.md (racine du site).",
+ "realisations": [
+  {
+   "type": "video",
+   "fichier": "saly-vu-du-ciel.mp4",
+   "affiche": "saly-vu-du-ciel.webp",
+   "titre": "Saly Niakh Niakhal, vu du ciel",
+   "categorie": "Drone",
+   "texte": "Vidéo par drone, 30 secondes.",
+   "accueil": 1
+  },
+  {
+   "type": "photo",
+   "fichier": "drone-littoral.webp",
+   "titre": "Le littoral vu du ciel",
+   "categorie": "Drone",
+   "texte": "Prise de vue aérienne par drone.",
+   "accueil": 3
+  },
+  {
+   "type": "photo",
+   "fichier": "tournage-camera.webp",
+   "titre": "Tournage d’une visite virtuelle",
+   "categorie": "Visite virtuelle",
+   "texte": "Caméra panoramique sur trépied, sur place.",
+   "accueil": 4
+  },
+  {
+   "type": "photo",
+   "fichier": "drone-plage.webp",
+   "titre": "La plage et l’ancienne jetée",
+   "categorie": "Drone",
+   "texte": "Prise de vue aérienne par drone.",
+   "accueil": 7
+  },
+  {
+   "type": "photo",
+   "fichier": "tournage-residence.webp",
+   "titre": "Tournage dans une résidence",
+   "categorie": "Coulisses",
+   "texte": "L’équipe benn prépare une prise de vue.",
+   "accueil": 6
+  },
+  {
+   "type": "photo",
+   "fichier": "pirogues.webp",
+   "titre": "Pirogues sur la plage",
+   "categorie": "Photo",
+   "texte": "Photo de la Petite Côte."
+  },
+  {
+   "type": "photo",
+   "fichier": "drone-piscine.webp",
+   "titre": "Piscine et jardin, vue zénithale",
+   "categorie": "Drone",
+   "texte": "Prise de vue par drone, à la verticale."
+  },
+  {
+   "type": "photo",
+   "fichier": "drone-villas.webp",
+   "titre": "Un quartier de villas, vue zénithale",
+   "categorie": "Drone",
+   "texte": "Prise de vue par drone, à la verticale.",
+   "accueil": 5
+  },
+  {
+   "type": "photo",
+   "fichier": "tournage-equipe.webp",
+   "titre": "L’équipe en tournage",
+   "categorie": "Coulisses",
+   "texte": "Caméra panoramique et trépied, sur place.",
+   "accueil": 2
+  }
+ ],
+ "emplacements": {
+  "agence/atelier-supports": {
+   "page": "agence.html",
+   "fichier": "img/atelier-supports.webp",
+   "alt": "Des supports connectés sur une table d’atelier, un téléphone les scanne"
+  },
+  "agence/tournage-residence": {
+   "page": "agence.html",
+   "fichier": "realisations/tournage-residence.webp",
+   "alt": "Un collaborateur de l’agence prépare une prise de vue dans une résidence"
+  },
+  "audiovisuel/drone-littoral": {
+   "page": "audiovisuel.html",
+   "fichier": "realisations/drone-littoral.webp",
+   "alt": "Le littoral vu du ciel"
+  },
+  "audiovisuel/rendu-rose-des-sables": {
+   "page": "audiovisuel.html",
+   "fichier": "img/rendu-rose-des-sables.webp",
+   "alt": "La Rose des Sables, démonstration"
+  },
+  "audiovisuel/rendu-terrasses": {
+   "page": "audiovisuel.html",
+   "fichier": "img/rendu-terrasses.webp",
+   "alt": "Les Terrasses du Sahel, démonstration"
+  },
+  "audiovisuel/univers-nomad-fit": {
+   "page": "audiovisuel.html",
+   "fichier": "img/univers-nomad-fit.webp",
+   "alt": "Nomad Fit, démonstration"
+  },
+  "audiovisuel/univers-senegalais-immo": {
+   "page": "audiovisuel.html",
+   "fichier": "img/univers-senegalais-immo.webp",
+   "alt": "Sénégalais Immo, démonstration"
+  },
+  "communication/baobab-suites-identite": {
+   "page": "communication.html",
+   "fichier": "img/baobab-suites-identite.webp",
+   "alt": "Baobab Suites, démonstration"
+  },
+  "communication/creation-logo": {
+   "page": "communication.html",
+   "fichier": "img/creation-logo.webp",
+   "alt": "Une main dessine des pistes de logo, entre nuancier, échantillons et planche d’ambiance"
+  },
+  "communication/univers-chez-homard": {
+   "page": "communication.html",
+   "fichier": "img/univers-chez-homard.webp",
+   "alt": "Chez Homard, démonstration"
+  },
+  "communication/univers-nomad-fit": {
+   "page": "communication.html",
+   "fichier": "img/univers-nomad-fit.webp",
+   "alt": "Nomad Fit, démonstration"
+  },
+  "developpement-informatique/chantier-application": {
+   "page": "developpement-informatique.html",
+   "fichier": "img/chantier-application.webp",
+   "alt": "Un téléphone affiche l’application d’un programme immobilier devant la bâche à QR code du chantier"
+  },
+  "developpement-informatique/rendu-rose-des-sables": {
+   "page": "developpement-informatique.html",
+   "fichier": "img/rendu-rose-des-sables.webp",
+   "alt": "La Rose des Sables, démonstration"
+  },
+  "developpement-informatique/rendu-terrasses": {
+   "page": "developpement-informatique.html",
+   "fichier": "img/rendu-terrasses.webp",
+   "alt": "Les Terrasses du Sahel, démonstration"
+  },
+  "dispositifs-phygitaux/atelier-supports": {
+   "page": "dispositifs-phygitaux.html",
+   "fichier": "img/atelier-supports.webp",
+   "alt": "Des supports connectés sur une table d’atelier, un téléphone les scanne"
+  },
+  "dispositifs-phygitaux/baobab-suites-identite": {
+   "page": "dispositifs-phygitaux.html",
+   "fichier": "img/baobab-suites-identite.webp",
+   "alt": "Baobab Suites, démonstration"
+  },
+  "dispositifs-phygitaux/rendu-terrasses": {
+   "page": "dispositifs-phygitaux.html",
+   "fichier": "img/rendu-terrasses.webp",
+   "alt": "Les Terrasses du Sahel, démonstration"
+  },
+  "dispositifs-phygitaux/univers-chez-homard": {
+   "page": "dispositifs-phygitaux.html",
+   "fichier": "img/univers-chez-homard.webp",
+   "alt": "Chez Homard, démonstration"
+  },
+  "dispositifs-phygitaux/univers-senegalais-immo": {
+   "page": "dispositifs-phygitaux.html",
+   "fichier": "img/univers-senegalais-immo.webp",
+   "alt": "Sénégalais Immo, démonstration"
+  },
+  "grands-comptes/drone-villas": {
+   "page": "grands-comptes.html",
+   "fichier": "realisations/drone-villas.webp",
+   "alt": "Un quartier de villas vu par drone"
+  },
+  "marketing-phygital/telephone-projet-soir": {
+   "page": "marketing-phygital.html",
+   "fichier": "img/telephone-projet-soir.webp",
+   "alt": "Un téléphone affiche la page d’un programme immobilier devant son chantier, au coucher du soleil"
+  },
+  "realisations/baobab-suites-identite": {
+   "page": "realisations.html",
+   "fichier": "img/baobab-suites-identite.webp",
+   "alt": "Baobab Suites, démonstration"
+  },
+  "realisations/rendu-rose-des-sables": {
+   "page": "realisations.html",
+   "fichier": "img/rendu-rose-des-sables.webp",
+   "alt": "La Rose des Sables, démonstration"
+  },
+  "realisations/rendu-terrasses": {
+   "page": "realisations.html",
+   "fichier": "img/rendu-terrasses.webp",
+   "alt": "Les Terrasses du Sahel, démonstration"
+  },
+  "realisations/univers-chez-homard": {
+   "page": "realisations.html",
+   "fichier": "img/univers-chez-homard.webp",
+   "alt": "Chez Homard, démonstration"
+  },
+  "realisations/univers-nomad-fit": {
+   "page": "realisations.html",
+   "fichier": "img/univers-nomad-fit.webp",
+   "alt": "Nomad Fit, démonstration"
+  },
+  "realisations/univers-senegalais-immo": {
+   "page": "realisations.html",
+   "fichier": "img/univers-senegalais-immo.webp",
+   "alt": "Sénégalais Immo, démonstration"
+  }
+ }
+}

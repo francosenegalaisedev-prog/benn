@@ -1,0 +1,16 @@
+---
+// Questions fréquentes : les mêmes entrées alimentent les données structurées FAQPage (src/lib/seo.ts).
+import SectionHead from './SectionHead.astro';
+import type { FaqItem } from '../../data/poles';
+
+interface Props {
+  title: string;
+  items: FaqItem[];
+  class?: string;
+}
+const { title, items, class: cls = 'band' } = Astro.props;
+---
+<section class={cls}><div class="wrap">
+ <SectionHead kicker="Questions fréquentes" title={title} />
+ <div class="faq max-w-[860px] border-b border-b-filet">{items.map((f) => <details><summary>{f.q}</summary><p set:html={f.a} /></details>)}</div>
+</div></section>
