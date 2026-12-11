@@ -31,19 +31,20 @@
   place-items: start center;
 }
 .cmdk-bg {
-  @apply absolute inset-0 bg-[rgb(8_7_6_/_.58)];
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  @apply absolute inset-0 bg-[rgb(8_7_6_/_.75)];
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .cmdk-in {
-  @apply relative w-[min(660px,100%)] max-h-[min(72vh,620px)] grid grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-3xl bg-surface border border-(--line);
-  box-shadow: 0 40px 100px -20px rgb(0 0 0 / .6);
+  @apply relative w-[min(660px,100%)] max-h-[min(72vh,620px)] grid grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-3xl bg-surface border border-[color-mix(in_srgb,var(--encre)_22%,transparent)];
+  box-shadow: 0 32px 90px -12px rgb(0 0 0 / .75);
 }
 .cmdk:not([hidden]) .cmdk-in { animation: cmdk-in .3s var(--ease); }
 @keyframes cmdk-in {from{opacity:0;transform:translateY(-12px) scale(.98)}}
-.cmdk-f { @apply flex items-center gap-3 pt-4 pr-4 pb-4 pl-5 border-b border-b-(--line); }
+.cmdk-f { @apply flex items-center gap-3.5 py-4.5 pr-4 pl-5 border-b border-b-[color-mix(in_srgb,var(--encre)_18%,transparent)]; }
+.cmdk-f .i { @apply text-benn-orange shrink-0; }
 .cmdk-f input {
-  @apply flex-1 min-h-0 py-1 px-0 rounded-none font-normal text-[18px] leading-[1.4] font-sans text-encre;
+  @apply flex-1 min-h-0 py-1 px-0 rounded-none font-normal text-[18px] leading-[1.4] font-sans text-encre placeholder:text-encre-douce placeholder:opacity-80;
   border: 0;
   background: transparent;
 }
