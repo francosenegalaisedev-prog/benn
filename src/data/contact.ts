@@ -14,7 +14,7 @@ export const ETAPES_DEVIS: { title: string; text: string }[] = [
   },
   {
     title: "Vous recevez un devis écrit",
-    text: "Ligne par ligne, délais précisés."
+    text: "Détails et délais précisés."
   },
   {
     title: "Nous lançons",
@@ -36,7 +36,7 @@ export const ETAPES_GC: { title: string; text: string }[] = [
     text: "Pour décider vite, en toute liberté."
   },
   {
-    title: "Puis un devis détaillé, ligne par ligne",
+    title: "Puis un devis détaillé",
     text: "Chaque support, chaque prestation, chaque délai écrits."
   }
 ];
@@ -44,7 +44,7 @@ export const ETAPES_GC: { title: string; text: string }[] = [
 export const FAQ_CONTACT: FaqItem[] = [
   {
     q: "Combien coûte un projet ?",
-    a: "Chaque projet fait l’objet d’un devis écrit, ligne par ligne, selon votre besoin. Demandez le vôtre, et recevez sur WhatsApp notre liste de prestations 2027."
+    a: "Chaque projet fait l’objet d’un devis écrit selon votre besoin. Demandez le vôtre, et recevez sur WhatsApp notre liste de prestations 2027."
   },
   {
     q: "Peut-on commencer par un seul service ?",

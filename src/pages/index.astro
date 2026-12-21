@@ -1,31 +1,335 @@
 ---
-// Accueil.
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import Marquee from '../components/home/Marquee.astro';
-import PhygitalConcret from '../components/home/PhygitalConcret.astro';
-import PolesCarousel from '../components/home/PolesCarousel.astro';
-import GrandsComptesBand from '../components/home/GrandsComptesBand.astro';
-import Parcours from '../components/home/Parcours.astro';
-import Essayez from '../components/home/Essayez.astro';
-import Objectifs from '../components/home/Objectifs.astro';
-import Preuves from '../components/home/Preuves.astro';
-import Pourquoi from '../components/home/Pourquoi.astro';
-import LogCardBand from '../components/ui/LogCardBand.astro';
-import FinalCta from '../components/home/FinalCta.astro';
-import { siteWeb } from '../lib/seo';
+// Accueil v7.1 (film d'ouverture, carrousel 3D des cinq pôles, enseigne connectée, fiche LogCard).
+import { fill } from '../config';
+import { SEO } from '../data/seo';
+import { organisation, pageUrl, siteWeb } from '../lib/seo';
+
+const title = fill(SEO.index.title);
+const description = fill(SEO.index.description);
+const url = pageUrl('index.html');
+const ogImage = `${url}img/benn-partage.jpg`;
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organisation(), siteWeb()] }).replace(/</g, '\\u003c');
+const INIT = "(function(d){d.classList.replace('no-js','js');try{var t=localStorage.getItem('benn-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('fm-done')})(document.documentElement)";
 ---
-<BaseLayout page="accueil" file="index.html" seo="index" jsonld={[siteWeb()]} qr>
-<Hero />
-<Marquee />
-<PhygitalConcret />
-<PolesCarousel />
-<GrandsComptesBand />
-<Parcours />
-<Essayez />
-<Objectifs />
-<Preuves />
-<Pourquoi />
-<LogCardBand />
-<FinalCta />
-</BaseLayout>
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#0A0A10" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" href="/img/benn-favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/img/benn-icone.png" />
+<meta property="og:type" content="website" /><meta property="og:locale" content="fr_SN" /><meta property="og:site_name" content="benn" />
+<meta property="og:title" content={title} /><meta property="og:description" content={description} />
+<meta property="og:url" content={url} /><link rel="canonical" href={url} />
+<meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="benn, première agence phygitale au Sénégal" /><meta name="twitter:card" content="summary_large_image" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="benn en bref, pour les assistants IA" />
+<script type="application/ld+json" set:html={ld} />
+<link rel="preload" href="/fonts/poppins-300.woff" as="font" type="font/woff" crossorigin />
+<link rel="preload" href="/fonts/poppins-400.woff" as="font" type="font/woff" crossorigin />
+<link rel="preload" as="image" href="/oiseaux/affiche-paysage.webp" media="(orientation: landscape)" fetchpriority="high" />
+<link rel="preload" as="image" href="/oiseaux/affiche-portrait.webp" media="(orientation: portrait)" fetchpriority="high" />
+<link rel="stylesheet" href="/v6.css" />
+<script is:inline set:html={INIT} />
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hd" id="hd">
+ <div class="hd-in">
+  <a class="hd-logo" href="index.html" aria-label="benn, accueil"><svg class="logo" viewBox="0 -693 2163 703.5" role="img" aria-label="benn"><title>benn</title><path class="lg-f1" d="M0 0L84 0L84 -693L0 -693Z"/><path class="lg-l" d="M105 -42C150.44 -7.92 205.7 10.5 262.5 10.5C407.47 10.5 525 -107.03 525 -252C525 -396.97 407.47 -514.5 262.5 -514.5C205.7 -514.5 150.44 -496.08 105 -462L105 -338.37C136.02 -398.18 196.58 -435.54 262.5 -435.54C361.08 -435.54 441 -353.37 441 -252C441 -150.63 361.08 -68.46 262.5 -68.46C196.58 -68.46 136.02 -105.82 105 -165.63Z"/><path class="lg-l" d="M1110.26 -214.2C1112.09 -226.72 1113 -239.35 1113 -252C1113 -396.97 995.47 -514.5 850.5 -514.5C705.53 -514.5 588 -396.97 588 -252C588 -107.03 705.53 10.5 850.5 10.5C944.28 10.5 1030.94 -39.53 1077.83 -120.75L1005.09 -160.23C973.2 -103.44 914.27 -68.46 850.5 -68.46C766.09 -68.46 693.21 -129.26 675.83 -214.2ZM1025.17 -289.8L675.83 -289.8C693.21 -374.74 766.09 -435.54 850.5 -435.54C934.91 -435.54 1007.79 -374.74 1025.17 -289.8Z"/><path class="lg-f2" d="M1197 0L1281 0L1281 -283.5L1197 -283.5Z"/><path class="lg-f3" d="M1533 0L1617 0L1617 -283.5L1533 -283.5Z"/><path class="lg-l" d="M1617 -304.5C1617 -420.48 1522.98 -514.5 1407 -514.5C1291.02 -514.5 1197 -420.48 1197 -304.5L1281 -304.5C1281 -376.87 1337.41 -435.54 1407 -435.54C1476.59 -435.54 1533 -376.87 1533 -304.5Z"/><path class="lg-f4" d="M1743 0L1827 0L1827 -283.5L1743 -283.5Z"/><path class="lg-f5" d="M2079 0L2163 0L2163 -283.5L2079 -283.5Z"/><path class="lg-l" d="M2163 -304.5C2163 -420.48 2068.98 -514.5 1953 -514.5C1837.02 -514.5 1743 -420.48 1743 -304.5L1827 -304.5C1827 -376.87 1883.41 -435.54 1953 -435.54C2022.59 -435.54 2079 -376.87 2079 -304.5Z"/></svg></a>
+  <nav class="hd-nav" aria-label="Navigation principale">
+   <div class="dd"><button class="hd-a dd-b" type="button" aria-expanded="false" aria-controls="dd-poles">Nos pôles<svg class="i i-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="dd-p" id="dd-poles" hidden><a class="dd-a" href="marketing-phygital.html" data-p="1"><i class="fut"></i><b>Marketing phygital</b><small>Attirer, convertir et fidéliser, sur tous les canaux.</small></a><a class="dd-a" href="audiovisuel.html" data-p="2"><i class="fut"></i><b>Audiovisuel</b><small>Faire connaître, valoriser et diffuser vos messages.</small></a><a class="dd-a" href="communication.html" data-p="3"><i class="fut"></i><b>Communication et community management</b><small>Créer une marque cohérente et reconnaissable.</small></a><a class="dd-a" href="dispositifs-phygitaux.html" data-p="4"><i class="fut"></i><b>Dispositifs phygitaux</b><small>Connecter vos espaces physiques à vos services digitaux.</small></a><a class="dd-a" href="developpement-informatique.html" data-p="5"><i class="fut"></i><b>Développement informatique</b><small>Construire, intégrer et sécuriser vos outils numériques.</small></a></div></div>
+   <a class="hd-a" href="agence.html">L’agence</a><a class="hd-a" href="grands-comptes.html">Grands comptes</a><a class="hd-a" href="realisations.html">Réalisations</a>
+  </nav>
+  <div class="hd-act">
+   <button class="hd-th" id="theme" type="button" aria-pressed="true" aria-label="Mode sombre" title="Mode sombre ou clair"><svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6Z"/></svg><svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg></button>
+   <a class="hd-wa" href="https://wa.me/221711874343?text=Bonjour%20benn%2C%20je%20vous%20%C3%A9cris%20depuis%20votre%20site." target="_blank" rel="noopener" aria-label="Écrire à benn sur WhatsApp"><svg class="i i-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c-5 0-9 3.5-9 7.8 0 2.2 1 4.2 2.7 5.6l-.8 4.2 4.5-2.3c.8.2 1.7.3 2.6.3 5 0 9-3.5 9-7.8s-4-7.8-9-7.8Z"/></svg><span>WhatsApp</span></a>
+   <a class="btn btn-s hd-devis" href="contact.html#devis">Demander un devis</a>
+   <button class="hd-menu" type="button" aria-expanded="false" aria-controls="mm"><span>Menu</span><i></i></button>
+  </div>
+ </div>
+</header>
+<div class="mm" id="mm" hidden>
+ <p class="mm-k">Nos cinq pôles</p>
+ <nav class="mm-poles" aria-label="Nos pôles"><a href="marketing-phygital.html" data-p="1"><i class="fut"></i>Marketing phygital</a><a href="audiovisuel.html" data-p="2"><i class="fut"></i>Audiovisuel</a><a href="communication.html" data-p="3"><i class="fut"></i>Communication et community management</a><a href="dispositifs-phygitaux.html" data-p="4"><i class="fut"></i>Dispositifs phygitaux</a><a href="developpement-informatique.html" data-p="5"><i class="fut"></i>Développement informatique</a></nav>
+ <nav class="mm-nav" aria-label="Pages"><a href="index.html">Accueil</a><a href="agence.html">L’agence</a><a href="grands-comptes.html">Grands comptes</a><a href="realisations.html">Réalisations</a></nav>
+ <div class="mm-act"><a class="btn" href="contact.html#devis">Demander un devis</a><a class="btn btn-2" href="https://wa.me/221711874343?text=Bonjour%20benn%2C%20je%20vous%20%C3%A9cris%20depuis%20votre%20site." target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+</div>
+<main id="contenu">
+<section class="fm is-short" id="top" aria-labelledby="tl-h" data-film="oiseaux">
+ <div class="fm-pin">
+  <div class="fm-stage" aria-hidden="true">
+   <div class="fm-world" style="--lqip:url(data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAACwBgCdASooABYAPtVepk6oJSMiKqgBABqJaQDRwa7Wy9mwPimuNr2GVr1uWDiYx540QQNKsWjGKbRgyYhIJAD+y3p6tOR9Y6DG/gC5lOFpzOfYvB0tMnyFKHM9YWIktvXqBgQu9OQRvHT9llLfpBmiGMCncWyEt10edJ9Pri8PM6PEhKdgglmx/rMdjh9BEIeOSF5Rj1VC+CGH9s/bHAcZfCO9hwQgqgDO3SFDxBvLzUlTCp41MrC7FyILMpf/iUAlgZUP5DA2Q82yvTSfjvO3MDnGper6YHezG0ce+IVmKkIDJf47ys+zvOZwhE8CZPAPnZCI9tcYNg6+oEU+sCqJgNv8te/DON0ctjHAjT70o/iTKeciukjHxDZTKZ3uXOIAAAAA);--lqip-p:url(data:image/webp;base64,UklGRkQBAABXRUJQVlA4IDgBAABwBgCdASoXACkAPtVgpE6oJaMiKrgMAQAaiWkcAAD+CriXIxuW9nC4QZV1GHwPEnmainV8xhY6RNpGJaAA/tgG978KY/zBWLV9HCvCcXVshtow9oD1BEU70XQr7K+Y+2uL03nkXrIWnmgmJ0qd9dbQal1+rR1HOAn4h6TZDi5jhTx4P5nioTG1hKik8a7QYtGO5YeerWoGWH3Aq7EXwRuUuoev1WTSU4ts2t7doSWz6pSMTGcoe328J7AY+W0gPZE39MzuVWV5DQ19yCgTcyuJW+aX1Qh0SuWa16lp93kjCb+Pq725GttQH9W+vn9uMF9uBc9/vXJJALHeYzaRKIrfN0Wdu8CfstlWkjO+iYEa4KImKoqvP/T7Qxkzb3pVObD4nH3YcRPLkuPxM+GMe25FQFOfkTjQAAA=)">
+    <div class="fm-bg"><picture class="fm-f is-on" data-i="0"><source media="(orientation: portrait)" srcset="oiseaux/affiche-portrait.webp" width="720" height="1280"><img src="oiseaux/affiche-paysage.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"></picture><video class="fm-v" muted loop data-boucle playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" data-src-l="oiseaux/oiseaux-paysage.mp4" data-src-p="oiseaux/oiseaux-portrait.mp4"></video><picture class="fm-fixe"><source media="(orientation: portrait)" srcset="oiseaux/fixe-portrait.webp" width="1080" height="1920"><img src="oiseaux/fixe-paysage.webp" alt="" width="1920" height="1080" decoding="async"></picture></div>
+   </div>
+   <div class="fm-shade"></div>
+   <div class="fm-type"><p class="fm-t fm-t2" style="--n:2"><span class="w" style="--i:0">Une</span> <span class="w" style="--i:1">agence.</span></p><p class="fm-t fm-t3" style="--n:2"><span class="w" style="--i:0">Cinq</span> <span class="w" style="--i:1">pôles.</span></p><p class="fm-t fm-p" data-p="1" style="--n:2"><i class="fm-pb"></i><span class="fm-pt"><span class="w" style="--i:0">Marketing</span> <span class="w" style="--i:1">phygital</span></span></p><p class="fm-t fm-p" data-p="2" style="--n:1"><i class="fm-pb"></i><span class="fm-pt"><span class="w" style="--i:0">Audiovisuel</span></span></p><p class="fm-t fm-p" data-p="3" style="--n:1"><i class="fm-pb"></i><span class="fm-pt"><span class="w" style="--i:0">Communication</span></span></p><p class="fm-t fm-p" data-p="4" style="--n:2"><i class="fm-pb"></i><span class="fm-pt"><span class="w" style="--i:0">Dispositifs</span> <span class="w" style="--i:1">phygitaux</span></span></p><p class="fm-t fm-p" data-p="5" style="--n:2"><i class="fm-pb"></i><span class="fm-pt"><span class="w" style="--i:0">Développement</span> <span class="w" style="--i:1">informatique</span></span></p></div>
+   <canvas class="fm-cut"></canvas>
+   <div class="fm-lw"><svg class="fm-logo logo" viewBox="0 -693 2163 703.5" aria-hidden="true" focusable="false"><path class="lg-f1" d="M0 0L84 0L84 -693L0 -693Z"/><path class="lg-l" d="M105 -42C150.44 -7.92 205.7 10.5 262.5 10.5C407.47 10.5 525 -107.03 525 -252C525 -396.97 407.47 -514.5 262.5 -514.5C205.7 -514.5 150.44 -496.08 105 -462L105 -338.37C136.02 -398.18 196.58 -435.54 262.5 -435.54C361.08 -435.54 441 -353.37 441 -252C441 -150.63 361.08 -68.46 262.5 -68.46C196.58 -68.46 136.02 -105.82 105 -165.63Z"/><path class="lg-l" d="M1110.26 -214.2C1112.09 -226.72 1113 -239.35 1113 -252C1113 -396.97 995.47 -514.5 850.5 -514.5C705.53 -514.5 588 -396.97 588 -252C588 -107.03 705.53 10.5 850.5 10.5C944.28 10.5 1030.94 -39.53 1077.83 -120.75L1005.09 -160.23C973.2 -103.44 914.27 -68.46 850.5 -68.46C766.09 -68.46 693.21 -129.26 675.83 -214.2ZM1025.17 -289.8L675.83 -289.8C693.21 -374.74 766.09 -435.54 850.5 -435.54C934.91 -435.54 1007.79 -374.74 1025.17 -289.8Z"/><path class="lg-f2" d="M1197 0L1281 0L1281 -283.5L1197 -283.5Z"/><path class="lg-f3" d="M1533 0L1617 0L1617 -283.5L1533 -283.5Z"/><path class="lg-l" d="M1617 -304.5C1617 -420.48 1522.98 -514.5 1407 -514.5C1291.02 -514.5 1197 -420.48 1197 -304.5L1281 -304.5C1281 -376.87 1337.41 -435.54 1407 -435.54C1476.59 -435.54 1533 -376.87 1533 -304.5Z"/><path class="lg-f4" d="M1743 0L1827 0L1827 -283.5L1743 -283.5Z"/><path class="lg-f5" d="M2079 0L2163 0L2163 -283.5L2079 -283.5Z"/><path class="lg-l" d="M2163 -304.5C2163 -420.48 2068.98 -514.5 1953 -514.5C1837.02 -514.5 1743 -420.48 1743 -304.5L1827 -304.5C1827 -376.87 1883.41 -435.54 1953 -435.54C2022.59 -435.54 2079 -376.87 2079 -304.5Z"/></svg></div>
+   <p class="fm-sl">Première agence phygitale au Sénégal</p>
+   <p class="fm-t fm-t1" style="--n:5"><span class="w" style="--i:0">Première</span> <span class="w" style="--i:1">agence</span> <span class="w" style="--i:2">phygitale</span> <span class="w" style="--i:3">au</span> <span class="w" style="--i:4">Sénégal</span></p>
+  </div>
+  <div class="tl-in wrap fm-hero">
+   <div class="tl-big" aria-hidden="true"><p class="tb-n"><span class="tb-num">90</span><span class="tb-pc"> %</span></p><p class="tb-t">des acheteurs passés en magasin avaient d’abord fait une recherche en ligne.</p><p class="tb-s">Source : étude mondiale Google/Ipsos, Global Retail Study, février 2019.</p></div>
+   <div class="tl-main">
+    <p class="tl-slogan fv"><i class="futs" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>Première agence phygitale au Sénégal</p>
+    <p class="sr">benn : une agence, cinq pôles (Marketing phygital, Audiovisuel, Communication et community management, Dispositifs phygitaux, Développement informatique).</p>
+    <h1 class="tl-h" id="tl-h" style="--n:9"><span class="c" style="--i:0">Boostez</span> <span class="c" style="--i:1">votre</span> <span class="c" style="--i:2">visibilité,</span> <span class="c" style="--i:3">vos</span> <span class="c" style="--i:4">résultats</span> <span class="c" style="--i:5">et</span> <span class="c" style="--i:6">votre</span> <span class="c" style="--i:7">expérience</span> <span class="c" style="--i:8">client.</span></h1>
+    <div class="tl-act fv"><a class="btn" href="contact.html#devis">Demander un devis</a><a class="btn btn-2" href="#poles">Découvrir nos cinq pôles</a></div>
+    <p class="tl-gc fv">Entreprises et institutions : <a href="#grands-comptes">découvrez le programme grands comptes</a></p>
+   </div>
+   <p class="tl-stat fv"><b class="tl-n"><span class="tl-num" data-to="90">90</span><span class="tl-pc"> %</span></b><span class="tl-st">des acheteurs passés en magasin avaient d’abord fait une recherche en ligne.</span><small>Source : étude mondiale Google/Ipsos, Global Retail Study, février 2019.</small></p>
+  </div>
+  <div class="tl-ctl wrap" hidden style="display:none">
+   <button class="pp tl-pp" type="button" aria-pressed="false" aria-label="Mettre le film en pause" title="Mettre le film en pause"><svg class="i i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5Z"/></svg></button>
+   <span class="tl-lab">L’envol</span>
+   <div class="tl-bar" role="slider" tabindex="0" aria-label="Avancement du film d’ouverture, de l’envol de la nuée au fleuve au couchant" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="benn"><i class="tl-tick" style="--at:.13"></i><i class="tl-tick" style="--at:.4"></i><i class="tl-tick" style="--at:.75"></i><i class="tl-tick" style="--at:.86"></i><i class="tl-fill"></i><i class="tl-knob"></i></div>
+   <span class="tl-lab">Le fleuve au couchant</span>
+   <button class="tl-skip" type="button">Passer l’intro</button>
+   <a class="tl-down" href="#poles"><span>Défiler</span><i></i></a>
+  </div>
+ </div>
+</section>
+<section class="pl" id="poles" aria-labelledby="pl-h">
+ <div class="wm" aria-hidden="true"><svg viewBox="-4 -4 428 522.5" focusable="false"><path class="wa" pathLength="1" d="M420 210C420 94.02 325.98 0 210 0C94.02 0 0 94.02 0 210L84 210C84 137.63 140.41 78.96 210 78.96C279.59 78.96 336 137.63 336 210Z"/><rect class="wf" pathLength="1" style="--c:var(--p1)" x="0" y="231" width="84" height="283.5"/><rect class="wf" pathLength="1" style="--c:var(--p5)" x="336" y="231" width="84" height="283.5"/></svg></div>
+ <div class="wrap pl-head">
+  <div class="rv"><p class="k k-xl">L’agence</p><h2 class="h2" id="pl-h">5 pôles qui se coordonnent</h2></div>
+ </div>
+ <div class="pl-stage" role="region" aria-roledescription="carrousel" aria-label="Les cinq pôles de benn" tabindex="0">
+  <div class="pl-deck">
+  <article class="pc" data-p="1" aria-roledescription="carte" aria-label="1 sur 5 : Marketing phygital">
+   <div class="pc-face">
+    <div class="pc-art" aria-hidden="true"><svg class="pc-n" viewBox="0 0 420 514.5" aria-hidden="true" focusable="false"><path fill="currentColor" d="M420 210C420 94.02 325.98 0 210 0C94.02 0 0 94.02 0 210L84 210C84 137.63 140.41 78.96 210 78.96C279.59 78.96 336 137.63 336 210Z"/><rect fill="currentColor" x="0" y="231" width="84" height="283.5"/><rect fill="currentColor" x="336" y="231" width="84" height="283.5"/></svg></div>
+    <div class="pc-b">
+     <h3 class="pc-t">Marketing phygital</h3>
+     <p class="pc-m">Attirer, convertir et fidéliser, sur tous les canaux.</p>
+     <p class="pc-l">Faire venir, faire acheter, faire revenir, et savoir ce qui marche.</p>
+     <ul class="pc-s"><li>Marketing stratégique</li><li>Marketing opérationnel</li></ul>
+    </div>
+    <div class="pc-foot"><a class="pc-a" href="marketing-phygital.html">Découvrir le pôle<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <i class="pc-sheen" aria-hidden="true"></i>
+   </div>
+  </article><article class="pc" data-p="2" aria-roledescription="carte" aria-label="2 sur 5 : Audiovisuel">
+   <div class="pc-face">
+    <div class="pc-art" aria-hidden="true"><svg class="pc-n" viewBox="0 0 420 514.5" aria-hidden="true" focusable="false"><path fill="currentColor" d="M420 210C420 94.02 325.98 0 210 0C94.02 0 0 94.02 0 210L84 210C84 137.63 140.41 78.96 210 78.96C279.59 78.96 336 137.63 336 210Z"/><rect fill="currentColor" x="0" y="231" width="84" height="283.5"/><rect fill="currentColor" x="336" y="231" width="84" height="283.5"/></svg></div>
+    <div class="pc-b">
+     <h3 class="pc-t">Audiovisuel</h3>
+     <p class="pc-m">Faire connaître, valoriser et diffuser vos messages.</p>
+     <p class="pc-l">Photo, vidéo, drone, radio et télévision : des images qui donnent envie.</p>
+     <ul class="pc-s"><li>Photo et vidéo</li><li>Radio et télévision</li></ul>
+    </div>
+    <div class="pc-foot"><a class="pc-a" href="audiovisuel.html">Découvrir le pôle<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <i class="pc-sheen" aria-hidden="true"></i>
+   </div>
+  </article><article class="pc" data-p="3" aria-roledescription="carte" aria-label="3 sur 5 : Communication et community management">
+   <div class="pc-face">
+    <div class="pc-art" aria-hidden="true"><svg class="pc-n" viewBox="0 0 420 514.5" aria-hidden="true" focusable="false"><path fill="currentColor" d="M420 210C420 94.02 325.98 0 210 0C94.02 0 0 94.02 0 210L84 210C84 137.63 140.41 78.96 210 78.96C279.59 78.96 336 137.63 336 210Z"/><rect fill="currentColor" x="0" y="231" width="84" height="283.5"/><rect fill="currentColor" x="336" y="231" width="84" height="283.5"/></svg></div>
+    <div class="pc-b">
+     <h3 class="pc-t">Communication et community management</h3>
+     <p class="pc-m">Créer une marque cohérente et reconnaissable.</p>
+     <p class="pc-l">Logo et charte graphique, création digitale, objets et textile, réseaux sociaux et page Google Business : une marque qu’on reconnaît partout.</p>
+     <ul class="pc-s"><li>Logo et charte graphique</li><li>Création digitale</li><li>Community management</li><li>Page Google Business</li><li>Objets et textile</li></ul>
+    </div>
+    <div class="pc-foot"><a class="pc-a" href="communication.html">Découvrir le pôle<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <i class="pc-sheen" aria-hidden="true"></i>
+   </div>
+  </article><article class="pc" data-p="4" aria-roledescription="carte" aria-label="4 sur 5 : Dispositifs phygitaux">
+   <div class="pc-face">
+    <div class="pc-art" aria-hidden="true"><svg class="pc-n" viewBox="0 0 420 514.5" aria-hidden="true" focusable="false"><path fill="currentColor" d="M420 210C420 94.02 325.98 0 210 0C94.02 0 0 94.02 0 210L84 210C84 137.63 140.41 78.96 210 78.96C279.59 78.96 336 137.63 336 210Z"/><rect fill="currentColor" x="0" y="231" width="84" height="283.5"/><rect fill="currentColor" x="336" y="231" width="84" height="283.5"/></svg></div>
+    <div class="pc-b">
+     <h3 class="pc-t">Dispositifs phygitaux</h3>
+     <p class="pc-m">Connecter vos espaces physiques à vos services digitaux.</p>
+     <p class="pc-l">Stickers et cartes NFC, chevalets, bâches, kakémonos, enseignes et objets connectés : vos supports ouvrent vos contenus, d’un simple scan.</p>
+     <ul class="pc-s"><li>Supports connectés</li><li>Impression grand format</li><li>Objets connectés</li><li>Chevalets et stickers QR</li><li>Supports d’accueil et de service</li><li>Impression et encodage par notre agence</li></ul>
+    </div>
+    <div class="pc-foot"><a class="pc-a" href="dispositifs-phygitaux.html">Découvrir le pôle<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <i class="pc-sheen" aria-hidden="true"></i>
+   </div>
+  </article><article class="pc" data-p="5" aria-roledescription="carte" aria-label="5 sur 5 : Développement informatique">
+   <div class="pc-face">
+    <div class="pc-art" aria-hidden="true"><svg class="pc-n" viewBox="0 0 420 514.5" aria-hidden="true" focusable="false"><path fill="currentColor" d="M420 210C420 94.02 325.98 0 210 0C94.02 0 0 94.02 0 210L84 210C84 137.63 140.41 78.96 210 78.96C279.59 78.96 336 137.63 336 210Z"/><rect fill="currentColor" x="0" y="231" width="84" height="283.5"/><rect fill="currentColor" x="336" y="231" width="84" height="283.5"/></svg></div>
+    <div class="pc-b">
+     <h3 class="pc-t">Développement informatique</h3>
+     <p class="pc-m">Construire, intégrer et sécuriser vos outils numériques.</p>
+     <p class="pc-l">Landing pages, sites vitrines, sites marchands, applications web et mobiles, IA, chatbots et référencement : des outils rapides, simples, à vous.</p>
+     <ul class="pc-s"><li>Landing page</li><li>Site vitrine</li><li>Site marchand</li><li>Application</li><li>Développement IA et chatbot</li><li>Référencement SEO et GEO</li></ul>
+    </div>
+    <div class="pc-foot"><a class="pc-a" href="developpement-informatique.html">Découvrir le pôle<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <i class="pc-sheen" aria-hidden="true"></i>
+   </div>
+  </article>
+  </div>
+ </div>
+ <div class="wrap pl-foot"><div class="pc-dots" role="group" aria-label="Choisir un pôle"><button class="pc-dot" type="button" data-go="0" data-p="1" aria-label="Marketing phygital"><i></i></button><button class="pc-dot" type="button" data-go="1" data-p="2" aria-label="Audiovisuel"><i></i></button><button class="pc-dot" type="button" data-go="2" data-p="3" aria-label="Communication et community management"><i></i></button><button class="pc-dot" type="button" data-go="3" data-p="4" aria-label="Dispositifs phygitaux"><i></i></button><button class="pc-dot" type="button" data-go="4" data-p="5" aria-label="Développement informatique"><i></i></button></div><p class="pl-live" aria-live="polite"></p></div>
+</section>
+<section class="gc" id="grands-comptes" aria-labelledby="gc-h">
+ <div class="wrap gc-g">
+  <div class="gc-t rv">
+   <p class="k">Grands comptes et institutions</p>
+   <h2 class="h2" id="gc-h">benn au service de votre croissance</h2>
+  </div>
+  <div class="gc-b">
+   <p class="lead">Pour les entreprises, les institutions et les réseaux à plusieurs sites : une expérience digitale et en point de vente à la hauteur de vos ambitions.</p>
+   <div class="row"><a class="btn" href="grands-comptes.html">Découvrir le programme</a><a class="btn btn-2" href="https://wa.me/221711874343?text=Bonjour%2C%20je%20vous%20contacte%20au%20sujet%20du%20programme%20grands%20comptes." target="_blank" rel="noopener">Ligne directe</a></div>
+  </div>
+ </div>
+ <div class="arc" aria-hidden="true"><div class="arc-t"></div></div>
+</section>
+<section class="cc" id="phygital-concret" aria-labelledby="cc-h">
+ <div class="wrap cc-g">
+  <h2 class="k" id="cc-h">Le phygital, concrètement</h2>
+  <p class="cc-p" data-words>Dans les entreprises d’aujourd’hui, le monde digital est une extension du monde physique. Il permet à vos clients de prolonger leur expérience : tester, comprendre et rester à jour sur l’ensemble de vos offres. Et vous restez compétitif. benn relie ces deux mondes, de ce que vos clients voient sur place à ce qu’ils retrouvent sur leur téléphone.</p>
+  <div class="mz mz-cc" aria-hidden="true"></div>
+ </div>
+</section>
+<section class="pa" id="parcours" aria-labelledby="pa-h">
+ <div class="mz mz-pa" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="pa-g">
+   <h2 class="h2 pa-h rv" id="pa-h">Être présents sur l’ensemble du parcours consommateur</h2>
+   <div class="pa-b">
+    <p class="lead">Un aperçu du trajet de votre client, dispositif par dispositif.</p>
+    <div class="row"><button class="btn btn-2 pa-s" type="button" aria-expanded="false" aria-controls="pa-x"><span class="pa-s0">Voir des exemples de parcours</span><span class="pa-s1">Refermer les exemples</span><svg class="i i-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></div>
+   </div>
+  </div>
+  <div class="pa-x" id="pa-x" hidden>
+   <div class="tabs" role="tablist" aria-label="Choisir un secteur"><button class="tab" type="button" role="tab" id="jt-gc" aria-controls="jp-gc" aria-selected="true" tabindex="0">Grands comptes</button><button class="tab" type="button" role="tab" id="jt-inst" aria-controls="jp-inst" aria-selected="false" tabindex="-1">Institutions et ONG</button><button class="tab" type="button" role="tab" id="jt-com" aria-controls="jp-com" aria-selected="false" tabindex="-1">Restaurants et commerces</button><button class="tab" type="button" role="tab" id="jt-immo" aria-controls="jp-immo" aria-selected="false" tabindex="-1">Promoteurs et agences immobilières</button><button class="tab" type="button" role="tab" id="jt-hotel" aria-controls="jp-hotel" aria-selected="false" tabindex="-1">Hôtellerie</button><button class="tab" type="button" role="tab" id="jt-event" aria-controls="jp-event" aria-selected="false" tabindex="-1">Événementiel et salons</button></div>
+   <div class="jp is-on" role="tabpanel" id="jp-gc" aria-labelledby="jt-gc">
+   <p class="jp-t">Exemple : une enseigne présente sur plusieurs sites</p>
+   <ol class="jr"><li class="jst" data-p="3" style="--k:0"><span class="jst-n">1</span><h3 class="jst-h">Il reconnaît votre marque partout</h3><p>La même charte, d’un site à l’autre.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="4" style="--k:1"><span class="jst-n">2</span><h3 class="jst-h">Votre conseiller lui tend sa carte</h3><p>Un badge NFC : ses coordonnées s’enregistrent d’un geste.</p><span class="jst-p"><i class="fut"></i>Dispositifs phygitaux</span></li><li class="jst" data-p="5" style="--k:2"><span class="jst-n">3</span><h3 class="jst-h">Il scanne : votre site s’ouvre</h3><p>Vos offres, vos agences, vos contacts.</p><span class="jst-p"><i class="fut"></i>Développement informatique</span></li><li class="jst" data-p="1" style="--k:3"><span class="jst-n">4</span><h3 class="jst-h">Il voit votre campagne</h3><p>Une campagne sponsorisée, ciblée grâce à l’étude de marché.</p><span class="jst-p"><i class="fut"></i>Marketing phygital</span></li><li class="jst" data-p="3" style="--k:4"><span class="jst-n">5</span><h3 class="jst-h">Il vous suit sur les réseaux</h3><p>Community management et reporting détaillé.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="1" style="--k:5"><span class="jst-n">6</span><h3 class="jst-h">Vous savez ce qui marche, site par site</h3><p>Chaque support a son lien : demandes et contacts mesurés.</p><span class="jst-p"><i class="fut"></i>Marketing phygital</span></li></ol>
+   <p class="jp-g"><b>Pour vous :</b> Une même image sur tous vos sites, et des résultats suivis, site par site.</p>
+  </div><div class="jp" role="tabpanel" id="jp-inst" aria-labelledby="jt-inst" hidden>
+   <p class="jp-t">Exemple : un visiteur dans les locaux d’une institution</p>
+   <ol class="jr"><li class="jst" data-p="4" style="--k:0"><span class="jst-n">1</span><h3 class="jst-h">Un kakémono connecté l’accueille</h3><p>Un QR code : programme, démarches, contacts.</p><span class="jst-p"><i class="fut"></i>Dispositifs phygitaux</span></li><li class="jst" data-p="5" style="--k:1"><span class="jst-n">2</span><h3 class="jst-h">Il scanne : votre site s’ouvre</h3><p>En français et en anglais.</p><span class="jst-p"><i class="fut"></i>Développement informatique</span></li><li class="jst" data-p="3" style="--k:2"><span class="jst-n">3</span><h3 class="jst-h">Chaque support porte votre identité</h3><p>Logo, charte, documents officiels.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="2" style="--k:3"><span class="jst-n">4</span><h3 class="jst-h">Il entend votre spot à la radio</h3><p>Spots radio et télévisés, avec présentateur.</p><span class="jst-p"><i class="fut"></i>Audiovisuel</span></li><li class="jst" data-p="3" style="--k:4"><span class="jst-n">5</span><h3 class="jst-h">Il suit vos actions sur les réseaux</h3><p>Photos, vidéos et publications, chaque semaine.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="1" style="--k:5"><span class="jst-n">6</span><h3 class="jst-h">Vous mesurez la portée de vos messages</h3><p>Demandes reçues, par point d’entrée.</p><span class="jst-p"><i class="fut"></i>Marketing phygital</span></li></ol>
+   <p class="jp-g"><b>Pour vous :</b> Des messages clairs et à votre image, sur le terrain comme en ligne.</p>
+  </div><div class="jp" role="tabpanel" id="jp-com" aria-labelledby="jt-com" hidden>
+   <p class="jp-t">Exemple : une cliente devant votre boutique</p>
+   <ol class="jr"><li class="jst" data-p="4" style="--k:0"><span class="jst-n">1</span><h3 class="jst-h">Elle passe devant votre vitrine</h3><p>Vitrophanie et QR code : vos offres du moment.</p><span class="jst-p"><i class="fut"></i>Dispositifs phygitaux</span></li><li class="jst" data-p="5" style="--k:1"><span class="jst-n">2</span><h3 class="jst-h">Elle scanne : votre boutique en ligne s’ouvre</h3><p>Catalogue, commande WhatsApp, lien Wave.</p><span class="jst-p"><i class="fut"></i>Développement informatique</span></li><li class="jst" data-p="3" style="--k:2"><span class="jst-n">3</span><h3 class="jst-h">Elle lit vos avis Google</h3><p>Une page Google Business tenue à jour.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="3" style="--k:3"><span class="jst-n">4</span><h3 class="jst-h">À table ou en boutique, tout lui parle de vous</h3><p>Logo, menus, chevalets, tenues : la même identité.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="2" style="--k:4"><span class="jst-n">5</span><h3 class="jst-h">Le lendemain, elle vous retrouve sur Instagram</h3><p>Photos et vidéos tournées chez vous.</p><span class="jst-p"><i class="fut"></i>Audiovisuel</span></li><li class="jst" data-p="1" style="--k:5"><span class="jst-n">6</span><h3 class="jst-h">Vous savez ce qui a marché</h3><p>Scans, messages, avis : chaque support a son lien.</p><span class="jst-p"><i class="fut"></i>Marketing phygital</span></li></ol>
+   <p class="jp-g"><b>Pour vous :</b> Une vitrine reliée à votre boutique en ligne, et des supports dont vous suivez l’effet.</p>
+  </div><div class="jp" role="tabpanel" id="jp-immo" aria-labelledby="jt-immo" hidden>
+   <p class="jp-t">Exemple : un futur acquéreur devant votre chantier</p>
+   <ol class="jr"><li class="jst" data-p="4" style="--k:0"><span class="jst-n">1</span><h3 class="jst-h">Il passe devant votre bâche de chantier</h3><p>Bâche ou panneau « À vendre », avec son QR code.</p><span class="jst-p"><i class="fut"></i>Dispositifs phygitaux</span></li><li class="jst" data-p="5" style="--k:1"><span class="jst-n">2</span><h3 class="jst-h">Il scanne : la page du programme s’ouvre</h3><p>Vue 3D, plans et prise de contact.</p><span class="jst-p"><i class="fut"></i>Développement informatique</span></li><li class="jst" data-p="2" style="--k:2"><span class="jst-n">3</span><h3 class="jst-h">Il regarde la vidéo du programme</h3><p>Prises de vue par drone et montage.</p><span class="jst-p"><i class="fut"></i>Audiovisuel</span></li><li class="jst" data-p="3" style="--k:3"><span class="jst-n">4</span><h3 class="jst-h">Il reconnaît le programme partout</h3><p>Identité du programme, visuels grand format.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="1" style="--k:4"><span class="jst-n">5</span><h3 class="jst-h">Il voit votre campagne</h3><p>Une campagne sponsorisée, ciblée grâce à l’étude de marché.</p><span class="jst-p"><i class="fut"></i>Marketing phygital</span></li><li class="jst" data-p="1" style="--k:5"><span class="jst-n">6</span><h3 class="jst-h">Vous savez d’où viennent vos contacts</h3><p>Chaque support a son lien : chaque demande est suivie.</p><span class="jst-p"><i class="fut"></i>Marketing phygital</span></li></ol>
+   <p class="jp-g"><b>Pour vous :</b> Votre programme présenté dès le lancement, et une vue claire de ce qui amène vos contacts.</p>
+  </div><div class="jp" role="tabpanel" id="jp-hotel" aria-labelledby="jt-hotel" hidden>
+   <p class="jp-t">Exemple : un séjour dans un hôtel de la Petite Côte</p>
+   <ol class="jr"><li class="jst" data-p="5" style="--k:0"><span class="jst-n">1</span><h3 class="jst-h">Elle découvre l’hôtel sur votre site</h3><p>Chambres, photos, accès et contact.</p><span class="jst-p"><i class="fut"></i>Développement informatique</span></li><li class="jst" data-p="2" style="--k:1"><span class="jst-n">2</span><h3 class="jst-h">Elle regarde votre vidéo</h3><p>L’hôtel et la plage, filmés par drone.</p><span class="jst-p"><i class="fut"></i>Audiovisuel</span></li><li class="jst" data-p="4" style="--k:2"><span class="jst-n">3</span><h3 class="jst-h">Dans sa chambre, un QR code l’accueille</h3><p>Wi-Fi, room service, conciergerie.</p><span class="jst-p"><i class="fut"></i>Dispositifs phygitaux</span></li><li class="jst" data-p="3" style="--k:3"><span class="jst-n">4</span><h3 class="jst-h">Tout lui parle de vous</h3><p>Logo, menus, tenues : la même identité.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="4" style="--k:4"><span class="jst-n">5</span><h3 class="jst-h">Elle laisse un avis Google</h3><p>Une carte NFC à la réception : un geste suffit.</p><span class="jst-p"><i class="fut"></i>Dispositifs phygitaux</span></li><li class="jst" data-p="1" style="--k:5"><span class="jst-n">6</span><h3 class="jst-h">Vous savez ce qui fait revenir vos clients</h3><p>Avis, scans, demandes : chaque support a son lien.</p><span class="jst-p"><i class="fut"></i>Marketing phygital</span></li></ol>
+   <p class="jp-g"><b>Pour vous :</b> Un accueil connecté, de la découverte à l’avis, à votre image.</p>
+  </div><div class="jp" role="tabpanel" id="jp-event" aria-labelledby="jt-event" hidden>
+   <p class="jp-t">Exemple : un visiteur sur votre stand</p>
+   <ol class="jr"><li class="jst" data-p="4" style="--k:0"><span class="jst-n">1</span><h3 class="jst-h">Il repère votre kakémono connecté</h3><p>Un QR code : votre offre en un scan.</p><span class="jst-p"><i class="fut"></i>Dispositifs phygitaux</span></li><li class="jst" data-p="3" style="--k:1"><span class="jst-n">2</span><h3 class="jst-h">Votre stand est à votre image</h3><p>Charte, visuels grand format, tenues de l’équipe.</p><span class="jst-p"><i class="fut"></i>Communication</span></li><li class="jst" data-p="4" style="--k:2"><span class="jst-n">3</span><h3 class="jst-h">Votre équipe lui tend sa carte NFC</h3><p>Ses coordonnées s’enregistrent d’un geste.</p><span class="jst-p"><i class="fut"></i>Dispositifs phygitaux</span></li><li class="jst" data-p="5" style="--k:3"><span class="jst-n">4</span><h3 class="jst-h">Il ouvre la page de l’événement</h3><p>Une landing page : programme et prise de contact.</p><span class="jst-p"><i class="fut"></i>Développement informatique</span></li><li class="jst" data-p="2" style="--k:4"><span class="jst-n">5</span><h3 class="jst-h">Il vous retrouve en vidéo</h3><p>L’événement filmé, publié sur vos réseaux.</p><span class="jst-p"><i class="fut"></i>Audiovisuel</span></li><li class="jst" data-p="1" style="--k:5"><span class="jst-n">6</span><h3 class="jst-h">Vous savez ce que le salon vous a apporté</h3><p>Contacts, scans et demandes, support par support.</p><span class="jst-p"><i class="fut"></i>Marketing phygital</span></li></ol>
+   <p class="jp-g"><b>Pour vous :</b> Des contacts récupérés sur place, et suivis après l’événement.</p>
+  </div>
+   <p class="note">Exemples de parcours : chaque projet est construit sur mesure.</p>
+   <button class="pa-c" type="button">Refermer les exemples<svg class="i i-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+ </div>
+</section>
+<section class="en" id="enseigne" aria-labelledby="en-h">
+ <div class="wrap en-g">
+  <div class="en-t rv">
+   <p class="k" data-p="4">Dispositifs phygitaux</p>
+   <h2 class="h2" id="en-h">Votre enseigne connectée</h2>
+   <p class="lead">Enseigne connectée et bien d’autres solutions de support adaptées à vos besoins.</p>
+   <div class="row"><a class="btn" href="contact.html#pole-disp">Demander un devis</a></div>
+  </div>
+  <div class="en-art">
+   <div class="sg-scene">
+    <div class="sg">
+     <i class="sg-rod sg-rod-l" aria-hidden="true"></i><i class="sg-rod sg-rod-r" aria-hidden="true"></i>
+     <a class="sg-face sg-front" href="fiche/index.html" aria-label="Ouvrir la fiche benn (le QR code ouvre https://benn.sn/fiche/)">
+      <svg class="logo sg-logo" viewBox="0 -693 2163 703.5" aria-hidden="true"><path class="lg-f1" d="M0 0L84 0L84 -693L0 -693Z"/><path class="lg-l" d="M105 -42C150.44 -7.92 205.7 10.5 262.5 10.5C407.47 10.5 525 -107.03 525 -252C525 -396.97 407.47 -514.5 262.5 -514.5C205.7 -514.5 150.44 -496.08 105 -462L105 -338.37C136.02 -398.18 196.58 -435.54 262.5 -435.54C361.08 -435.54 441 -353.37 441 -252C441 -150.63 361.08 -68.46 262.5 -68.46C196.58 -68.46 136.02 -105.82 105 -165.63Z"/><path class="lg-l" d="M1110.26 -214.2C1112.09 -226.72 1113 -239.35 1113 -252C1113 -396.97 995.47 -514.5 850.5 -514.5C705.53 -514.5 588 -396.97 588 -252C588 -107.03 705.53 10.5 850.5 10.5C944.28 10.5 1030.94 -39.53 1077.83 -120.75L1005.09 -160.23C973.2 -103.44 914.27 -68.46 850.5 -68.46C766.09 -68.46 693.21 -129.26 675.83 -214.2ZM1025.17 -289.8L675.83 -289.8C693.21 -374.74 766.09 -435.54 850.5 -435.54C934.91 -435.54 1007.79 -374.74 1025.17 -289.8Z"/><path class="lg-f2" d="M1197 0L1281 0L1281 -283.5L1197 -283.5Z"/><path class="lg-f3" d="M1533 0L1617 0L1617 -283.5L1533 -283.5Z"/><path class="lg-l" d="M1617 -304.5C1617 -420.48 1522.98 -514.5 1407 -514.5C1291.02 -514.5 1197 -420.48 1197 -304.5L1281 -304.5C1281 -376.87 1337.41 -435.54 1407 -435.54C1476.59 -435.54 1533 -376.87 1533 -304.5Z"/><path class="lg-f4" d="M1743 0L1827 0L1827 -283.5L1743 -283.5Z"/><path class="lg-f5" d="M2079 0L2163 0L2163 -283.5L2079 -283.5Z"/><path class="lg-l" d="M2163 -304.5C2163 -420.48 2068.98 -514.5 1953 -514.5C1837.02 -514.5 1743 -420.48 1743 -304.5L1827 -304.5C1827 -376.87 1883.41 -435.54 1953 -435.54C2022.59 -435.54 2079 -376.87 2079 -304.5Z"/></svg>
+      <span class="sg-txt">Scannez : notre fiche</span>
+      <span class="sg-qr"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code : https://benn.sn/fiche/"><rect x="-4" y="-4" width="33" height="33" fill="#fff"/><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h1v1h-1zM13 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM12 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM10 7h4v1h-4zM15 7h2v1h-2zM0 8h1v1h-1zM3 8h6v1h-6zM11 8h1v1h-1zM14 8h1v1h-1zM16 8h2v1h-2zM20 8h1v1h-1zM22 8h3v1h-3zM0 9h1v1h-1zM2 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h6v1h-6zM19 9h5v1h-5zM0 10h1v1h-1zM3 10h10v1h-10zM14 10h2v1h-2zM18 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM4 11h2v1h-2zM7 11h3v1h-3zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h4v1h-4zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM16 12h1v1h-1zM18 12h2v1h-2zM24 12h1v1h-1zM0 13h1v1h-1zM3 13h2v1h-2zM9 13h2v1h-2zM12 13h5v1h-5zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h3v1h-3zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM13 14h3v1h-3zM17 14h1v1h-1zM20 14h5v1h-5zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM15 15h2v1h-2zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM11 16h10v1h-10zM22 16h2v1h-2zM8 17h1v1h-1zM10 17h2v1h-2zM13 17h1v1h-1zM15 17h2v1h-2zM20 17h1v1h-1zM22 17h2v1h-2zM0 18h7v1h-7zM8 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM13 20h1v1h-1zM15 20h6v1h-6zM23 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h3v1h-3zM17 21h2v1h-2zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM16 22h2v1h-2zM20 22h5v1h-5zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h4v1h-4zM19 23h2v1h-2zM22 23h3v1h-3zM0 24h7v1h-7zM8 24h6v1h-6zM15 24h3v1h-3zM21 24h1v1h-1zM24 24h1v1h-1z" fill="#0A0A10"/></svg></span>
+      <i class="sg-gloss" aria-hidden="true"></i>
+     </a>
+     <i class="sg-face sg-back" aria-hidden="true"></i><i class="sg-face sg-top" aria-hidden="true"></i><i class="sg-face sg-bot" aria-hidden="true"></i><i class="sg-face sg-lft" aria-hidden="true"></i><i class="sg-face sg-rgt" aria-hidden="true"></i>
+    </div>
+    <i class="sg-shadow" aria-hidden="true"></i>
+   </div>
+   <p class="en-hint">Touchez ou scannez le QR code.</p>
+  </div>
+ </div>
+</section>
+<dialog class="ph-dlg" id="ph-dlg" aria-label="La fiche benn, telle qu’elle s’ouvre sur un téléphone">
+ <div class="ph"><div class="ph-screen"><iframe title="Fiche benn" data-src="fiche/index.html" tabindex="0"></iframe></div><i class="ph-island" aria-hidden="true"></i></div>
+ <div class="ph-bar"><a class="lien" href="fiche/index.html" target="_blank" rel="noopener">Ouvrir la fiche en grand<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><button class="ph-close" type="button" aria-label="Fermer" autofocus><svg class="i i-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+</dialog>
+<section class="rz" id="realisations" aria-labelledby="rz-h">
+ <div class="wrap"><h2 class="k k-xl rv" id="rz-h">Nos réalisations</h2></div>
+ <div class="wrap rz-head">
+  <div class="rz-tabs" role="tablist" aria-label="Nos réalisations">
+   <button class="rz-tab" type="button" role="tab" id="rzt-pf" aria-controls="rzp-pf" aria-selected="false" tabindex="-1">Portfolio</button>
+   <button class="rz-tab" type="button" role="tab" id="rzt-ga" aria-controls="rzp-ga" aria-selected="true" tabindex="0">Galerie</button>
+  </div>
+  <div class="rz-nav"><button class="rb" type="button" data-rz="-1" aria-label="Réalisation précédente"><svg class="i i-ar-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button class="rb" type="button" data-rz="1" aria-label="Réalisation suivante"><svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+ </div>
+ <div class="rz-panels">
+  <div class="rz-panel" role="tabpanel" id="rzp-pf" aria-labelledby="rzt-pf"></div>
+  <div class="rz-panel is-on" role="tabpanel" id="rzp-ga" aria-labelledby="rzt-ga">
+   <div class="wrap"><p class="lead rz-conf">Ils nous font confiance.</p></div>
+   <ul class="rz-track" role="list" tabindex="0" aria-label="Galerie : faites glisser ou utilisez les flèches">
+    <li class="rz-i"><button class="rz-b" type="button" data-type="photo" data-src="realisations/peche-au-filet-vue-zenithale.webp" data-poster="realisations/peche-au-filet-vue-zenithale.webp" data-title="" data-text="" aria-label="Agrandir : Pêche au filet, vue zénithale">
+    <img src="realisations/peche-au-filet-vue-zenithale.webp" alt="" loading="lazy" decoding="async" width="600" height="800" style="object-position:54% 50%">
+   </button></li><li class="rz-i"><button class="rz-b" type="button" data-type="video" data-src="realisations/saly-vu-du-ciel.mp4" data-poster="realisations/saly-vu-du-ciel.webp" data-title="" data-text="" aria-label="Voir la vidéo : Saly Niakh Niakhal, vu du ciel">
+    <img src="realisations/saly-vu-du-ciel-vignette.webp" alt="" loading="lazy" decoding="async" width="600" height="800"><span class="rz-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5Z"/></svg></span>
+   </button></li><li class="rz-i"><button class="rz-b" type="button" data-type="photo" data-src="realisations/mangrove-vue-zenithale.webp" data-poster="realisations/mangrove-vue-zenithale.webp" data-title="" data-text="" aria-label="Agrandir : La mangrove, vue zénithale">
+    <img src="realisations/mangrove-vue-zenithale.webp" alt="" loading="lazy" decoding="async" width="600" height="800" style="object-position:66% 50%">
+   </button></li><li class="rz-i"><button class="rz-b" type="button" data-type="photo" data-src="realisations/retour-de-peche.webp" data-poster="realisations/retour-de-peche.webp" data-title="" data-text="" aria-label="Agrandir : Retour de pêche">
+    <img src="realisations/retour-de-peche.webp" alt="" loading="lazy" decoding="async" width="600" height="800" style="object-position:44% 50%">
+   </button></li><li class="rz-i"><button class="rz-b" type="button" data-type="photo" data-src="realisations/lagune-vue-du-ciel.webp" data-poster="realisations/lagune-vue-du-ciel.webp" data-title="" data-text="" aria-label="Agrandir : La lagune et l’océan, vus du ciel">
+    <img src="realisations/lagune-vue-du-ciel.webp" alt="" loading="lazy" decoding="async" width="600" height="800" style="object-position:30% 50%">
+   </button></li>
+   </ul>
+  </div>
+ </div>
+ <div class="wrap"><a class="lien" href="realisations.html">Toutes les réalisations<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+</section>
+<dialog class="dlg" id="dlg" aria-label="Réalisation">
+ <div class="dlg-in"><div class="dlg-m"></div><div class="dlg-c"><b class="dlg-t"></b><p class="dlg-x"></p><a class="lien" href="contact.html#devis">Un projet similaire ? Demander un devis<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+ <button class="dlg-close" type="button" aria-label="Fermer"><svg class="i i-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
+<section class="fin fin-o" id="commencer" aria-labelledby="fin-h">
+ <div class="fin-sky" aria-hidden="true"><img src="oiseaux/fin.webp" alt="" loading="lazy" decoding="async" width="1600" height="900"></div>
+ <div class="wrap fin-in">
+  <h2 class="fin-h rv" id="fin-h">Que peut faire benn pour vous ?</h2>
+  <p class="lead">Dites-nous par où commencer :</p>
+  <div class="chips"><a class="chip" href="contact.html#pole-mkt" data-p="1"><i class="fut"></i>Une stratégie phygitale ?</a><a class="chip" href="contact.html#pole-av" data-p="2"><i class="fut"></i>Des contenus et des réseaux ?</a><a class="chip" href="contact.html#pole-com" data-p="3"><i class="fut"></i>Une identité à créer ?</a><a class="chip" href="contact.html#pole-disp" data-p="4"><i class="fut"></i>Un dispositif connecté ?</a><a class="chip" href="contact.html#pole-dev" data-p="5"><i class="fut"></i>Un site ou une application ?</a></div>
+  <div class="row"><a class="btn" href="contact.html#devis">Demander un devis</a><a class="btn btn-2" href="https://wa.me/221711874343?text=Bonjour%20benn%2C%20je%20vous%20%C3%A9cris%20depuis%20votre%20site." target="_blank" rel="noopener">Écrire sur WhatsApp</a><a class="btn btn-2" href="https://wa.me/221711874343?text=Bonjour%20benn%2C%20je%20souhaite%20recevoir%20votre%20liste%20de%20prestations%202027." target="_blank" rel="noopener">Recevoir notre liste de prestations</a></div>
+ </div>
+</section>
+<section class="lcb" id="logcard" aria-labelledby="lc-h">
+ <div class="wrap"><div class="lc">
+  <img class="lc-logo lc-logo-d" src="img/logcard-logo-blanc.svg" alt="LogCard" width="250" height="75" loading="lazy">
+  <img class="lc-logo lc-logo-l" src="img/logcard-logo-couleur.svg" alt="LogCard" width="250" height="75" loading="lazy">
+  <h2 class="lc-h" id="lc-h">Notre application</h2>
+  <a class="btn btn-w" href="https://logcard.io" target="_blank" rel="noopener">Découvrir LogCard</a>
+ </div></div>
+</section>
+<section class="wh" id="pourquoi" aria-labelledby="wh-h">
+ <div class="mz mz-wh" aria-hidden="true"></div>
+ <div class="wrap">
+  <p class="k">Pourquoi benn</p>
+  <h2 class="h2 rv" id="wh-h">Une vision globale, une exécution coordonnée</h2>
+  <ol class="wh-l"><li data-p="1"><h3>Un seul interlocuteur</h3><p>De la stratégie à l’opérationnel : vous nous partagez votre vision, nous la construisons avec vous.</p></li><li data-p="2"><h3>Une équipe d’experts multicompétences</h3><p>Vos supports sont imprimés, encodés… de la création digitale à la pose sur votre point de vente.</p></li><li data-p="3"><h3>Des supports mesurables</h3><p>Chaque QR code a son lien : vous savez lequel amène des clients.</p></li></ol>
+ </div>
+</section>
+</main>
+<footer class="ft">
+ <div class="wrap">
+  <div class="ft-cta rv"><p class="ft-k">Un projet ?</p><a class="ft-big" href="contact.html#devis">Parlons-en<svg class="i i-ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <div class="ft-g">
+   <div><p class="ft-slogan">Première agence phygitale au Sénégal</p><p class="ft-adr">Saly Niakh Niakhal, Mbour</p></div>
+   <div><h2>Nos pôles</h2><a href="marketing-phygital.html" data-p="1"><i class="fut"></i>Marketing phygital</a><a href="audiovisuel.html" data-p="2"><i class="fut"></i>Audiovisuel</a><a href="communication.html" data-p="3"><i class="fut"></i>Communication et community management</a><a href="dispositifs-phygitaux.html" data-p="4"><i class="fut"></i>Dispositifs phygitaux</a><a href="developpement-informatique.html" data-p="5"><i class="fut"></i>Développement informatique</a></div><div><h2>L’agence</h2><a href="realisations.html">Réalisations</a><a href="agence.html">L’agence et l’équipe</a><a href="grands-comptes.html">Programme grands comptes</a><a href="agence.html#rejoindre">Rejoindre l’équipe</a><a href="https://logcard.io" target="_blank" rel="noopener">La fiche by LogCard</a></div><div><h2>Contact</h2><a href="tel:+221711874343">+221 71 187 43 43</a><a href="https://wa.me/221711874343?text=Bonjour%20benn%2C%20je%20vous%20%C3%A9cris%20depuis%20votre%20site." target="_blank" rel="noopener">WhatsApp</a><a href="contact.html#devis">Demander un devis</a></div>
+  </div>
+  <div class="ft-b"><p>© 2026 benn · Tous droits réservés · La Franco Sénégalaise · Conçu, produit et développé au Sénégal.</p><p>La Franco Sénégalaise SAS · RCCM SN.MBR.2026.B.4000 · NINEA 013488045 · Niakh Niakhal, Saly, Sénégal</p></div>
+ </div>
+ <div class="ft-art" aria-hidden="true"><svg class="logo ft-logo" viewBox="0 -693 2163 703.5" aria-hidden="true"><path class="lg-f1" d="M0 0L84 0L84 -693L0 -693Z"/><path class="lg-l" d="M105 -42C150.44 -7.92 205.7 10.5 262.5 10.5C407.47 10.5 525 -107.03 525 -252C525 -396.97 407.47 -514.5 262.5 -514.5C205.7 -514.5 150.44 -496.08 105 -462L105 -338.37C136.02 -398.18 196.58 -435.54 262.5 -435.54C361.08 -435.54 441 -353.37 441 -252C441 -150.63 361.08 -68.46 262.5 -68.46C196.58 -68.46 136.02 -105.82 105 -165.63Z"/><path class="lg-l" d="M1110.26 -214.2C1112.09 -226.72 1113 -239.35 1113 -252C1113 -396.97 995.47 -514.5 850.5 -514.5C705.53 -514.5 588 -396.97 588 -252C588 -107.03 705.53 10.5 850.5 10.5C944.28 10.5 1030.94 -39.53 1077.83 -120.75L1005.09 -160.23C973.2 -103.44 914.27 -68.46 850.5 -68.46C766.09 -68.46 693.21 -129.26 675.83 -214.2ZM1025.17 -289.8L675.83 -289.8C693.21 -374.74 766.09 -435.54 850.5 -435.54C934.91 -435.54 1007.79 -374.74 1025.17 -289.8Z"/><path class="lg-f2" d="M1197 0L1281 0L1281 -283.5L1197 -283.5Z"/><path class="lg-f3" d="M1533 0L1617 0L1617 -283.5L1533 -283.5Z"/><path class="lg-l" d="M1617 -304.5C1617 -420.48 1522.98 -514.5 1407 -514.5C1291.02 -514.5 1197 -420.48 1197 -304.5L1281 -304.5C1281 -376.87 1337.41 -435.54 1407 -435.54C1476.59 -435.54 1533 -376.87 1533 -304.5Z"/><path class="lg-f4" d="M1743 0L1827 0L1827 -283.5L1743 -283.5Z"/><path class="lg-f5" d="M2079 0L2163 0L2163 -283.5L2079 -283.5Z"/><path class="lg-l" d="M2163 -304.5C2163 -420.48 2068.98 -514.5 1953 -514.5C1837.02 -514.5 1743 -420.48 1743 -304.5L1827 -304.5C1827 -376.87 1883.41 -435.54 1953 -435.54C2022.59 -435.54 2079 -376.87 2079 -304.5Z"/></svg></div>
+</footer>
+<script is:inline src="/v6.js" defer></script>
+</body>
+</html>

@@ -11,8 +11,8 @@ import { faqPage } from '../lib/seo';
 import { EMAIL } from '../config';
 
 const lead = EMAIL
-  ? 'Cinq champs, et votre demande est prête : vous l’envoyez sur WhatsApp, par e-mail, ou les deux. Vous recevez un devis écrit, ligne par ligne.'
-  : 'Cinq champs, et votre demande est prête : vous l’envoyez sur WhatsApp en un geste. Vous recevez un devis écrit, ligne par ligne.';
+  ? 'Cinq champs, et votre demande est prête : vous l’envoyez sur WhatsApp, par e-mail, ou les deux. Vous recevez un devis écrit et détaillé.'
+  : 'Cinq champs, et votre demande est prête : vous l’envoyez sur WhatsApp en un geste. Vous recevez un devis écrit et détaillé.';
 ---
 <BaseLayout page="contact" file="contact.html" seo="contact" jsonld={[faqPage(FAQ_CONTACT)]}>
 <PageHero kicker="Contact" title="Parlons de votre projet" lead={lead} />

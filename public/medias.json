@@ -2,82 +2,58 @@
  "lisezmoi": "Photos et vidéos du site. Mode d’emploi : LISEZMOI-MEDIAS.md (racine du site).",
  "realisations": [
   {
-   "type": "video",
-   "fichier": "saly-vu-du-ciel.mp4",
-   "affiche": "saly-vu-du-ciel.webp",
-   "titre": "Saly Niakh Niakhal, vu du ciel",
+   "type": "photo",
+   "fichier": "peche-au-filet-vue-zenithale.webp",
+   "cadrage": "54% 50%",
+   "titre": "Pêche au filet, vue zénithale",
    "categorie": "Drone",
-   "texte": "Vidéo par drone, 30 secondes.",
+   "texte": "Prise de vue par drone, à la verticale.",
    "accueil": 1
   },
   {
-   "type": "photo",
-   "fichier": "drone-littoral.webp",
-   "titre": "Le littoral vu du ciel",
+   "type": "video",
+   "fichier": "saly-vu-du-ciel.mp4",
+   "affiche": "saly-vu-du-ciel.webp",
+   "vignette": "saly-vu-du-ciel-vignette.webp",
+   "cadrage": "62% 50%",
+   "titre": "Saly Niakh Niakhal, vu du ciel",
    "categorie": "Drone",
-   "texte": "Prise de vue aérienne par drone.",
+   "texte": "Vidéo par drone, 30 secondes.",
+   "accueil": 2
+  },
+  {
+   "type": "photo",
+   "fichier": "mangrove-vue-zenithale.webp",
+   "cadrage": "66% 50%",
+   "titre": "La mangrove, vue zénithale",
+   "categorie": "Drone",
+   "texte": "Prise de vue par drone, à la verticale.",
    "accueil": 3
   },
   {
    "type": "photo",
-   "fichier": "tournage-camera.webp",
-   "titre": "Tournage d’une visite virtuelle",
-   "categorie": "Visite virtuelle",
-   "texte": "Caméra panoramique sur trépied, sur place.",
+   "fichier": "retour-de-peche.webp",
+   "cadrage": "44% 50%",
+   "titre": "Retour de pêche",
+   "categorie": "Photo",
+   "texte": "Les pirogues et les pêcheurs sur la plage.",
    "accueil": 4
   },
   {
    "type": "photo",
-   "fichier": "drone-plage.webp",
-   "titre": "La plage et l’ancienne jetée",
+   "fichier": "lagune-vue-du-ciel.webp",
+   "cadrage": "30% 50%",
+   "titre": "La lagune et l’océan, vus du ciel",
    "categorie": "Drone",
    "texte": "Prise de vue aérienne par drone.",
-   "accueil": 7
-  },
-  {
-   "type": "photo",
-   "fichier": "tournage-residence.webp",
-   "titre": "Tournage dans une résidence",
-   "categorie": "Coulisses",
-   "texte": "L’équipe benn prépare une prise de vue.",
-   "accueil": 6
-  },
-  {
-   "type": "photo",
-   "fichier": "pirogues.webp",
-   "titre": "Pirogues sur la plage",
-   "categorie": "Photo",
-   "texte": "Photo de la Petite Côte."
-  },
-  {
-   "type": "photo",
-   "fichier": "drone-piscine.webp",
-   "titre": "Piscine et jardin, vue zénithale",
-   "categorie": "Drone",
-   "texte": "Prise de vue par drone, à la verticale."
-  },
-  {
-   "type": "photo",
-   "fichier": "drone-villas.webp",
-   "titre": "Un quartier de villas, vue zénithale",
-   "categorie": "Drone",
-   "texte": "Prise de vue par drone, à la verticale.",
    "accueil": 5
-  },
-  {
-   "type": "photo",
-   "fichier": "tournage-equipe.webp",
-   "titre": "L’équipe en tournage",
-   "categorie": "Coulisses",
-   "texte": "Caméra panoramique et trépied, sur place.",
-   "accueil": 2
   }
  ],
  "emplacements": {
   "agence/atelier-supports": {
    "page": "agence.html",
    "fichier": "img/atelier-supports.webp",
-   "alt": "Des supports connectés sur une table d’atelier, un téléphone les scanne"
+   "alt": "Des supports connectés sur une table de travail, un téléphone les scanne"
   },
   "agence/tournage-residence": {
    "page": "agence.html",
@@ -147,7 +123,7 @@
   "dispositifs-phygitaux/atelier-supports": {
    "page": "dispositifs-phygitaux.html",
    "fichier": "img/atelier-supports.webp",
-   "alt": "Des supports connectés sur une table d’atelier, un téléphone les scanne"
+   "alt": "Des supports connectés sur une table de travail, un téléphone les scanne"
   },
   "dispositifs-phygitaux/baobab-suites-identite": {
    "page": "dispositifs-phygitaux.html",

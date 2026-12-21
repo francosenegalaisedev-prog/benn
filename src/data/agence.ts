@@ -5,7 +5,7 @@
 export const VALEURS: { title: string; text: string }[] = [
   {
     title: "Intégrité",
-    text: "Un devis écrit, ligne par ligne, avant de démarrer. Ce qui change en cours de route est écrit aussi."
+    text: "Un devis écrit avant de démarrer. Ce qui change en cours de route est écrit aussi."
   },
   {
     title: "Innovation",
