@@ -1,7 +1,6 @@
 ---
 // « Nos prestations » d'un pôle.
 import SectionHead from '../ui/SectionHead.astro';
-import TierLegend from './TierLegend.astro';
 import ServiceCard from './ServiceCard.astro';
 import type { Pole } from '../../data/poles';
 
@@ -12,5 +11,5 @@ const { p } = Astro.props;
 ---
 <section class="band v3b" id="prestations" data-p={p.n}><div class="wrap">
  <SectionHead title="Nos prestations" />
- {p.intro && <p class="pole-intro" set:html={p.intro} />}{p.tiers && <TierLegend />}<div class={p.twoColumns ? 'svcs svcs-2' : 'svcs'}>{p.services.map((card) => <ServiceCard card={card} />)}</div>{p.soon && <p class="soon" set:html={p.soon} />}
+ {p.intro && <p class="pole-intro" set:html={p.intro} />}<div class={p.twoColumns ? 'svcs svcs-2' : 'svcs'}>{p.services.map((card) => <ServiceCard card={card} />)}</div>{p.soon && <p class="soon" set:html={p.soon} />}
 </div></section>

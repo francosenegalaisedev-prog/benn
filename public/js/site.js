@@ -170,8 +170,8 @@ if(fg)fg.addEventListener('submit',e=>{e.preventDefault();if(!fg.reportValidity(
   const poles=$$('input[name=poles]:checked',fg).map(x=>x.value);
   const msg=['Bonjour, je souhaite rejoindre le programme grands comptes benn.','Je suis : '+fg.elements.vous.value,'Nom : '+val(fg,'nom'),'Prénom : '+val(fg,'prenom'),
     val(fg,'fonction')?'Fonction : '+val(fg,'fonction'):'','Organisation : '+val(fg,'organisation'),'Téléphone ou WhatsApp : '+val(fg,'tel'),'E-mail : '+val(fg,'mail'),
-    'Nombre de sites : '+val(fg,'sites'),val(fg,'villes')?'Villes ou régions : '+val(fg,'villes'):'',poles.length?'Pôles concernés : '+poles.join(', '):'',
-    'Échéance : '+val(fg,'echeance'),'Projet : '+val(fg,'projet')].filter(Boolean).join('\n');
+    val(fg,'villes')?'Villes ou régions : '+val(fg,'villes'):'',poles.length?'Pôles concernés : '+poles.join(', '):'',
+    'Projet : '+val(fg,'projet')].filter(Boolean).join('\n');
   showOut('g',msg,'Programme grands comptes · '+val(fg,'organisation'),D.waGC)});
 const fj=$('#f-join');
 if(fj)fj.addEventListener('submit',e=>{e.preventDefault();if(!fj.reportValidity())return;

@@ -5,7 +5,6 @@ import PoleHero from '../components/pole/PoleHero.astro';
 import PolePicture from '../components/pole/PolePicture.astro';
 import Essayez from '../components/pole/Essayez.astro';
 import Prestations from '../components/pole/Prestations.astro';
-import LogCardBand from '../components/ui/LogCardBand.astro';
 import Referencement from '../components/pole/Referencement.astro';
 import PourQui from '../components/pole/PourQui.astro';
 import Exemples from '../components/pole/Exemples.astro';
@@ -34,10 +33,9 @@ const jsonld = [...poleNodes(p), ...(developpement ? [serviceReferencement()] : 
 <PolePicture p={p} />
 {dispositifs && <Essayez />}
 <Prestations p={p} />
-{dispositifs && <LogCardBand />}
 {developpement && <Referencement />}
 <PourQui p={p} />
-{(p.realisations || p.demos.length > 0) && <Exemples p={p} />}
+{p.realisations && <Exemples p={p} />}
 <FaqSection class="band v3b" title="Vos questions sur ce pôle" items={p.faq} />
 <NextPole p={next} />
 <CtaBand title="Un projet ?" lead="Décrivez-le en quelques lignes, vous recevez un devis." devis={`contact.html#pole-${p.key}`} message={`Bonjour benn, je vous contacte pour le pôle ${p.name}.`} />

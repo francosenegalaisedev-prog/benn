@@ -37,7 +37,7 @@
 .v3 .hd-in { @apply flex items-center gap-2.5 h-15 max-w-[1400px] my-0 mx-auto pt-0 pr-2 pb-0 pl-5; }
 .v3 .brand { @apply mr-auto; }
 .v3 .nav-a {
-  @apply rounded-full py-2 px-3.5;
+  @apply rounded-full py-2 px-3 whitespace-nowrap;
   transition: background-color .2s;
 }
 .v3 .nav-a:hover { background: color-mix(in srgb,var(--encre) 8%,transparent); }

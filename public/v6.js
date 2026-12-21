@@ -43,7 +43,7 @@
     if (thb) thb.setAttribute('aria-pressed', String(t === 'dark'));
     if (save) { try { localStorage.setItem('benn-theme', t); } catch (e) { /* sans stockage */ } }
   };
-  setTheme(d.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  setTheme(d.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   if (thb) thb.addEventListener('click', () => {
     const t = d.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
     if (d.startViewTransition && !reduced) d.startViewTransition(() => setTheme(t, true)); else setTheme(t, true);

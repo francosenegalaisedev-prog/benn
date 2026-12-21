@@ -112,7 +112,7 @@ export const PARCOURS: Parcours[] = [
       {
         pole: 5,
         title: "Il scanne : votre site s’ouvre",
-        text: "En français et en anglais."
+        text: "En français, en anglais et en wolof."
       },
       {
         pole: 3,

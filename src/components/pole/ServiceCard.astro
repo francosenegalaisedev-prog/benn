@@ -1,11 +1,10 @@
 ---
-// Carte de prestations d'un pôle : titre, accroche, services (formule, détail, exemple éventuels), note.
+// Carte de prestations d'un pôle : titre, accroche, services (détail, exemple éventuels), note.
 import type { ServiceCard } from '../../data/poles';
-import { FORMULES } from '../../data/formules';
 
 interface Props {
   card: ServiceCard;
 }
 const { card } = Astro.props;
 ---
-<article class="svc"><div class="svc-h"><h3 class="h3">{card.title}</h3></div>{card.intro && <p>{card.intro}</p>}<ul>{card.items.map((it) => <li><span class="nm"><b>{it.name}</b>{it.tier && <span class={`tier t${it.tier}`}>{FORMULES[it.tier].label}</span>}</span>{it.detail && <small>{it.detail}</small>}{it.fiche && <button class="svc-ex" type="button" data-fp-open>Exemple : notre fiche</button>}</li>)}</ul>{card.note && <p class="svc-note">{card.note}</p>}</article>
+<article class="svc"><div class="svc-h"><h3 class="h3">{card.title}</h3></div>{card.intro && <p>{card.intro}</p>}<ul>{card.items.map((it) => <li><span class="nm"><b>{it.name}</b></span>{it.detail && <small>{it.detail}</small>}{it.fiche && <button class="svc-ex" type="button" data-fp-open>Exemple : notre fiche</button>}</li>)}</ul>{card.note && <p class="svc-note">{card.note}</p>}</article>

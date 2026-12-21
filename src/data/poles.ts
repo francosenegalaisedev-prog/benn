@@ -179,7 +179,7 @@ export const POLES: Pole[] = [
       width: 1280,
       height: 720,
       alt: "Le littoral vu du ciel",
-      badge: "Photo benn"
+      badge: ""
     },
     tiers: true,
     twoColumns: true,
@@ -293,12 +293,12 @@ export const POLES: Pole[] = [
         intro: "Une identité qui se reconnaît",
         items: [
           {
-            name: "Logo Essentiel",
+            name: "Logo",
             tier: "E",
             detail: "Votre logo professionnel"
           },
           {
-            name: "Identité Pro",
+            name: "Identité",
             tier: "P",
             detail: "Logo et typographie · Brief · Variante du logo · Palette de couleurs"
           },
@@ -540,7 +540,7 @@ export const POLES: Pole[] = [
             name: "Suivez-nous sur les réseaux"
           }
         ],
-        note: "En français et en anglais."
+        note: "En français, en anglais et en wolof."
       },
       {
         title: "Impression et encodage à l’atelier",
@@ -640,7 +640,7 @@ export const POLES: Pole[] = [
             detail: "Modèle métier, 5 sections · Vos textes et photos · WhatsApp, appel, formulaire"
           },
           {
-            name: "Landing Premium",
+            name: "Landing Sur mesure",
             tier: "X",
             detail: "Sur mesure, création complète · Maquette dédiée · Test de 2 versions"
           }
@@ -651,14 +651,14 @@ export const POLES: Pole[] = [
         intro: "Votre entreprise, ouverte 24 h/24",
         items: [
           {
-            name: "Vitrine Essentiel",
+            name: "Vitrine Express",
             tier: "E",
             detail: "5 pages sur modèle · Vos contenus · E-mails pro, Google Maps"
           },
           {
-            name: "Vitrine Premium",
+            name: "Vitrine Sur mesure",
             tier: "X",
-            detail: "Sur mesure, création complète · 12 pages sur mesure · Bilingue FR / EN"
+            detail: "Sur mesure, création complète · 12 pages sur mesure · Français, anglais et wolof"
           }
         ]
       },
@@ -761,7 +761,7 @@ export const POLES: Pole[] = [
       },
       {
         q: "Mon site peut-il être en anglais ?",
-        a: "Oui : nos sites vitrines se font en français et en anglais."
+        a: "Oui : nos sites vitrines se font en français, en anglais et en wolof."
       }
     ],
     realisations: false,
