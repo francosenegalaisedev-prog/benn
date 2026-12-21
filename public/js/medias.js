@@ -27,12 +27,11 @@
     var img = 'realisations/' + (video ? (it.affiche || '') : it.fichier);
     var data = video ? 'data-lb="video" data-src="realisations/' + esc(it.fichier) + '" data-poster="' + esc(img) + '"'
                      : 'data-lb="photo" data-src="' + esc(img) + '"';
+    var pos = /^[0-9a-z.% -]{1,24}$/.test(it.cadrage || '') ? ' style="object-position:' + it.cadrage + '"' : '';
     return '<figure class="' + cls + '" data-cat="' + esc(cat) + '">'
-      + '<img data-real src="' + esc(img) + '" alt="' + esc(it.alt || t) + '" loading="lazy" decoding="async">'
-      + (video ? '<span class="play">Lire la vidéo</span>' : '')
-      + '<span class="badge">' + (video ? 'Vidéo' : 'Photo') + ' benn</span>'
-      + '<figcaption>' + esc(t) + '<small>' + esc(cat) + '</small></figcaption>'
-      + '<button type="button" ' + data + ' data-title="' + esc(t) + '" data-text="' + esc(it.texte) + '">'
+      + '<img data-real src="' + esc(img) + '" alt="' + esc(it.alt || t) + '" loading="lazy" decoding="async"' + pos + '>'
+      + (video ? '<span class="play" aria-hidden="true"></span>' : '')
+      + '<button type="button" ' + data + ' data-title="" data-text="">'
       + '<span class="sr">' + (video ? 'Voir la vidéo' : 'Agrandir') + ' : ' + esc(t) + '</span></button></figure>';
   }
 

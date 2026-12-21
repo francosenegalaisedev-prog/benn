@@ -184,3 +184,23 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const r=b.getBoundingClientRect();root.style.setProperty('--tx',(r.left+r.width/2)+'px');root.style.setProperty('--ty',(r.top+r.height/2)+'px');
   root.classList.add('vt-theme');setTimeout(()=>root.classList.remove('vt-theme'),900)},true);
 })();
+
+/* v6.8 : onglets (page Réalisations : Portfolio, Galerie) ; flèches du clavier, Début, Fin */
+{
+  document.querySelectorAll('[data-onglets]').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const show = (b, focus) => {
+      tabs.forEach(x => { const on = x === b, p = document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; if (p) p.hidden = !on; });
+      if (focus) b.focus();
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => show(b));
+      b.addEventListener('keydown', e => {
+        let j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % tabs.length; else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); show(tabs[j], true); }
+      });
+    });
+  });
+}
