@@ -26,7 +26,7 @@ addEventListener('scroll',onScroll,{passive:true});
 /* ---------- v2.1 : mode sombre (choix gardé sur l'appareil) ---------- */
 const root=document.documentElement,tb=$('#theme'),tmeta=$('meta[name="theme-color"]');
 const setTheme=(t,save)=>{root.dataset.theme=t;if(tb)tb.setAttribute('aria-pressed',String(t==='dark'));
-  if(tmeta)tmeta.content=t==='dark'?'#141414':'#F4EEE4';if(save)loc.set('benn-theme',t)};
+  if(tmeta)tmeta.content=t==='dark'?'#141414':'#F4EEE4';if(save)loc.set('benn-theme-v7',t)};
 setTheme(root.dataset.theme==='dark'?'dark':'light');
 if(tb)tb.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';
   if(document.startViewTransition&&!RM)document.startViewTransition(()=>setTheme(t,true));else setTheme(t,true)});

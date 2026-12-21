@@ -30,7 +30,7 @@ const robots = notFound ? 'noindex, follow' : 'index, follow, max-image-preview:
 const ogImage = `${pageUrl('index.html')}img/benn-partage.jpg`;   // aperçu des liens partagés (WhatsApp, réseaux), 1200 × 630
 const ld = notFound ? null : JSON.stringify({ '@context': 'https://schema.org', '@graph': [organisation(), ...jsonld] }).replace(/</g, '\\u003c');
 // Avant l'affichage : thème choisi (clair ou sombre) et écran d'ouverture une fois par session.
-const THEME = "(function(d){d.classList.add('js','v3');try{var t=localStorage.getItem('benn-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}try{if(!sessionStorage.getItem('benn-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')}catch(e){}})(document.documentElement)";
+const THEME = "(function(d){d.classList.add('js','v3');try{var t=localStorage.getItem('benn-theme-v7');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}try{if(!sessionStorage.getItem('benn-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')}catch(e){}})(document.documentElement)";
 ---
 <!DOCTYPE html>
 <html lang="fr" data-theme="light">

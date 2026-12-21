@@ -9,7 +9,7 @@ const description = fill(SEO.index.description);
 const url = pageUrl('index.html');
 const ogImage = `${url}img/benn-partage.jpg`;
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organisation(), siteWeb()] }).replace(/</g, '\\u003c');
-const INIT = "(function(d){d.classList.replace('no-js','js');try{var t=localStorage.getItem('benn-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('fm-done')})(document.documentElement)";
+const INIT = "(function(d){d.classList.replace('no-js','js');try{var t=localStorage.getItem('benn-theme-v7');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('fm-done')})(document.documentElement)";
 ---
 <!DOCTYPE html>
 <html lang="fr" class="no-js" data-theme="light">

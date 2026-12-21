@@ -93,18 +93,34 @@
   .lcv-a { @apply col-[1]; }
 }
 .v3 .lc.lc-vert {
-  @apply flex flex-wrap items-center justify-between gap-[clamp(18px,3vw,40px)] text-white;
-  background: #1E7A1E;
-  border: 0;
+  @apply flex flex-wrap items-center justify-between gap-[clamp(18px,3vw,40px)] text-encre;
+  background: var(--surface);
+  border: 1px solid rgba(29,127,88,.28);
+  box-shadow: 0 34px 70px -46px rgba(13,52,38,.45);
 }
+.lc-vert-logo { @apply block w-[clamp(170px,18vw,240px)] h-auto; }
+.lc-vert-logo-l { display: none; }
+[data-theme="light"] .lc-vert-logo-d { display: none; }
+[data-theme="light"] .lc-vert-logo-l { display: block; }
 .v3 .lc.lc-vert .h3 {
-  @apply flex-[1_1_280px] text-white font-normal text-[clamp(24px,2.6vw,36px)] leading-[1.15] font-sans tracking-[-.02em];
+  @apply flex-[1_1_280px] text-encre font-normal text-[clamp(24px,2.6vw,36px)] leading-[1.15] font-sans tracking-[-.02em];
 }
-.btn.btn-blanc {
-  @apply text-[#1E1E1E] border-white;
+[data-theme="light"].v3 .lc.lc-vert {
   background: #fff;
+  color: #141414;
+  border-color: rgba(29,127,88,.22);
 }
-.btn.btn-blanc:hover { background: #F6F6F3; }
+[data-theme="light"].v3 .lc.lc-vert .h3 { color: #141414; }
+.lc-vert .btn.btn-blanc, .btn.btn-blanc {
+  background: #1D7F58;
+  border-color: #1D7F58;
+  color: #fff;
+}
+.lc-vert .btn.btn-blanc:hover, .btn.btn-blanc:hover {
+  background: #0D3426;
+  border-color: #0D3426;
+  color: #fff;
+}
 .btn.btn-contour-blanc {
   @apply text-white border border-[rgba(255,255,255,.75)];
   background: transparent;

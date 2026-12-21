@@ -718,8 +718,9 @@ html.no-js .pa-s,html.no-js .pa-c{display:none}
 [data-theme="light"] .lc-logo-d{display:none}
 [data-theme="light"] .lc-logo-l{display:block}
 [data-theme="light"] .lc{background:#fff;color:#141414;box-shadow:0 34px 70px -46px rgba(13,52,38,.5),inset 0 0 0 1px rgba(29,127,88,.22)}
-[data-theme="light"] .lc .btn-w{background:var(--lc);border-color:var(--lc);color:#fff}
-[data-theme="light"] .lc .btn-w:hover{background:var(--lc-fonce);border-color:var(--lc-fonce);color:#fff}
+.lc .btn-w,[data-theme="light"] .lc .btn-w{background:var(--lc);border-color:var(--lc);color:#fff}
+.lc .btn-w:hover,[data-theme="light"] .lc .btn-w:hover{background:var(--lc-fonce);border-color:var(--lc-fonce);color:#fff}
+[data-theme="dark"] .lc{background:var(--nuit-3);color:var(--creme);box-shadow:0 34px 70px -46px rgba(0,0,0,.6),inset 0 0 0 1px rgba(29,127,88,.35)}
 [data-theme="light"] .lc :focus-visible{outline-color:var(--lc)}
 @media (max-width:640px){.rz-head{align-items:flex-start}} /* téléphone : les onglets s'alignent sur le titre */
 

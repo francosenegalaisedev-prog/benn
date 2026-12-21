@@ -41,7 +41,7 @@
   const setTheme = (t, save) => {
     d.documentElement.dataset.theme = t;
     if (thb) thb.setAttribute('aria-pressed', String(t === 'dark'));
-    if (save) { try { localStorage.setItem('benn-theme', t); } catch (e) { /* sans stockage */ } }
+    if (save) { try { localStorage.setItem('benn-theme-v7', t); } catch (e) { /* sans stockage */ } }
   };
   setTheme(d.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   if (thb) thb.addEventListener('click', () => {
