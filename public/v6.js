@@ -805,8 +805,8 @@
         if (b.closest('.is-drag') || b._moved) { b._moved = false; return; }
         const v = b.dataset.type === 'video';
         box.innerHTML = v
-          ? `<video src="${b.dataset.src}" poster="${b.dataset.poster}" controls playsinline autoplay></video>`
-          : `<img src="${b.dataset.src}" alt="${b.dataset.title}">`;
+          ? `<video src="${b.dataset.src}" poster="${b.dataset.poster}" controls controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback playsinline autoplay></video>`
+          : `<img src="${b.dataset.src}" alt="${b.dataset.title}" draggable="false">`;
         $('.dlg-t', dlg).textContent = b.dataset.title;
         $('.dlg-x', dlg).textContent = b.dataset.text;
         dlg.showModal();
@@ -893,6 +893,15 @@
       rv.forEach(e => io.observe(e));
     }
   }
+
+  /* protection clic droit, glisser-déposer et raccourcis d'inspection/enregistrement */
+  const blockMedia = e => { if (e.target.closest && e.target.closest('img,video,picture,canvas,.fm-stage,.rz-b,.pf-b,.dlg-m')) e.preventDefault(); };
+  d.addEventListener('contextmenu', blockMedia);
+  d.addEventListener('dragstart', blockMedia);
+  d.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (e.key === 'F12' || (mod && (k === 's' || k === 'u')) || (mod && (e.shiftKey || e.altKey) && (k === 'i' || k === 'j' || k === 'c'))) e.preventDefault();
+  });
 
   RM.addEventListener && RM.addEventListener('change', () => location.reload());
 })();

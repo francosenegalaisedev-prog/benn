@@ -120,8 +120,8 @@ if(lb){
   document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;
     const k=b.dataset.lb,src=b.dataset.src,t=b.dataset.title||'';
     $('#lb-t').textContent=t;$('#lb-x').textContent=b.dataset.text||'';
-    m.innerHTML=k==='video'?'<video controls playsinline preload="metadata" poster="'+esc(b.dataset.poster||'')+'"><source src="'+esc(src)+'" type="video/mp4">Votre navigateur ne lit pas cette vidéo.</video>'
-      :'<img src="'+esc(src)+'" alt="'+esc(t)+'">';
+    m.innerHTML=k==='video'?'<video controls controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="'+esc(b.dataset.poster||'')+'"><source src="'+esc(src)+'" type="video/mp4">Votre navigateur ne lit pas cette vidéo.</video>'
+      :'<img src="'+esc(src)+'" alt="'+esc(t)+'" draggable="false">';
     $('#lb-devis').onclick=()=>ses.set('benn-projet','Un projet dans l’esprit de « '+t.replace(' · projet fictif','')+' » : ');
     if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','')});
 }
@@ -284,4 +284,9 @@ if(cfg){
   $('#cfg-form').addEventListener('submit',e=>e.preventDefault());
   draw();
 }
+/* protection clic droit, glisser-déposer et raccourcis d'inspection/enregistrement */
+const blockMedia=e=>{if(e.target.closest&&e.target.closest('img,video,picture,canvas,[data-lb],.tile,.rt,#lb-m'))e.preventDefault()};
+document.addEventListener('contextmenu',blockMedia);
+document.addEventListener('dragstart',blockMedia);
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;if(e.key==='F12'||(mod&&(k==='s'||k==='u'))||(mod&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault()});
 })();

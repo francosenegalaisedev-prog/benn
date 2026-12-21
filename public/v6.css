@@ -819,3 +819,5 @@ html:not(.js) .tl-big{display:none}
 }
 /* les cartes de côté gardent davantage leur couleur exacte : l'effet de profondeur est adouci */
 .pc-face::after{opacity:calc(var(--dim,0) * .6)}
+/* protection des médias contre le glisser-déposer et l'enregistrement au toucher long */
+img,svg,video,canvas{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}

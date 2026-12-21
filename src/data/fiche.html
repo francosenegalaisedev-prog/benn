@@ -2907,7 +2907,7 @@ var FIRST_OPEN = false;
 
   /* ---------- corps des onglets : fiche/views/*.tsx ---------- */
   function videoItem(url, poster) {
-    if (/\.(mp4|webm|mov|m4v)$/i.test(url.split('?')[0])) return `<div class="f-vid"><video src="${esc(url)}" controls playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ''}></video></div>`;
+    if (/\.(mp4|webm|mov|m4v)$/i.test(url.split('?')[0])) return `<div class="f-vid"><video src="${esc(url)}" controls controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback playsinline preload="none"${poster ? ` poster="${esc(poster)}"` : ''}></video></div>`;
     return `<a class="f-vid-link" href="${esc(url)}" ${ext}>Voir la vidéo${I('arrow', 14)}</a>`;
   }
   function carousel(items) {
@@ -3053,6 +3053,10 @@ ${PLAN.hasForm ? `<button type="button" class="f-rappel-cta" data-x="rappel">${I
   // lien direct vers un onglet : …#catalogue (ou ?section=catalogue), comme les stickers par section /s/:slug/:section
   const fromUrl = () => { const h = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('section') || ''; if (h) openSection(h); };
   fromUrl(); addEventListener('hashchange', fromUrl);
+  const blockM = ev => { if (ev.target.closest && ev.target.closest('img,video,picture,canvas,.f-hero,.f-car,.f-vid')) ev.preventDefault(); };
+  document.addEventListener('contextmenu', blockM);
+  document.addEventListener('dragstart', blockM);
+  document.addEventListener('keydown', ev => { const k = (ev.key || '').toLowerCase(), mod = ev.ctrlKey || ev.metaKey; if (ev.key === 'F12' || (mod && (k === 's' || k === 'u')) || (mod && (ev.shiftKey || ev.altKey) && (k === 'i' || k === 'j' || k === 'c'))) ev.preventDefault(); });
   window.ficheOpen = openSection;
 })();
 </script>

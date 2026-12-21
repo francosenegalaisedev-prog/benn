@@ -77,7 +77,11 @@ body {
   background: var(--fond);
   -webkit-font-smoothing: antialiased;
 }
-img, svg, video, iframe { @apply block max-w-full; }
+img, svg, video, iframe {
+  @apply block max-w-full select-none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
 img { @apply h-auto; }
 h1, h2, h3, h4, p, ul, ol, figure, dl, dd { @apply m-0 p-0; }
 ul, ol { list-style: none; }
