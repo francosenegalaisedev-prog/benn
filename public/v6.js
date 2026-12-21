@@ -271,7 +271,7 @@
     let lastNum = -1, lastBig = -1;
     // accueil, v6.9 : le 90 % arrive d'abord en grand à la place du titre, reste quelques secondes, puis descend en rétrécissant
     // vers sa place ; le titre prend la sienne. swapT : secondes écoulées depuis la fin du film (99 : accueil direct, sans film)
-    let swapT = mode === 'done' ? 99 : 0, skipHold = false, flip = null, lastMode = mode;
+    let swapT = mode === 'done' ? 99 : 0, skipHold = false, flip = null, lastMode = mode, autoScrolled = false;
     const HOLD = 3, HOLD_SKIP = .9, SWD = 1.2;
     const measureFlip = () => {                             // le grand chiffre se pose sur le petit : mêmes coins, échelle des corps
       if (!hB || !bNum || !num) return null;
@@ -322,12 +322,10 @@
       } else setOn(cut, false);
       setT(T1, mode === 'intro' ? 0 : Math.min(introE, 1), smooth(.045, .08, u));
 
-      // caméra : contre-zoom pendant la plongée, puis une avancée très lente ; ni panoramique ni suivi du pointeur
-      const ws = 1.12 - .12 * eio(dv) + .055 * smooth(.13, 1, u);
-      setV(world, '--ws', film ? ws : 1.04, 4);
-      const tl = M.port && tilt > 0 ? (film ? eio(smooth(.83, .95, u)) : 1) : 0;
-      setV(world, '--wy', (-(film ? u * 8 + (M.port ? .22 * H * (1 - eio(dv)) : 0) : 4) - tilt * tl).toFixed(2) + 'px', 0);
-      setV(world, '--tl', tl);
+      // caméra fixe : pas de zoom ni de décalage qui déforme la vidéo
+      setV(world, '--ws', 1, 4);
+      setV(world, '--wy', '0px', 0);
+      setV(world, '--tl', 0);
 
       // 2. « Une agence. », puis « Cinq pôles. » dessous : les deux lignes restent ensemble, puis s'effacent
       const xa = smooth(.355, .385, u);
@@ -412,7 +410,7 @@
         if (mode === 'play') { swapT = 0; flip = null; fixeOn(false); loadV(); } else if (mode === 'done') fixeOn(!LOOPV);
         lastMode = mode;
       }
-      if (mode === 'done' && swapT < 99) { swapT += dt; if (swapT < HOLD + SWD + 6) dirty = true; else if (LOOPV && !reduced && !userPaused) { mode = 'play'; t = 0; target = 0; swapT = 0; flip = null; dirty = true; } else { swapT = 99; skipHold = false; dirty = true; } }
+      if (mode === 'done' && swapT < 99) { swapT += dt; if (swapT < HOLD + SWD + 8) dirty = true; else { if (!autoScrolled && scrollY < 40 && !reduced) { autoScrolled = true; const p = $('#poles'); if (p) p.scrollIntoView({ behavior: 'smooth' }); } if (LOOPV && !reduced && !userPaused) { mode = 'play'; t = 0; target = 0; swapT = 0; flip = null; if (VID && vidOk) { try { vid.currentTime = 0; } catch (e) { /* rien */ } playV(); } dirty = true; } else { swapT = 99; skipHold = false; dirty = true; } } }
       if (mode === 'opening') { introE = clamp((time - introStart) / 900, 0, 1); dirty = true; }
       else if (mode === 'play') {
         if (ff) { t = Math.min(1, t + dt / 1.3); target = t; dirty = true; if (t >= 1) ff = false; }
@@ -445,10 +443,10 @@
     // la vidéo suit le film : elle joue seule pendant la lecture et à l'accueil (en boucle) ; quand on défile ou qu'on tire le curseur, elle se cale sur le film
     const syncVid = () => {
       if (!vidOk || reduced) return;
-      if (LOOPV) {                                          // boucle libre : elle joue pendant le film et à l'accueil, s'arrête quand on met en pause
-        const want = (mode === 'play' || mode === 'done') && !userPaused && !vidBlocked;
-        if (!vid.loop) vid.loop = true;
-        if (want && vid.paused) playV(); else if (!want && !vid.paused) vid.pause();
+      if (LOOPV) {                                          // lecture pendant le film, pause calme sur la dernière image pendant la lecture du texte, puis redémarrage synchronisé
+        const want = mode === 'play' && !userPaused && !vidBlocked;
+        vid.loop = false;
+        if (want && vid.paused && !vid.ended) playV(); else if (!want && !vid.paused) vid.pause();
         return;
       }
       if (mode === 'done') {                                // v7 : plus de boucle, l'image fixe prend le relais
