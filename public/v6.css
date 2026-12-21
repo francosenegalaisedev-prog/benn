@@ -97,7 +97,7 @@ ul,ol{padding:0;list-style:none}
 .hd-logo{flex:none;display:block;width:92px}
 .hd-logo .logo{width:100%;height:auto}
 .hd-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
-.hd-a{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;border-radius:999px;background:none;color:var(--creme);font:400 15px/1 var(--f);text-decoration:none;cursor:pointer;transition:background-color .2s}
+.hd-a{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:0;border-radius:999px;background:none;color:var(--creme);font:400 15px/1 var(--f);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s}
 .hd-a:hover{background:rgba(244,238,228,.08)}
 .hd-a .i{width:16px;height:16px;transition:transform .3s var(--eo)}
 .dd{position:relative}
@@ -293,9 +293,9 @@ html:not(.js) .pc{position:relative;left:auto;margin:0;flex:none}
 
 /* ------------------------------------------------------------ 4. grands comptes */
 .gc{position:relative;padding-top:calc(var(--sec) * .8)}
-.gc-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,140px);align-items:end} /* le titre à gauche, la phrase et les deux boutons à droite */
-.gc .h2{margin-top:18px}
-.gc .row{margin-top:30px}
+.gc-g{display:grid;grid-template-columns:1fr;gap:20px;max-width:780px}
+.gc .h2{margin-top:14px}
+.gc .row{margin-top:26px;display:flex;flex-wrap:wrap;width:auto}
 .arc{height:clamp(64px,7vw,110px);margin-top:calc(var(--sec) * .9);overflow:hidden;opacity:.55;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .arc-t{width:calc(100% + 1000px);height:100%;background:url(img/benn-arcades-v6.svg) 0 50%/auto 100% repeat-x;will-change:transform;animation:arc 70s linear infinite}
@@ -811,32 +811,11 @@ html:not(.js) .tl-big{display:none}
 .pc-dot i{opacity:1}
 /* « Le phygital, concrètement » : les derniers mots arrivent eux aussi au plein noir (avant, les quatre derniers restaient pâles) */
 .js .cc-p .w{opacity:clamp(.16,calc((var(--p,1) * (var(--n) + 5) - var(--i)) / 5),1)}
-/* rectangles de lecture (Julien : « des carrés plus sombres en opacité, pour correspondre au texte ») : un fond encre translucide,
-   ajusté au bloc de texte, seulement là où l'image est claire derrière. Ordinateur : le 90 % passe sur le fleuve ;
-   téléphone : les titres du film et l'accueil passent sur l'horizon et sur le fleuve */
-.fm[data-film="oiseaux"] .tl-stat{position:relative;isolation:isolate}
-.fm[data-film="oiseaux"] .tl-stat::before{content:"";position:absolute;inset:-16px -20px;background:rgba(10,10,16,.5);border-radius:4px;z-index:-1;pointer-events:none}
-@media (orientation:portrait){
-  .fm[data-film="oiseaux"] :is(.fm-t:not(.fm-t1),.tl-slogan,.tl-h,.tl-big){isolation:isolate}
-  .fm[data-film="oiseaux"] :is(.tl-slogan,.tl-h){position:relative;width:fit-content}
-  .fm[data-film="oiseaux"] .tl-big{width:fit-content}
-  .fm[data-film="oiseaux"] :is(.fm-t:not(.fm-t1),.tl-slogan,.tl-h,.tl-big)::before{content:"";position:absolute;background:rgba(10,10,16,.5);border-radius:3px;z-index:-1;pointer-events:none}
-  .fm[data-film="oiseaux"] .fm-t:not(.fm-t1){width:fit-content}
-  .fm[data-film="oiseaux"] .fm-t:not(.fm-t1)::before{inset:-.1em -.26em -.16em;opacity:var(--e,0)}
-  /* « Une agence. » au-dessus de « Cinq pôles. » : deux rectangles qui ne se chevauchent pas (un mince jour entre eux) */
-  .fm[data-film="oiseaux"] .fm-t2::before{bottom:-.04em}
-  .fm[data-film="oiseaux"] .fm-t3::before{top:.06em}
-  .fm[data-film="oiseaux"] .fm-p::before{left:-.32em}
-  .fm[data-film="oiseaux"] .tl-slogan::before{inset:-6px -10px}
-  .fm[data-film="oiseaux"] .tl-h::before{inset:-.12em -.3em -.16em;opacity:var(--e,1)}
-  .fm[data-film="oiseaux"] .tl-big::before{inset:-14px -14px}
-  .fm[data-film="oiseaux"] .tl-stat::before{inset:-12px -14px}
-}
-/* le rectangle du 90 % garde un jour avec la barre du film */
+/* texte lisible sur la vidéo sans rectangles sombres derrière les mots */
+.fm[data-film="oiseaux"] :is(.fm-t,.tl-slogan,.tl-h,.tl-big,.tl-stat){text-shadow:0 2px 24px rgba(10,10,16,.55),0 1px 4px rgba(10,10,16,.45)}
 @media (max-width:640px){.fm[data-film="oiseaux"] .tl-in{bottom:calc(var(--ctl) + 18px)}}
 @media (orientation:landscape) and (max-height:540px){
   .fm[data-film="oiseaux"] .tl-in{bottom:calc(var(--ctl) + 12px)}
-  .fm[data-film="oiseaux"] .tl-stat::before{inset:-8px -12px}
 }
 /* les cartes de côté gardent davantage leur couleur exacte : l'effet de profondeur est adouci */
 .pc-face::after{opacity:calc(var(--dim,0) * .6)}
