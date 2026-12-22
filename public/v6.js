@@ -576,7 +576,7 @@
       target = to;
       anim = { from, to, t0: now(), dur: user ? 700 : 1050 };
       timer = 0;
-      if (user) { pausedUntil = now() + RESUME; announce(); }
+      if (user) { pausedUntil = now() + 1500; announce(); }
     };
     const announce = () => { const i = mod(Math.round(target), n), c = cards[i]; live.textContent = c.getAttribute('aria-label'); };
     const layout = () => {
@@ -611,7 +611,7 @@
         pos = anim.from + (anim.to - anim.from) * ease(p);
         if (p >= 1) { pos = anim.to; anim = null; }
       }
-      const auto = !userPaused && !hover && !dragging && time > pausedUntil && !reduced;
+      const auto = !userPaused && !dragging && time > pausedUntil && !reduced;
       if (auto && !anim) {
         timer += dt * 1000;
         if (timer >= DWELL) go(Math.round(target) + 1, false);
@@ -631,11 +631,7 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(target) + 1, true); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.round(target) - 1, true); }
     });
-    if (FINE.matches) {
-      stage.addEventListener('pointerenter', () => { hover = true; });
-      stage.addEventListener('pointerleave', () => { hover = false; timer = Math.min(timer, DWELL * .5); });
-    }
-    stage.addEventListener('focusin', () => { pausedUntil = now() + RESUME; });
+    // rotation continue même au survol de la souris
     let down = false, pid = 0;
     stage.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
@@ -665,12 +661,10 @@
     stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
     stage.addEventListener('click', e => {
       if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
-      // un clic sur une carte de côté l'amène devant
       const c = e.target.closest('.pc');
-      if (c && c.dataset.front !== '1') {
-        e.preventDefault(); e.stopPropagation();
-        const i = cards.indexOf(c); let off = i - mod(Math.round(target), n); off = off - n * Math.round(off / n); go(Math.round(target) + off, true);
-      }
+      if (!c) return;
+      const a = c.querySelector('.pc-a');
+      if (a && !e.target.closest('.pc-a')) location.href = a.href;
     }, true);
     pauseButton($('.pl-pp', pl), ['Mettre le défilement des cartes en pause', 'Relancer le défilement des cartes'], v => { userPaused = v; timer = 0; }, reduced);
   }
