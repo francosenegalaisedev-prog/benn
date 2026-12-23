@@ -97,7 +97,7 @@ ul,ol{padding:0;list-style:none}
 .hd-logo{flex:none;display:block;width:92px}
 .hd-logo .logo{width:100%;height:auto}
 .hd-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
-.hd-a{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:0;border-radius:999px;background:none;color:var(--creme);font:400 15px/1 var(--f);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s}
+.hd-a{display:inline-flex;align-items:center;gap:6px;padding:10px 10px;border:0;border-radius:999px;background:none;color:var(--creme);font:400 15px/1 var(--f);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s}
 .hd-a:hover{background:rgba(244,238,228,.08)}
 .hd-a .i{width:16px;height:16px;transition:transform .3s var(--eo)}
 .dd{position:relative}

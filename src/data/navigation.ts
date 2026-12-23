@@ -2,8 +2,8 @@
 // reçoit aria-current="page". Les pôles viennent de src/data/poles.ts.
 
 export const NAV: { href: string; label: string; page: string }[] = [
-  { href: 'realisations.html', label: 'Réalisations', page: 'realisations' },
   { href: 'agence.html', label: 'L’agence', page: 'agence' },
   { href: 'grands-comptes.html', label: 'Grands comptes', page: 'gc' },
+  { href: 'realisations.html', label: 'Réalisations', page: 'realisations' },
   { href: 'contact.html', label: 'Contact', page: 'contact' },
 ];
